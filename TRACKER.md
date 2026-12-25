@@ -167,4 +167,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C12 Vendored Kaplan-Meier, Cox and logistic with small-group refusal; fixtures matched statsmodels/scipy.
 - 2026-12-25: C13 Vendored case temporal patterns (patient-level) and small-cell masking; run end to end in the sandbox.
 - 2026-12-25: C14 Cohort repo be88acb: package.json and lock file now say MIT, matching LICENSE.
-- 2026-12-25: C15 Marketplace 0ccc315: role capability, seven manifests less one not yet built, check script in CI; both apps sync the new content.
+- 2026-12-25: C15 Marketplace 0ccc315: role capability, six manifests, check script in CI; both apps sync the new content.
