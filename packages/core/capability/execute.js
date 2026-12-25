@@ -37,6 +37,7 @@ async function execute(db, { capabilityId, version, inputs, scope, userId, root,
   const status = error ? 'failed' : 'ok';
   const provenance = {
     capability: capabilityId, version, checksum: cap.sha256, inputHash: sha256(inputs), snapshot: scope.snapshot,
+    ...(scope.content && { content: scope.content }),
     startedAt: new Date(started).toISOString(), durationMs: Date.now() - started,
     outputHash: outputs && sha256(outputs),
   };

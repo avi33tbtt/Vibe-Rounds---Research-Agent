@@ -51,6 +51,9 @@ function serviceBinding(conn, { root, importPassword }) {
   const checksum = async (manifest) => buildHash((await conn.buildIdentity()).fingerprint, fixturesText(root, manifest));
   const run = (manifest, inputs) => app.run(conn, manifest.binding.operation, inputs);
 
+  // The modes the fixtures validated; nothing is run in another.
+  const modes = (manifest) => JSON.parse(fixturesText(root, manifest)).cases.map((c) => c.inputs.mode);
+
   async function integrityProblems(manifest) {
     if (manifest.binding.connector !== conn.app) return [`this connection is to ${conn.app}`];
     return (await checksum(manifest)) === manifest.integrity.sha256 ? [] : ['checksum does not match the app and fixtures'];
@@ -83,7 +86,7 @@ function serviceBinding(conn, { root, importPassword }) {
     return errors;
   }
 
-  return { app: conn.app, checksum, run, integrityProblems, compatibilityProblems, fixtureProblems };
+  return { app: conn.app, conn, checksum, run, modes, integrityProblems, compatibilityProblems, fixtureProblems };
 }
 
 module.exports = { serviceBinding, fixtureDataset, buildHash, APPS };

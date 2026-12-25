@@ -12,7 +12,8 @@ async function approved(db) {
      WHERE status = 'executable' ORDER BY capability_id, id DESC`);
   return new Map(rows.map((c) => [c.manifest.integration === 'service'
     ? `${c.manifest.binding.connector}/${c.manifest.binding.operation}` : `package/${c.capability_id}`,
-  { capability: c.capability_id, version: c.version, checksum: c.sha256 }]));
+  { capability: c.capability_id, version: c.version, checksum: c.sha256,
+    app: c.manifest.binding.connector, operation: c.manifest.binding.operation, manifest: c.manifest }]));
 }
 
 // code key -> the units it is recorded with in the dataset.
@@ -65,7 +66,7 @@ async function resolve(db, { datasetId }) {
 
     for (const a of needs.analytics) {
       const found = have.get(`${a.app}/${a.id}`);
-      if (found) result.capabilities.push(found);
+      if (found) { const { manifest, ...cap } = found; result.capabilities.push(cap); }
       else result.gaps.push({ analytic: `${a.app}/${a.id}`, reason: 'no approved capability' });
     }
     for (const m of needs.modules) if (!modules.has(m)) result.gaps.push({ module: m, reason: 'not in the Marketplace' });

@@ -5,3 +5,4 @@
 - 2026-12-25: M1 Both Marketplace lists indexed after size and checksum checks, with role, version, draft flag and a reason for anything unusable; run on the real Marketplace.
 - 2026-12-25: M2 Needs (coded fields with units, analytics, modules) read from every current item, with a reason where none; 130 research variables from the real Marketplace.
 - 2026-12-25: M3 Items matched to approved capabilities, dataset codes and units, and modules. Real content: 6 partial, 32 blocked, none ready, as service capabilities cannot pass the gates yet (row K8 added; M4 needs it).
+- 2026-12-25: M4 Population run of an item through approved service capabilities; provenance holds content, capability and snapshot checksums; run on the real Cohort app with the ckd and dm2 modules.
