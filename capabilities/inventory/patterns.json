@@ -1,0 +1,1229 @@
+{
+ "source": {
+  "repo": "avi33tbtt/Vibe-Rounds---Patterns",
+  "commit": "1a58247ec45c1de49c4e3e7762bdc9c01cbb06e3"
+ },
+ "method": "read from source, not run",
+ "vendor": [
+  {
+   "module": "ml/logrank.js",
+   "function": "compareCurves",
+   "inputs": "two groups of [days, event 0|1] pairs",
+   "outputs": "patients per group, curve points, chiSquare, p (masked)",
+   "patientLevel": "no",
+   "note": "needs elements/survival.js; use compareCurves, not the unmasked logrank"
+  },
+  {
+   "module": "elements/survival.js",
+   "function": "curve",
+   "inputs": "list of [days, event 0|1] pairs",
+   "outputs": "Kaplan-Meier points with 95% interval",
+   "patientLevel": "no",
+   "note": "never pass open=true: it unmasks small counts"
+  },
+  {
+   "module": "ml/cox.js",
+   "function": "cox",
+   "inputs": "rows { days, event, x[] }",
+   "outputs": "coefficients, errors, events; null if not solvable",
+   "patientLevel": "no",
+   "note": "no proportional-hazards check inside; see ml/cox-check.js. No small-cell masking"
+  },
+  {
+   "module": "ml/logistic.js",
+   "function": "fitLogistic",
+   "inputs": "rows { x: 0|1[], y }",
+   "outputs": "weights",
+   "patientLevel": "no",
+   "note": "yes/no features only, ridge penalty; no standard errors. No small-cell masking"
+  },
+  {
+   "module": "elements/small-cells.js",
+   "function": "maskSmall",
+   "inputs": "one element with a patient count",
+   "outputs": "masked element",
+   "patientLevel": "no",
+   "note": "never use markSmall output outside the owner screen"
+  }
+ ],
+ "agentOperations": [
+  "population",
+  "elements",
+  "element",
+  "cohort",
+  "compare",
+  "sequences",
+  "labs",
+  "save_discovery"
+ ],
+ "researchTemplates": [
+  {
+   "id": "data-feasibility",
+   "version": 1,
+   "steps": [
+    "coverage"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "population-profile",
+   "version": 1,
+   "steps": [
+    "overview",
+    "burden"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "condition-profile",
+   "version": 1,
+   "steps": [
+    "element",
+    "overview"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "comorbidity",
+   "version": 1,
+   "steps": [
+    "element",
+    "burden",
+    "heatmaps"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "lab-research",
+   "version": 1,
+   "steps": [
+    "element",
+    "labs"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "phenotype",
+   "version": 1,
+   "steps": [
+    "element",
+    "labs",
+    "heatmaps"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "sequence-discovery",
+   "version": 1,
+   "steps": [
+    "sequences"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "treatment-patterns",
+   "version": 1,
+   "steps": [
+    "pairs",
+    "journey"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "condition-pathway",
+   "version": 1,
+   "steps": [
+    "template",
+    "template"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "outcomes-after-condition",
+   "version": 1,
+   "steps": [
+    "outcomes"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "two-group-comparison",
+   "version": 1,
+   "steps": [
+    "comparison"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "diagnostic-care-pathway",
+   "version": 1,
+   "steps": [
+    "pathways"
+   ],
+   "patientLevel": "no"
+  },
+  {
+   "id": "trend-by-period",
+   "version": 1,
+   "steps": [
+    "surveillance"
+   ],
+   "patientLevel": "no"
+  }
+ ],
+ "modules": [
+  {
+   "module": "agent/checks.js",
+   "exports": [
+    "checksOf",
+    "rank",
+    "tried",
+    "RANKING"
+   ],
+   "requires": []
+  },
+  {
+   "module": "agent/loop.js",
+   "exports": [
+    "PROMPTS",
+    "LIMITS",
+    "DEFAULT_OBJECTIVE",
+    "checkQuestions",
+    "usedBy",
+    "payloadOf"
+   ],
+   "requires": [
+    "./step.js"
+   ]
+  },
+  {
+   "module": "agent/operations.js",
+   "exports": [
+    "planOperation",
+    "REGISTRY"
+   ],
+   "requires": [
+    "../research/template.js"
+   ]
+  },
+  {
+   "module": "agent/report.js",
+   "exports": [
+    "agentReportOf"
+   ],
+   "requires": [
+    "../research/report.js",
+    "./loop.js",
+    "./checks.js"
+   ]
+  },
+  {
+   "module": "agent/step.js",
+   "exports": [
+    "checkStep",
+    "OPERATIONS"
+   ],
+   "requires": []
+  },
+  {
+   "module": "agent/view.js",
+   "exports": [
+    "viewRun",
+    "viewElements",
+    "viewQuality"
+   ],
+   "requires": [
+    "../ai/triage.js"
+   ]
+  },
+  {
+   "module": "ai/payload.js",
+   "exports": [
+    "buildPayload"
+   ],
+   "requires": [
+    "../patterns/statistics.js"
+   ]
+  },
+  {
+   "module": "ai/question.js",
+   "exports": [
+    "questionPayload",
+    "checkQuestion",
+    "KINDS",
+    "RESULTS",
+    "MOST_ELEMENTS"
+   ],
+   "requires": [
+    "./triage.js",
+    "../elements/small-cells.js"
+   ]
+  },
+  {
+   "module": "ai/reply.js",
+   "exports": [
+    "checkReply",
+    "whyRefused"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ai/summary.js",
+   "exports": [
+    "summaryPayload",
+    "checkSummary",
+    "MOST_EVENTS"
+   ],
+   "requires": [
+    "./triage.js",
+    "../labs/flag.js"
+   ]
+  },
+  {
+   "module": "ai/triage.js",
+   "exports": [
+    "triagePayload",
+    "checkTriage",
+    "sendable",
+    "whole",
+    "LABELS",
+    "PER_CALL"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ai/warnings.js",
+   "exports": [
+    "warningsFor"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/classify.js",
+   "exports": [
+    "classify",
+    "isIntervention",
+    "DEFAULT_DIAGNOSIS_CLASSES"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/co-occurrence.js",
+   "exports": [
+    "startCounts",
+    "addPatients",
+    "finishCounts"
+   ],
+   "requires": [
+    "./small-cells.js"
+   ]
+  },
+  {
+   "module": "elements/communities.js",
+   "exports": [
+    "pickLinked",
+    "startPairs",
+    "addPairs",
+    "findGroups"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/compare.js",
+   "exports": [
+    "startComparison",
+    "addComparison",
+    "finishComparison",
+    "finishWithin"
+   ],
+   "requires": [
+    "../patterns/statistics.js",
+    "./small-cells.js"
+   ]
+  },
+  {
+   "module": "elements/encounters.js",
+   "exports": [
+    "startEncounters",
+    "addEncounters",
+    "finishEncounters"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/episodes.js",
+   "exports": [
+    "episodesOf",
+    "GAP_DAYS"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/events.js",
+   "exports": [
+    "nodesOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/link-checks.js",
+   "exports": [
+    "startChecks",
+    "addChecks",
+    "finishChecks"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/medications.js",
+   "exports": [
+    "startJourneys",
+    "addJourneys",
+    "finishJourneys"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/pairs.js",
+   "exports": [
+    "order",
+    "pairTreatments"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/recurrence.js",
+   "exports": [
+    "startRecurrence",
+    "addRecurrence",
+    "finishRecurrence"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/sequences.js",
+   "exports": [
+    "startSequences",
+    "addSequences",
+    "finishSequences",
+    "openSequences"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/similar.js",
+   "exports": [
+    "startSimilar",
+    "addSimilar"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/small-cells.js",
+   "exports": [
+    "maskSmall",
+    "markSmall"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/stability.js",
+   "exports": [
+    "startStability",
+    "addStability",
+    "finishStability"
+   ],
+   "requires": [
+    "node:crypto"
+   ]
+  },
+  {
+   "module": "elements/strata.js",
+   "exports": [
+    "startStrata",
+    "addStrata",
+    "finishStrata",
+    "ageAt",
+    "ageBand"
+   ],
+   "requires": [
+    "../patterns/statistics.js"
+   ]
+  },
+  {
+   "module": "elements/survival.js",
+   "exports": [
+    "startSurvival",
+    "addSurvival",
+    "finishSurvival",
+    "curve"
+   ],
+   "requires": []
+  },
+  {
+   "module": "elements/timing.js",
+   "exports": [
+    "startTiming",
+    "addTiming",
+    "finishTiming",
+    "addFollowUp",
+    "finishFollowUp",
+    "addLabTrend",
+    "finishLabTrend"
+   ],
+   "requires": [
+    "./pairs.js",
+    "./small-cells.js"
+   ]
+  },
+  {
+   "module": "elements/trajectory.js",
+   "exports": [
+    "trajectoryOf"
+   ],
+   "requires": [
+    "./classify.js",
+    "../labs/flag.js"
+   ]
+  },
+  {
+   "module": "fixture/demo.js",
+   "exports": [
+    "demoBundle",
+    "NAMES"
+   ],
+   "requires": []
+  },
+  {
+   "module": "fixture/load.js",
+   "exports": [
+    "loadFixture"
+   ],
+   "requires": [
+    "./syn001.js"
+   ]
+  },
+  {
+   "module": "fixture/planted.js",
+   "exports": [
+    "plantedBundle",
+    "TRUTH",
+    "SYSTEM"
+   ],
+   "requires": [
+    "../ml/random.js"
+   ]
+  },
+  {
+   "module": "fixture/syn001.js",
+   "exports": [
+    "patient",
+    "conditionsAndMedications",
+    "proceduresObservationsImmunizations",
+    "buildFixture"
+   ],
+   "requires": []
+  },
+  {
+   "module": "format/number.js",
+   "exports": [
+    "formatNumber"
+   ],
+   "requires": []
+  },
+  {
+   "module": "import/normalise.js",
+   "exports": [
+    "normalise"
+   ],
+   "requires": [
+    "node:crypto"
+   ]
+  },
+  {
+   "module": "insights/select.js",
+   "exports": [
+    "MODES",
+    "comorbiditiesOf",
+    "matchPatients",
+    "remainingIds",
+    "seriesOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "journey/chat.js",
+   "exports": [
+    "checkTyped",
+    "checkAnswer",
+    "chatPrompt",
+    "chatPayload",
+    "comparePayload",
+    "MOST_TURNS"
+   ],
+   "requires": [
+    "./story.js"
+   ]
+  },
+  {
+   "module": "journey/checks-care.js",
+   "exports": [
+    "careChecks",
+    "pairOf"
+   ],
+   "requires": [
+    "./checks-lab.js"
+   ]
+  },
+  {
+   "module": "journey/checks-lab.js",
+   "exports": [
+    "labChecks",
+    "item",
+    "FEWEST_FOR_SPREAD"
+   ],
+   "requires": []
+  },
+  {
+   "module": "journey/compare.js",
+   "exports": [
+    "fingerprintOf",
+    "alignTo",
+    "similarityOf",
+    "pairsOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "journey/gantt.js",
+   "exports": [
+    "ganttOf",
+    "RECENT_DAYS"
+   ],
+   "requires": [
+    "../elements/episodes.js",
+    "../labs/flag.js"
+   ]
+  },
+  {
+   "module": "journey/links.js",
+   "exports": [
+    "linksOfJourney",
+    "WINDOW_DAYS"
+   ],
+   "requires": []
+  },
+  {
+   "module": "journey/story.js",
+   "exports": [
+    "SECTIONS",
+    "storyPayload",
+    "promptFor",
+    "checkSection",
+    "fields",
+    "cited",
+    "listOf",
+    "readable",
+    "isDiagnosis"
+   ],
+   "requires": [
+    "../ai/summary.js"
+   ]
+  },
+  {
+   "module": "journey/tracks.js",
+   "exports": [
+    "OPERATIONS",
+    "checkTracks",
+    "tracksPrompt",
+    "suits",
+    "keyOf",
+    "MOST_ASKED",
+    "MOST_PER_PATIENT"
+   ],
+   "requires": [
+    "./story.js"
+   ]
+  },
+  {
+   "module": "labs/detail.js",
+   "exports": [
+    "labDetail"
+   ],
+   "requires": [
+    "./flag.js"
+   ]
+  },
+  {
+   "module": "labs/flag.js",
+   "exports": [
+    "flagOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "labs/groups.js",
+   "exports": [
+    "startLabGroups",
+    "addLabGroups",
+    "finishLabGroups"
+   ],
+   "requires": []
+  },
+  {
+   "module": "labs/scatter.js",
+   "exports": [
+    "startScatter",
+    "addScatter",
+    "maskGrid",
+    "finishScatter"
+   ],
+   "requires": [
+    "./spread.js"
+   ]
+  },
+  {
+   "module": "labs/spread.js",
+   "exports": [
+    "LEAST",
+    "at",
+    "sorted",
+    "binOf",
+    "mask",
+    "startSpread",
+    "addSpread",
+    "finishSpread"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/align.js",
+   "exports": [
+    "align"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/boost.js",
+   "exports": [
+    "fitBoost",
+    "predictBoost"
+   ],
+   "requires": [
+    "./logistic.js"
+   ]
+  },
+  {
+   "module": "ml/cox-check.js",
+   "exports": [
+    "checkProportional"
+   ],
+   "requires": [
+    "./logrank.js"
+   ]
+  },
+  {
+   "module": "ml/cox.js",
+   "exports": [
+    "cox"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/fpgrowth.js",
+   "exports": [
+    "associationRules"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/group-report.js",
+   "exports": [
+    "groupReport"
+   ],
+   "requires": [
+    "./hcluster.js",
+    "./stability.js",
+    "./topic-stability.js"
+   ]
+  },
+  {
+   "module": "ml/hcluster.js",
+   "exports": [
+    "cluster"
+   ],
+   "requires": [
+    "./random.js"
+   ]
+  },
+  {
+   "module": "ml/isolation.js",
+   "exports": [
+    "isolationScores"
+   ],
+   "requires": [
+    "./random.js"
+   ]
+  },
+  {
+   "module": "ml/lda.js",
+   "exports": [
+    "lda"
+   ],
+   "requires": [
+    "./random.js"
+   ]
+  },
+  {
+   "module": "ml/logistic.js",
+   "exports": [
+    "fitLogistic",
+    "predictLogistic",
+    "sigmoid"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/logrank.js",
+   "exports": [
+    "logrank",
+    "compareCurves",
+    "erfc"
+   ],
+   "requires": [
+    "../elements/survival.js"
+   ]
+  },
+  {
+   "module": "ml/markov.js",
+   "exports": [
+    "transitions"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/prediction-report.js",
+   "exports": [
+    "predictionReport",
+    "predictionData"
+   ],
+   "requires": [
+    "./split.js",
+    "./logistic.js",
+    "./boost.js",
+    "./scoring.js",
+    "./random.js"
+   ]
+  },
+  {
+   "module": "ml/prefixspan.js",
+   "exports": [
+    "prefixSpan"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/random.js",
+   "exports": [
+    "random"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/rare.js",
+   "exports": [
+    "rareCombinations"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/scoring.js",
+   "exports": [
+    "auc",
+    "score"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/sequence-report.js",
+   "exports": [
+    "sequenceReport"
+   ],
+   "requires": [
+    "./prefixspan.js"
+   ]
+  },
+  {
+   "module": "ml/split.js",
+   "exports": [
+    "byPatient",
+    "atIndex"
+   ],
+   "requires": [
+    "./random.js"
+   ]
+  },
+  {
+   "module": "ml/stability.js",
+   "exports": [
+    "groupStability"
+   ],
+   "requires": [
+    "./split.js"
+   ]
+  },
+  {
+   "module": "ml/timelines.js",
+   "exports": [
+    "codeSets",
+    "timelines",
+    "keyOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "ml/topic-stability.js",
+   "exports": [
+    "topicStability"
+   ],
+   "requires": [
+    "./lda.js",
+    "./stability.js"
+   ]
+  },
+  {
+   "module": "patterns/branches.js",
+   "exports": [
+    "pathAfter",
+    "startTree",
+    "addPath",
+    "maskTree",
+    "MOST_DEPTH"
+   ],
+   "requires": []
+  },
+  {
+   "module": "patterns/cohort.js",
+   "exports": [
+    "generateCohort",
+    "SCENARIOS",
+    "WINDOW"
+   ],
+   "requires": []
+  },
+  {
+   "module": "patterns/definition.js",
+   "exports": [
+    "definePattern",
+    "stepsOf",
+    "elementsOf",
+    "MOST_STEPS",
+    "LAB_STEPS"
+   ],
+   "requires": [
+    "node:crypto"
+   ]
+  },
+  {
+   "module": "patterns/discover.js",
+   "exports": [
+    "startDiscovery",
+    "addPatient",
+    "endLevel",
+    "chainsOf",
+    "MOST_LENGTH",
+    "MOST_ELEMENTS",
+    "BEAM",
+    "MOST_SHOWN"
+   ],
+   "requires": [
+    "./outcome.js"
+   ]
+  },
+  {
+   "module": "patterns/evidence.js",
+   "exports": [
+    "evidenceOf",
+    "evidenceFromStates"
+   ],
+   "requires": [
+    "../elements/small-cells.js",
+    "./outcome.js",
+    "./statistics.js"
+   ]
+  },
+  {
+   "module": "patterns/lab-steps.js",
+   "exports": [
+    "stepTimes"
+   ],
+   "requires": [
+    "../labs/flag.js",
+    "../population/values.js",
+    "../similar/labs.js"
+   ]
+  },
+  {
+   "module": "patterns/label.js",
+   "exports": [
+    "lifecycleLabel"
+   ],
+   "requires": []
+  },
+  {
+   "module": "patterns/outcome.js",
+   "exports": [
+    "outcomeOf",
+    "EXCLUDED"
+   ],
+   "requires": [
+    "../elements/pairs.js"
+   ]
+  },
+  {
+   "module": "patterns/patient-steps.js",
+   "exports": [
+    "patientSteps"
+   ],
+   "requires": [
+    "./definition.js",
+    "./outcome.js"
+   ]
+  },
+  {
+   "module": "patterns/statistics.js",
+   "exports": [
+    "crudeStatistics",
+    "wilson",
+    "statesOf",
+    "STATES",
+    "LIMITS"
+   ],
+   "requires": [
+    "./outcome.js"
+   ]
+  },
+  {
+   "module": "population/burden.js",
+   "exports": [
+    "startBurden",
+    "addBurden",
+    "burdenOf",
+    "SIZES"
+   ],
+   "requires": []
+  },
+  {
+   "module": "population/goes-with.js",
+   "exports": [
+    "goesWith"
+   ],
+   "requires": []
+  },
+  {
+   "module": "population/lab-summary.js",
+   "exports": [
+    "addLabs",
+    "labsOf"
+   ],
+   "requires": [
+    "../labs/flag.js",
+    "../similar/labs.js",
+    "./values.js"
+   ]
+  },
+  {
+   "module": "population/values.js",
+   "exports": [
+    "startValues",
+    "addValues",
+    "finishValues",
+    "HIGH",
+    "LOW",
+    "NORMAL"
+   ],
+   "requires": [
+    "../labs/flag.js",
+    "../labs/spread.js"
+   ]
+  },
+  {
+   "module": "research/builtins.js",
+   "exports": [
+    "BUILT_IN"
+   ],
+   "requires": []
+  },
+  {
+   "module": "research/care-path.js",
+   "exports": [
+    "startCarePaths",
+    "addCarePath",
+    "carePathsOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "research/cohort.js",
+   "exports": [
+    "startCohort",
+    "addToCohort",
+    "reasonToLeave",
+    "followUpOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "research/comparison.js",
+   "exports": [
+    "startComparison",
+    "addToComparison",
+    "comparisonOf"
+   ],
+   "requires": [
+    "./outcomes.js"
+   ]
+  },
+  {
+   "module": "research/outcomes.js",
+   "exports": [
+    "STATES",
+    "outcomeOf",
+    "startOutcomes",
+    "addOutcome",
+    "outcomesOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "research/pathway.js",
+   "exports": [
+    "expandPathway"
+   ],
+   "requires": []
+  },
+  {
+   "module": "research/report.js",
+   "exports": [
+    "reportOf",
+    "clean",
+    "section"
+   ],
+   "requires": []
+  },
+  {
+   "module": "research/surveillance.js",
+   "exports": [
+    "startPeriods",
+    "addPeriods",
+    "periodsOf"
+   ],
+   "requires": []
+  },
+  {
+   "module": "research/template.js",
+   "exports": [
+    "cleanTemplate",
+    "cleanCohort",
+    "MISSIONS",
+    "OPERATIONS",
+    "CATEGORIES"
+   ],
+   "requires": []
+  },
+  {
+   "module": "similar/events.js",
+   "exports": [
+    "EVENT_LENSES",
+    "firstOf"
+   ],
+   "requires": [
+    "../elements/strata.js"
+   ]
+  },
+  {
+   "module": "similar/group-labs.js",
+   "exports": [
+    "startGroupLabs",
+    "addGroupLabs",
+    "finishGroupLabs"
+   ],
+   "requires": [
+    "../population/values.js",
+    "../labs/spread.js",
+    "./labs.js"
+   ]
+  },
+  {
+   "module": "similar/heatmap.js",
+   "exports": [
+    "heatmapOf",
+    "COLUMNS"
+   ],
+   "requires": [
+    "./match.js"
+   ]
+  },
+  {
+   "module": "similar/labs.js",
+   "exports": [
+    "LAB_LENSES",
+    "PICKS",
+    "TRENDS",
+    "trendOf"
+   ],
+   "requires": [
+    "../labs/flag.js",
+    "../labs/spread.js",
+    "../population/values.js"
+   ]
+  },
+  {
+   "module": "similar/match.js",
+   "exports": [
+    "matchGroup",
+    "codesOf",
+    "keyOf",
+    "overlapOf",
+    "LENSES",
+    "MODES",
+    "OVERLAP"
+   ],
+   "requires": [
+    "./labs.js",
+    "./events.js"
+   ]
+  },
+  {
+   "module": "similar/split.js",
+   "exports": [
+    "cleanSplit",
+    "sideOf",
+    "splitViewOf"
+   ],
+   "requires": [
+    "./labs.js",
+    "./match.js"
+   ]
+  },
+  {
+   "module": "similar/tfidf.js",
+   "exports": [
+    "weightedMatches"
+   ],
+   "requires": []
+  },
+  {
+   "module": "similar/variation.js",
+   "exports": [
+    "variationOf",
+    "demographicsOf",
+    "besideBatch"
+   ],
+   "requires": [
+    "../labs/spread.js",
+    "./match.js"
+   ]
+  }
+ ]
+}
