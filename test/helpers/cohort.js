@@ -25,11 +25,42 @@ function fakeCohort() {
       }];
     },
   };
-  for (let id = 1; id <= 5; id += 1) {
+  for (let id = 1; id <= 8; id += 1) {
     routes[`POST /api/cohorts/${id}/activate`] = () => { activate(id); return [200, {}]; };
     routes[`POST /api/cohorts/${id}/deactivate`] = () => { cohorts.find((c) => c.id === id).is_active = false; return [200, {}]; };
   }
-  return { routes, activate, active: () => cohorts.find((c) => c.is_active)?.id };
+  // Imports are kept by resource id, and the analytic then counts them, as the real app does.
+  const batches = new Map();
+  routes['POST /api/init-schema'] = () => [200, {}];
+  routes['POST /api/import-fhir'] = ({ batchId, bundle }, req) => {
+    if (req.headers['x-import-password'] !== 'import-password') return [401, { code: 'IMPORT_PASSWORD_REQUIRED' }];
+    const held = batches.get(batchId) || new Map();
+    batches.set(batchId, held);
+    for (const { resource } of bundle.entry) held.set(`${resource.resourceType}/${resource.id}`, resource);
+    const n = (type) => bundle.entry.filter((e) => e.resource.resourceType === type).length;
+    return [200, { imported: {
+      patients: n('Patient'), conditions: n('Condition'), observations: n('Observation'),
+      medications: n('MedicationRequest'), skipped: 0,
+    } }];
+  };
+  const seeded = routes['POST /api/analytics/catalog/run'];
+  routes['POST /api/analytics/catalog/run'] = (body) => {
+    const held = batches.get(body.batchId);
+    if (!held) return seeded(body);
+    const all = [...held.values()];
+    const codes = new Map();
+    for (const c of all.filter((r) => r.resourceType === 'Condition')) {
+      const { code } = c.code.coding[0];
+      codes.set(code, [...(codes.get(code) || []), c.subject.reference]);
+    }
+    const rows = [...codes].map(([code, who]) => ({ code, patients: new Set(who).size, records: who.length }));
+    const patients = all.filter((r) => r.resourceType === 'Patient').length;
+    return [200, {
+      scope: { patients, cohort: { id: body.cohortId }, batches: [body.batchId] },
+      sections: [{ name: 'prevalence', columns: ['code', 'patients', 'records'], rows }],
+    }];
+  };
+  return { routes, batches, activate, active: () => cohorts.find((c) => c.is_active)?.id };
 }
 
 module.exports = { fakeCohort };
