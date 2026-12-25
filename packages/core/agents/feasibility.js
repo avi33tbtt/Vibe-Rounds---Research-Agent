@@ -72,6 +72,9 @@ async function compareCandidates({ pool, model, studyId, userId, datasetId, thre
   const chosen = output.alternative || candidates.find((c) => c.id === output.chosen);
   return {
     assessed: candidates.map(({ id, verdict, dimensions: d }) => ({ id, verdict, dimensions: d })),
+    // The reason a candidate cannot be run is stated by code, not left to the model's wording.
+    reasons: candidates.filter((c) => c.verdict === 'fail').map((c) => ({ candidateId: c.id,
+      failed: NAMES.filter((n) => c.dimensions[n] === 'fail') })),
     chosen: chosen ? { candidateId: output.alternative?.candidateId ?? chosen.id, definition: chosen.definition,
       demoValues: demoValues(chosen.definition), alternative: Boolean(output.alternative) } : null,
     why: output.why, noLongerAnswers: output.noLongerAnswers || null, thresholds,
