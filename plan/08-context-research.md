@@ -29,3 +29,14 @@ A patient observation may start a population question, and a population finding 
 - Drafts are shown as drafts. A checksum proves the bytes, not clinical correctness (R10).
 - Patient-level output never reaches a model (R8). Agents see item descriptions and masked aggregates.
 - Patient views describe what is recorded. "No record found" is not "not done". No treatment advice (§17).
+
+### Every coded field is a research variable
+A form or element does not need to name an analytic to be useful. Each coded field (system, code, unit) is a variable that studies can use as eligibility, exposure, outcome or covariate, with the engine's own capabilities as well as app analytics.
+
+| Part | Decides |
+|---|---|
+| Form or element | what to look at |
+| Approved capabilities | what can be computed |
+| Patient data | whether the field is recorded, and for how long |
+
+A field without a code is listed as unusable with a reason. Where content states no outcome, time window or comparison, an agent may suggest one; it counts only once the user approves the protocol (R4). Threshold rules keep their source and review status; with neither, they are demo limits (R10).
