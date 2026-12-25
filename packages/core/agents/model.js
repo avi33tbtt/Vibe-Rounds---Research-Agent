@@ -2,6 +2,7 @@
 const { createHash } = require('node:crypto');
 const { askModel } = require('./provider');
 const { readSettings, open } = require('./settings');
+const { guard } = require('./guard');
 
 async function usable(db, secret) {
   const s = await readSettings(db);
@@ -30,8 +31,10 @@ async function reserve(pool, studyId, maxCalls, row) {
 
 function createModel({ pool, secret = process.env.APP_SECRET, ask = askModel }) {
   return {
-    async call({ studyId, role, system, user }) {
+    // `input` leaves only as far as `shape` allows it (R8). `system` is fixed text from this code.
+    async call({ studyId, role, system, input, shape }) {
       const s = await usable(pool, secret);
+      const user = JSON.stringify(await guard(pool, shape, input));
       const hash = createHash('sha256').update(system).digest('hex');
       await reserve(pool, studyId, s.maxCalls, [role, s.provider, s.model, hash]);
       return ask(s, { system, user, maxTokens: s.maxTokens });

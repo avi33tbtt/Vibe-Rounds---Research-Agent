@@ -16,7 +16,7 @@ async function study(pool) {
 test('off by default, key sealed and never shown, budget enforced', async (t) => {
   const pool = await freshDb(t);
   const studyId = await study(pool);
-  const call = { studyId, role: 'r', system: 's', user: 'u' };
+  const call = { studyId, role: 'r', system: 's', input: 'u', shape: { text: 10 } };
   const stub = stubAsk(['one', 'two', 'three']);
   const off = createModel({ pool, secret: SECRET, ask: stub.ask });
   await assert.rejects(off.call(call), /AI is off/);
