@@ -38,7 +38,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | C3 | Same for Patterns, plus list of pure modules to vendor | S | – | §5.7 | DONE |
 | C4 | Manifest JSON Schema and validator. Check: the §5.2 example validates; broken ones fail | S | S2 | §5.2 | DONE |
 | C5 | Registry tables, index, describe, version, status | S | C4, S3 | §5.3 | DONE |
-| C6 | Integrity and compatibility gates. Check: one changed byte is refused | S | C5 | §5.3 | TODO |
+| C6 | Integrity and compatibility gates. Check: one changed byte is refused | S | C5 | §5.3 | DONE |
 | C7 | Validation gate with golden fixtures. Check: nondeterministic fixture fails | S | C6 | §5.3 | TODO |
 | C8 | Permission gate, approve and revoke. Check: unapproved cannot execute | S | C7, S4 | R1 | TODO |
 | C9 | Execution interface: contracts, limits, provenance | S | C8 | §5.4 | TODO |
@@ -158,3 +158,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C3 Patterns inventory (from source) and five modules to vendor.
 - 2026-12-25: C4 Manifest schema and validator. The §5.2 example validates with its 'service | package' placeholder set to package.
 - 2026-12-25: C5 Capability registry: index, describe, versions, status enforced by the database.
+- 2026-12-25: C6 Integrity and compatibility gates (packages only; services wait for K1). One changed byte is refused.
