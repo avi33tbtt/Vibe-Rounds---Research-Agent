@@ -8,7 +8,7 @@ const { sha256: hashProtocol } = require('../canonical');
 const TEXTS = ['question', 'rationale', 'design', 'population', 'analysisPlan'];
 const LISTS = ['exposures', 'outcomes', 'limitations', 'requiredData'];
 // cohort: the machine-readable definition. Optional while drafting; needed to check feasibility or run.
-const FIELDS = [...TEXTS, ...LISTS, 'followUp', 'eligibility', 'cohort', 'thresholds', 'analyses'];
+const FIELDS = [...TEXTS, ...LISTS, 'followUp', 'eligibility', 'cohort', 'thresholds', 'analyses', 'sensitivity'];
 const CLOSED = ['complete', 'rejected', 'cancelled', 'failed'];
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -32,6 +32,12 @@ function validateProtocol(p) {
       && Object.keys(a).sort().join() === 'capability,checksum,version'
       && isText(a.capability) && isText(a.version) && /^[0-9a-f]{64}$/.test(a.checksum)))) {
     errors.push('analyses: list of { capability, version, checksum } required');
+  }
+  // Declared before approval, so they cannot be picked after seeing results.
+  const changes = ['minDays', 'percent', 'baselineDays'];
+  if (p.sensitivity !== undefined && !(Array.isArray(p.sensitivity) && p.sensitivity.every((s) => s && isText(s.name)
+      && Object.keys(s).every((k) => k === 'name' || (changes.includes(k) && Number.isInteger(s[k]) && s[k] >= 0))))) {
+    errors.push(`sensitivity: list of { name, ${changes.join(', ')} } required`);
   }
   return errors;
 }

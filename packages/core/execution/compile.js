@@ -9,7 +9,7 @@ const { feedFor } = require('./feeds');
 
 async function compile(db, { versionId, datasetId }) {
   const version = await assertRunnable(db, versionId);
-  const { cohort, analyses = [] } = version.content;
+  const { cohort, analyses = [], sensitivity = [] } = version.content;
   if (!cohort) throw new Error('the protocol states no cohort definition');
   await loadElements(db, cohort); // every pinned element exists
   const hash = await snapshot(db, datasetId);
@@ -26,6 +26,8 @@ async function compile(db, { versionId, datasetId }) {
     steps.push({ id: `analysis_${i + 1}`, kind: 'capability', needs: ['cohort'], feed,
       capability: a.capability, version: a.version, checksum: a.checksum });
   }
+  const kinds = ['descriptive', 'comparative', 'longitudinal', 'missingness', ...(sensitivity.length ? ['sensitivity'] : [])];
+  steps.push(...kinds.map((kind) => ({ id: kind, kind: 'result', needs: ['cohort'], result: kind })));
   const planHash = sha256({ protocol: version.hash, steps });
   const values = [versionId, datasetId, hash, JSON.stringify(steps), planHash];
   await db.query(

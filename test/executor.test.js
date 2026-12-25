@@ -24,7 +24,8 @@ async function ready(t) {
 test('runs every step, logs it, and does not run a finished step twice', async (t) => {
   const { pool, run, go, names, state } = await ready(t);
   assert.strictEqual((await go()).status, 'succeeded');
-  assert.deepStrictEqual(await names('succeeded'), ['data', 'cohort', 'describe', 'analysis_1', 'run']);
+  assert.deepStrictEqual(await names('succeeded'), ['data', 'cohort', 'describe', 'analysis_1', 'descriptive', 'comparative',
+    'longitudinal', 'missingness', 'run']);
   assert.strictEqual(await state(), 'evaluating');
   const log = await runLog(pool, run.id);
   const analysis = log.steps.find((s) => s.name === 'analysis_1' && s.status === 'succeeded').detail;

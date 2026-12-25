@@ -10,6 +10,7 @@ const { snapshot } = require('../context/adapter');
 const { cohortRows, cohortCounts, mask } = require('../feasibility/cohort');
 const { sha256 } = require('../canonical');
 const { FEEDS, analysable } = require('./feeds');
+const { result } = require('./results');
 const { pauseRun } = require('./deviations');
 const { compile } = require('./compile');
 
@@ -49,6 +50,9 @@ const KINDS = {
   },
   async describe({ db, plan, run }) {
     return cohortCounts(db, plan.dataset_id, run.content.cohort);
+  },
+  async result({ db, plan, run }, step) {
+    return { label: 'dataset finding', data: await result(db, plan.dataset_id, run.content, step.result) };
   },
   async capability({ db, plan, run, userId, runner, root, done }, step) {
     const cap = await assertExecutable(db, step.capability, step.version);
