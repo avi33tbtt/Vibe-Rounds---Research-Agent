@@ -29,19 +29,23 @@ function unitOf(o) {
 function codedFields(body) {
   const out = [];
   const add = (field, sys, code, unit) => out.push({ field, system: system(sys), code: String(code), unit, reason: null });
-  const walk = (v, at, unit) => {
-    if (Array.isArray(v)) return v.forEach((x) => walk(x, at, unit));
+  // A field is named by the nearest thing around the code that has a name, else by the key holding it.
+  const walk = (v, key, owner, unit) => {
+    if (Array.isArray(v)) return v.forEach((x) => walk(x, key, owner, unit));
     if (!v || typeof v !== 'object') return;
-    const name = String(v.linkId || v.id || v.name || v.item || at);
+    const own = v.linkId || v.id || v.name || v.item;
+    const named = own ? String(own) : owner;
+    const name = named || key;
     const here = unitOf(v) || unit;
     if (typeof v.system === 'string' && typeof v.code === 'string' && !v.system.includes('unitsofmeasure')) add(name, v.system, v.code, here);
-    for (const key of ['loinc', 'snomed', 'icd10']) if (typeof v[key] === 'string') add(name, key, v[key], here);
+    for (const k of ['loinc', 'snomed', 'icd10']) if (typeof v[k] === 'string') add(name, k, v[k], here);
     list(v.rxnorm).forEach((c) => add(name, 'rxnorm', c, null));
-    for (const [key, child] of Object.entries(v)) {
-      if (!['generator', 'extension', 'rxnorm'].includes(key)) walk(child, key === 'code' || key === 'coding' ? name : key, here);
+    for (const [k, child] of Object.entries(v)) {
+      if (!['generator', 'extension', 'rxnorm'].includes(k)) walk(child, k, named, here);
     }
   };
-  walk(body, 'item', null);
+  // The item's own id names no field.
+  for (const [k, child] of Object.entries(body)) if (k !== 'generator') walk(child, k, null, null);
   return out;
 }
 
