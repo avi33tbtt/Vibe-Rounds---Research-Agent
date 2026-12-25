@@ -59,6 +59,7 @@ function createApp({ pool, allowPrivateFhir = false, secret = process.env.APP_SE
   app.use('/api', require('./routes/capabilities')({ pool }));
   app.use('/api', require('./routes/admin')({ pool }));
   app.use('/api', require('./routes/ai')({ pool, model, secret }));
+  app.use('/api', require('./routes/agents')({ pool, model }));
   app.use('/api', require('./routes/terminology')({ pool }));
   app.use('/api', require('./routes/data')({ pool, allowPrivateFhir }));
 

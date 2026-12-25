@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { useAction, ErrorState, Empty } from '../ui.jsx';
 import { TEXTS, LISTS, JSONS, toForm, fromForm } from '../protocol.js';
 import Feasibility from './Feasibility.jsx';
+import Suggest from './Suggest.jsx';
 
 const NEXT = { draft: 'knowledge', knowledge: 'designed', designed: 'feasibility', feasibility: 'protocol-ready' };
 const CLOSED = ['complete', 'rejected', 'cancelled', 'failed'];
@@ -63,6 +64,7 @@ export default function Plan({ study, user, reload }) {
       )}
       {error && <ErrorState error={error} />}
       {editing && <Editor key={latest?.id || 0} study={study} latest={latest} onSaved={() => { setEditing(false); reload(); }} />}
+      {canWrite && <Suggest study={study} reload={reload} />}
       {latest ? (
         <>
           <section className="card"><h2>Protocol, version {latest.version}</h2><ProtocolView content={latest.content} /></section>

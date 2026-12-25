@@ -19,7 +19,12 @@ export default function Study({ user, args: [id, tab = 'plan'] }) {
         <>
           <p><a href="#/studies">Back to studies</a></p>
           <h1>{study.title} <span className="tag">{study.state}</span></h1>
-          <p className="notice">Mode: human-operated</p>
+          <label>Mode
+            <select value={study.mode} disabled={user.role === 'reviewer'} onChange={async (e) => { await api(`/studies/${study.id}/mode`, { mode: e.target.value }); load.reload(); }}>
+              <option value="human">Human-operated</option>
+              <option value="auto" disabled>Auto (not built yet)</option>
+            </select>
+          </label>
           <p><button className="plain" onClick={async () => download(`study-${study.id}.json`, await api(`/studies/${study.id}/file`))}>Save study file</button></p>
           <nav className="row">{Object.entries(TABS).map(([key, t]) => (
             <a key={key} href={`#/study/${study.id}/${key}`} aria-current={key === tab ? 'page' : undefined}>{t.label}</a>
