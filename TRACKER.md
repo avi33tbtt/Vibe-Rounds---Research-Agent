@@ -44,7 +44,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | C9 | Execution interface: contracts, limits, provenance | S | C8 | §5.4 | DONE |
 | C10 | Package runtime: separate process, no network, time and memory limits | S | C9 | §5.5, R3 | DONE |
 | C11 | Vendor first pure module (log-rank) with manifest and fixture. Check: runs end to end | S | C10, C3 | §5.5 | DONE |
-| C12 | Vendor survival, Cox, logistic | S | C11 | §5.7 | TODO |
+| C12 | Vendor survival, Cox, logistic | S | C11 | §5.7 | DONE |
 | C13 | Vendor case temporal patterns and small-cell masking | S | C11, C2 | §5.7 | TODO |
 | C14 | Fix Cohort licence mismatch (Cohort repo) | S | – | §5.7 | TODO |
 | C15 | Add `capability` role and check script (Marketplace repo). Check: both apps still sync | S | C4 | §5.7 | TODO |
@@ -164,3 +164,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C9 execute(): input and output contracts, size limits, provenance, append-only record.
 - 2026-12-25: C10 Sandbox: separate process, bare VM context, time and memory limits; OS network namespace only where the host allows it.
 - 2026-12-25: C11 Vendored Patterns log-rank at a pinned commit with manifest and fixtures; runs end to end in the sandbox. Chi-square matched an independent calculation.
+- 2026-12-25: C12 Vendored Kaplan-Meier, Cox and logistic with small-group refusal; fixtures matched statsmodels/scipy.
