@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { api } from '../api.js';
 import { View, useLoad, Empty } from '../ui.jsx';
 
@@ -40,11 +41,23 @@ export function PatientView({ view }) {
 }
 
 export default function Patient({ args: [datasetId, patientId] }) {
-  const load = useLoad(() => api(`/datasets/${datasetId}/patients/${encodeURIComponent(patientId)}`), [datasetId, patientId]);
+  const [item, setItem] = useState('');
+  const items = useLoad(() => api(`/datasets/${datasetId}/context`), [datasetId]);
+  const query = item ? `?${new URLSearchParams(JSON.parse(item))}` : '';
+  const load = useLoad(() => api(`/datasets/${datasetId}/patients/${encodeURIComponent(patientId)}${query}`),
+    [datasetId, patientId, item]);
   return (
     <>
       <p><a href="#/context">Back to context</a></p>
       <h1>{patientId}</h1>
+      <label>List fields with no record for
+        <select value={item} onChange={(e) => setItem(e.target.value)}>
+          <option value="">No item</option>
+          {(items.data || []).map((i) => (
+            <option key={`${i.list}/${i.sha256}`} value={JSON.stringify({ role: i.role, itemId: i.itemId })}>{i.itemId} ({i.role})</option>
+          ))}
+        </select>
+      </label>
       <View load={load}>{(view) => <PatientView view={view} />}</View>
     </>
   );
