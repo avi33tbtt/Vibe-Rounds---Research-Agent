@@ -18,7 +18,7 @@ Status: `TODO` `DONE` `BLOCKED`
 |---|---|---|---|---|---|
 | S1 | Owner confirms D1–D5; record in DECISIONS.md | S | – | §16 | DONE |
 | S2 | Skeleton, `npm test`, lint, CI. Check: CI green | S | S1 | §11 | DONE |
-| S3 | Postgres, migration runner. Check: empty database migrates twice safely | S | S2 | §11 | TODO |
+| S3 | Postgres, migration runner. Check: empty database migrates twice safely | S | S2 | §11 | DONE |
 | S4 | Login, roles, audit on every route | S | S3 | §13 | TODO |
 
 ## P1 Study core
@@ -146,3 +146,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: Added the two modes (§9.1) and app interface (§9.2), with their rows.
 - 2026-12-25: S1 D1–D5 recorded as assumed defaults (owner to overrule in DECISIONS.md).
 - 2026-12-25: S2 CI green on GitHub Actions.
+- 2026-12-25: S3 Migration runner; empty database migrates twice (local PostgreSQL 16).
