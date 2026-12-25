@@ -48,7 +48,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | C13 | Vendor case temporal patterns and small-cell masking | S | C11, C2 | §5.7 | DONE |
 | C14 | Fix Cohort licence mismatch (Cohort repo) | S | – | §5.7 | DONE |
 | C15 | Add `capability` role and check script (Marketplace repo). Check: both apps still sync | S | C4 | §5.7 | DONE |
-| C16 | Marketplace discovery: verify checksums, register as `discovered` only | S | C15, C5 | §5.1 | TODO |
+| C16 | Marketplace discovery: verify checksums, register as `discovered` only | S | C15, C5 | §5.1 | DONE |
 
 ## P3 Data and context layers
 | ID | Task and check | Size | Needs | Ref | Status |
@@ -168,3 +168,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C13 Vendored case temporal patterns (patient-level) and small-cell masking; run end to end in the sandbox.
 - 2026-12-25: C14 Cohort repo be88acb: package.json and lock file now say MIT, matching LICENSE.
 - 2026-12-25: C15 Marketplace 0ccc315: role capability, six manifests, check script in CI; both apps sync the new content.
+- 2026-12-25: C16 Discovery verifies length and sha256 and registers manifests as discovered only.
