@@ -48,13 +48,29 @@ async function verifyCohort(conn, batchId, want) {
   return cohortId;
 }
 
+async function verifyCase(conn, batchId, want) {
+  const { batches } = await conn.request('GET', '/api/db-overview');
+  const held = batches?.find((b) => b.batchId === batchId)?.overview;
+  if (!held) throw new ConnectorError('case', 'mismatch', `the app has no batch ${batchId}`);
+  for (const [theirs, ours] of [['Patients', 'patients'], ['Conditions', 'conditions'],
+    ['Observations', 'observations'], ['Medications', 'medications']]) {
+    compare('case', ours, held[theirs], want.totals[ours]);
+  }
+  return null;
+}
+
+// Both apps take a bundle the same way. The Case app also asks the sender to attest the data use; datasets here
+// are synthetic only (R9).
+const importFhir = (extra) => async (conn, batchId, bundle, importPassword) => {
+  const headers = { 'x-import-password': importPassword };
+  await conn.request('POST', '/api/init-schema', { headers, body: {} });
+  return (await conn.request('POST', '/api/import-fhir', { headers, body: { batchId, bundle, ...extra } })).imported;
+};
+
 const APPS = {
+  case: { send: importFhir({ attested: true }), verify: verifyCase },
   cohort: {
-    async send(conn, batchId, bundle, importPassword) {
-      const headers = { 'x-import-password': importPassword };
-      await conn.request('POST', '/api/init-schema', { headers, body: {} });
-      return (await conn.request('POST', '/api/import-fhir', { headers, body: { batchId, bundle } })).imported;
-    },
+    send: importFhir(),
     verify: verifyCohort,
   },
 };
@@ -90,7 +106,7 @@ async function verifyLoad(pool, conn, datasetId) {
     throw new ConnectorError(conn.app, 'mismatch', 'the dataset has changed since it was loaded');
   }
   const cohortId = await appFor(conn.app).verify(conn, load.batch, expected(await adapter.resources(pool, datasetId)));
-  return { ...load, cohortId };
+  return { ...load, ...(cohortId && { cohortId }) };
 }
 
 module.exports = { loadDataset, verifyLoad, batchFor, expected };
