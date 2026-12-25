@@ -3,6 +3,8 @@ const express = require('express');
 const { act, read, write, idOf, found, Refused } = require('./http');
 const { runAgent } = require('../../../packages/core/agents/loop');
 const { advisor, partsOf, merge } = require('../../../packages/core/agents/advisor');
+const { control } = require('../../../packages/core/agents/auto');
+const { readSettings } = require('../../../packages/core/agents/settings');
 const { addVersion } = require('../../../packages/core/study/protocol');
 
 module.exports = ({ pool, model }) => {
@@ -13,8 +15,12 @@ module.exports = ({ pool, model }) => {
 
   r.post('/studies/:id/mode', write, act(async (req) => {
     const study = await studyOf(req.params.id);
-    if (req.body?.mode !== 'human') throw new Refused(400, 'only human-operated mode is available yet');
-    return one('UPDATE study SET mode = $2 WHERE id = $1 RETURNING id, mode', [study.id, 'human']);
+    const mode = req.body?.mode;
+    if (!['human', 'auto'].includes(mode)) throw new Refused(400, 'the mode is human or auto');
+    if (mode === 'auto' && !(await readSettings(pool)).enabled) throw new Refused(400, 'auto mode needs a model; an admin turns it on in Settings');
+    // Leaving auto mode is a take over: a run in progress hands back at its next stage.
+    if (mode === 'human' && study.mode === 'auto') await control(pool, { studyId: study.id, userId: req.user.id, kind: 'takeover' });
+    return one('UPDATE study SET mode = $2 WHERE id = $1 RETURNING id, mode', [study.id, mode]);
   }));
 
   r.get('/studies/:id/suggestions', read, act(async (req) => (await pool.query(

@@ -30,7 +30,7 @@ test('ask, edit, accept or reject a suggestion; only an accept changes the proto
   const third = (await ask()).body;
   assert.strictEqual((await user(`/suggestions/${third.id}`, { accept: false })).body.outcome, 'rejected');
   assert.strictEqual((await versions()).length, 2);
-  assert.strictEqual((await user(`/studies/${studyId}/mode`, { mode: 'auto' })).status, 400);
+  assert.strictEqual((await user(`/studies/${studyId}/mode`, { mode: 'robot' })).status, 400);
 
   const { load, html } = await loadWeb(t);
   const { Suggestion } = await load('screens/Suggest.jsx');
