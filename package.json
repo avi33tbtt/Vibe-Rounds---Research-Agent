@@ -1,0 +1,20 @@
+{
+  "name": "viberounds-research-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype. Synthetic data only. Not for clinical use.",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node apps/api/server.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "node scripts/lint.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
