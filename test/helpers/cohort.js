@@ -5,6 +5,7 @@ function fakeCohort() {
     { id: 2, name: 'women', criteria_sql: 'x', population_scope: 'batch:b1', is_active: false },
   ];
   const activate = (id) => cohorts.forEach((c) => { c.is_active = c.id === id; });
+  const common = { 1: 40, 2: 20 };
   const routes = {
     'GET /api/cohorts': () => [200, { cohorts }],
     'POST /api/cohorts': (body) => {
@@ -16,7 +17,7 @@ function fakeCohort() {
     'POST /api/analytics/catalog/run': (body) => {
       const cohort = cohorts.find((c) => c.id === body.cohortId) || cohorts.find((c) => c.is_active);
       const rows = [
-        { code: 'common', display: 'Common', patients: cohort.id === 2 ? 20 : 40, records: 41, pct_of_patients: 80 },
+        { code: 'common', display: 'Common', patients: common[cohort.id], records: 41, pct_of_patients: 80 },
         { code: 'rare', display: 'Rare', patients: 3, records: 3, pct_of_patients: 6 },
       ];
       return [200, {
@@ -60,7 +61,7 @@ function fakeCohort() {
       sections: [{ name: 'prevalence', columns: ['code', 'patients', 'records'], rows }],
     }];
   };
-  return { routes, batches, activate, active: () => cohorts.find((c) => c.is_active)?.id };
+  return { routes, batches, activate, setCommon: (id, n) => { common[id] = n; }, active: () => cohorts.find((c) => c.is_active)?.id };
 }
 
 module.exports = { fakeCohort };
