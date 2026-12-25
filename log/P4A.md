@@ -6,3 +6,4 @@
 - 2026-12-25: M2 Needs (coded fields with units, analytics, modules) read from every current item, with a reason where none; 130 research variables from the real Marketplace.
 - 2026-12-25: M3 Items matched to approved capabilities, dataset codes and units, and modules. Real content: 6 partial, 32 blocked, none ready, as service capabilities cannot pass the gates yet (row K8 added; M4 needs it).
 - 2026-12-25: M4 Population run of an item through approved service capabilities; provenance holds content, capability and snapshot checksums; run on the real Cohort app with the ckd and dm2 modules.
+- 2026-12-25: M5 One patient: form fields filled from the record and case analytics run, all marked patient-level and refused by assertModelSafe; checked on the real Case app.
