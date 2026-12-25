@@ -26,5 +26,5 @@ Status: `TODO` `DONE` `BLOCKED`
 | P5 Feasibility and execution without a model | F | 8/8 | [tracker/P5.md](tracker/P5.md) | [log/P5.md](log/P5.md) |
 | P6 Workspace | U | 16/16 | [tracker/P6.md](tracker/P6.md) | [log/P6.md](log/P6.md) |
 | P7 Agents: knowledge and design | A | 13/13 | [tracker/P7.md](tracker/P7.md) | [log/P7.md](log/P7.md) |
-| P8 Agents: execution, evidence, dossier | E | 2/7 | [tracker/P8.md](tracker/P8.md) | [log/P8.md](log/P8.md) |
+| P8 Agents: execution, evidence, dossier | E | 3/7 | [tracker/P8.md](tracker/P8.md) | [log/P8.md](log/P8.md) |
 | P9 Proof | V | 0/4 | [tracker/P9.md](tracker/P9.md) | [log/P9.md](log/P9.md) |
