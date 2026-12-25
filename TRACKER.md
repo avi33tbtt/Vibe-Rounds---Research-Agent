@@ -1,0 +1,133 @@
+# Tracker
+
+Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
+
+## Rules
+- **"do next"**: do exactly one row, the first `TODO` whose Needs are all `DONE`, then stop.
+- Read only this file and the PLAN sections the row names.
+- Size S: about 250 changed source lines and 120 of test. Split an M or L row here before building it.
+- `DONE` only when the check passed. Add one line to the Log.
+- Commit message starts with the row id.
+- Changes in another repo are their own rows, marked in Task.
+- Ask the owner before a new dependency. No invented clinical content. Never skip a rule in PLAN §2.
+
+Status: `TODO` `DONE` `BLOCKED`
+
+## P0 Setup
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| S1 | Owner confirms D1–D5; record in DECISIONS.md | S | – | §16 | TODO |
+| S2 | Skeleton, `npm test`, lint, CI. Check: CI green | S | S1 | §11 | TODO |
+| S3 | Postgres, migration runner. Check: empty database migrates twice safely | S | S2 | §11 | TODO |
+| S4 | Login, roles, audit on every route | S | S3 | §13 | TODO |
+
+## P1 Study core
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| T1 | Project and study tables, state machine. Check: illegal transition refused | S | S3 | §3 | TODO |
+| T2 | Protocol schema and append-only versions. Check: update of old version fails in database | S | T1 | §3, R5 | TODO |
+| T3 | Approval tied to a version hash. Check: unapproved or edited version cannot run | S | T2, S4 | R4 | TODO |
+| T4 | References, hypothesis registry, claim labels. Check: published claim without a source refused | S | T1 | R6 | TODO |
+| T5 | Run, step, decision, deviation records, append-only | S | T2 | §3 | TODO |
+
+## P2 Capability infrastructure
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| C1 | Inventory of Cohort app analytics: id, inputs, outputs, patient-level or not | S | – | §5.7 | TODO |
+| C2 | Same for Case app | S | – | §5.7 | TODO |
+| C3 | Same for Patterns, plus list of pure modules to vendor | S | – | §5.7 | TODO |
+| C4 | Manifest JSON Schema and validator. Check: the §5.2 example validates; broken ones fail | S | S2 | §5.2 | TODO |
+| C5 | Registry tables, index, describe, version, status | S | C4, S3 | §5.3 | TODO |
+| C6 | Integrity and compatibility gates. Check: one changed byte is refused | S | C5 | §5.3 | TODO |
+| C7 | Validation gate with golden fixtures. Check: nondeterministic fixture fails | S | C6 | §5.3 | TODO |
+| C8 | Permission gate, approve and revoke. Check: unapproved cannot execute | S | C7, S4 | R1 | TODO |
+| C9 | Execution interface: contracts, limits, provenance | S | C8 | §5.4 | TODO |
+| C10 | Package runtime: separate process, no network, time and memory limits | S | C9 | §5.5, R3 | TODO |
+| C11 | Vendor first pure module (log-rank) with manifest and fixture. Check: runs end to end | S | C10, C3 | §5.5 | TODO |
+| C12 | Vendor survival, Cox, logistic | S | C11 | §5.7 | TODO |
+| C13 | Vendor case temporal patterns and small-cell masking | S | C11, C2 | §5.7 | TODO |
+| C14 | Fix Cohort licence mismatch (Cohort repo) | S | – | §5.7 | TODO |
+| C15 | Add `capability` role and check script (Marketplace repo). Check: both apps still sync | S | C4 | §5.7 | TODO |
+| C16 | Marketplace discovery: verify checksums, register as `discovered` only | S | C15, C5 | §5.1 | TODO |
+
+## P3 Data and context layers
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| X1 | Synthetic CKD + type 2 diabetes FHIR set with known planted association and missingness; fixed seed | S | S2 | §12, D5 | TODO |
+| X2 | FHIR import and data adapter: describe, count, snapshot hash | S | X1, S3 | §12 | TODO |
+| X3 | Data quality and coverage measures | S | X2 | §8 | TODO |
+| X4 | Element, terminology and mapping registries (layer 1) | S | X2 | §4 | TODO |
+| X5 | Temporal context registry: windows, sequences, intervals (layer 2) | S | X4 | §4 | TODO |
+| X6 | Forms, definitions and rules from Marketplace (layer 3) | S | X4, C16 | §4 | TODO |
+| X7 | One search/get interface over the six layers | S | X5, X6, C5, T4 | §4 | TODO |
+| X8 | Deterministic clinical rule execution as capability | S | X6, C9 | §5 | TODO |
+
+## P4 Service connectors
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| K1 | Connector base: service login, timeouts, errors, build identity | S | C9 | §5.5 | TODO |
+| K2 | Cohort connector, one analytic. Always sends an explicit `cohortId`. Check: another active cohort does not change the result | S | K1, C1 | §5.7 | TODO |
+| K3 | Load the dataset into an app and verify counts and hash | S | K1, X2 | §12 | TODO |
+| K4 | Cohort comparisons and disease analytics | S | K2, K3 | §5.6 | TODO |
+| K5 | Case connector | S | K1, K3, C2 | §5.6 | TODO |
+| K6 | Patterns connector: elements, relationships, patterns | S | K1, K3, C3 | §5.6 | TODO |
+| K7 | Pathway evaluation, criteria and progression | S | K5 | §5.6 | TODO |
+
+## P5 Feasibility and execution without a model
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| F1 | Cohort definition: eligibility, exposure, outcome, follow-up; deterministic counts | S | X3, T2 | §8 | TODO |
+| F2 | Feasibility: patient, variable, terminology dimensions | S | F1, X4 | §8 | TODO |
+| F3 | Feasibility: temporal, outcome, statistical, bias. Check: no effect estimate returned | S | F2 | §8 | TODO |
+| F4 | Compile approved protocol into an investigation plan (step graph) | S | T3, C9, F1 | §3 | TODO |
+| F5 | Executor: run, resume, cancel, log | S | F4, T5 | §7 | TODO |
+| F6 | Deviations and re-approval. Check: changed outcome pauses the run | S | F5 | R5 | TODO |
+| F7 | Descriptive, comparative, longitudinal results with missingness and sensitivity runs | S | F5, C12 | §7 | TODO |
+| F8 | Replay. Check: same hashes, no model | S | F7 | §13 | TODO |
+
+## P6 Workspace
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| U1 | App shell, projects and study list | S | T1, S4 | §9 | TODO |
+| U2 | Study plan view, edit, feasibility | S | U1, F3 | §9 | TODO |
+| U3 | Approve and compare versions | S | U2, T3 | §9 | TODO |
+| U4 | Execution view: resources, tasks, analytics, logs, deviations | S | U1, F6 | §9 | TODO |
+| U5 | Results view with provenance and claim labels | S | U1, F7 | §9 | TODO |
+| U6 | Capability registry admin view | S | U1, C8 | §5.3 | TODO |
+
+## P7 Agents: knowledge and design
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| A1 | Model provider layer, settings, budgets; off by default; stub model for tests | S | S4 | §13, D4 | TODO |
+| A2 | Aggregate-only payload guard. Check: identifiers and small cells never leave | S | A1 | R8 | TODO |
+| A3 | Orchestrator loop: roles, allow-listed tools, limits, decision log | S | A2, T5, X7 | §6 | TODO |
+| A4 | Literature search and reference store. Check: unresolvable id rejected | S | T4 | §14 | TODO |
+| A5 | Literature agent | S | A3, A4 | §6 | TODO |
+| A6 | Knowledge and research gap agents | S | A5 | §6 | TODO |
+| A7 | Context discovery agent | S | A3, X7 | §6 | TODO |
+| A8 | Study design and methodology agents; up to three candidates; interventional marked not executable | S | A6, A7 | R7 | TODO |
+| A9 | Cohort/phenotyping and temporal agents | S | A8, F1 | §6 | TODO |
+| A10 | Feasibility agent: compare candidates, propose alternative | S | A9, F3 | §8 | TODO |
+| A11 | Protocol agent: draft version for user approval | S | A10, T2 | §7 | TODO |
+| A12 | Study templates and previous studies in layer 6 | S | A11 | §4 | TODO |
+
+## P8 Agents: execution, evidence, dossier
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| E1 | Analytics execution agent; approved capabilities only | S | A3, F5, A11 | R1, R2 | TODO |
+| E2 | Statistical agent: assumptions, tests, sensitivity | S | E1, F7 | §6 | TODO |
+| E3 | Evidence agent: strength, limitations, comparison with literature. Check: no causal wording, every number traceable | S | E2, A5 | R2, R6, R7 | TODO |
+| E4 | Discovery and hypothesis agent; new items marked exploratory, never added to the protocol silently | S | E2 | R5, R6 | TODO |
+| E5 | Dossier: study report, versions, provenance, further questions; export | S | E3, E4 | §7 | TODO |
+| E6 | Autonomous run from approval to dossier, with stop control | S | E5, U4 | §7 | TODO |
+
+## P9 Proof
+| ID | Task and check | Size | Needs | Ref | Status |
+|---|---|---|---|---|---|
+| V1 | CKD study end to end. Check: planted association found, replay matches | S | E6, U5, K4 | §7 | TODO |
+| V2 | Infeasible study. Check: stated reason and alternative | S | A10 | §8 | TODO |
+| V3 | Safety tests: injected instructions in literature, unapproved capability, identifier leak | S | E6 | §2 | TODO |
+| V4 | README, known limits, how to add a capability | S | V1 | – | TODO |
+
+## Log
+- 2026-12-25: Plan and tracker created.
