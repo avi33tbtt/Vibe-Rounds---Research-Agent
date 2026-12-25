@@ -1,9 +1,53 @@
 const express = require('express');
+const auth = require('./auth');
 
-function createApp() {
+const MAX_FAILURES = 5;
+const LOCK_MS = 15 * 60 * 1000;
+
+function createApp({ pool }) {
   const app = express();
   app.disable('x-powered-by');
+  app.use(auth.identifyAndAudit(pool));
+  app.use(express.json({ limit: '100kb' }));
+  const failures = new Map(); // username -> { count, until }; in memory, per process
+
   app.get('/health', (req, res) => res.json({ ok: true }));
+
+  app.post('/api/login', async (req, res) => {
+    const { username, password } = req.body || {};
+    if (typeof username !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ error: 'username and password required' });
+    }
+    const f = failures.get(username);
+    if (f && f.count >= MAX_FAILURES && f.until > Date.now()) {
+      return res.status(429).json({ error: 'too many attempts, try later' });
+    }
+    const session = await auth.login(pool, username, password);
+    if (!session) {
+      failures.set(username, { count: (f && f.until > Date.now() ? f.count : 0) + 1, until: Date.now() + LOCK_MS });
+      return res.status(401).json({ error: 'wrong username or password' });
+    }
+    failures.delete(username);
+    res.cookie(auth.COOKIE, session.token, auth.cookieOptions()).json(session.user);
+  });
+
+  app.post('/api/logout', auth.requireRole(), async (req, res) => {
+    await auth.logout(pool, req);
+    res.clearCookie(auth.COOKIE).json({ ok: true });
+  });
+
+  app.get('/api/me', auth.requireRole(), (req, res) => res.json(req.user));
+
+  app.get('/api/audit', auth.requireRole('admin'), async (req, res) => {
+    const r = await pool.query('SELECT * FROM audit_log ORDER BY id DESC LIMIT 200');
+    res.json(r.rows);
+  });
+
+  app.use((err, req, res, next) => {
+    const status = err.status && err.status < 500 ? err.status : 500;
+    if (status === 500) console.error(err);
+    res.status(status).json({ error: status === 500 ? 'internal error' : 'bad request' });
+  });
   return app;
 }
 

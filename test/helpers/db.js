@@ -12,6 +12,8 @@ async function freshDb(t, { migrated = true } = {}) {
   const url = new URL(BASE);
   url.pathname = `/${name}`;
   const pool = createPool(url.href);
+  // DROP ... FORCE can reach a connection that is still closing.
+  pool.on('connect', (client) => client.on('error', () => {}));
   t.after(async () => {
     await pool.end();
     await admin.query(`DROP DATABASE ${name} WITH (FORCE)`);

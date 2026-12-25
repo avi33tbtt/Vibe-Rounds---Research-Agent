@@ -2,7 +2,10 @@ const { Pool } = require('pg');
 
 function createPool(connectionString = process.env.DATABASE_URL) {
   if (!connectionString) throw new Error('DATABASE_URL is not set');
-  return new Pool({ connectionString });
+  const pool = new Pool({ connectionString });
+  // A dropped idle connection must not crash the process; the pool replaces it.
+  pool.on('error', (err) => console.error('database connection lost:', err.message));
+  return pool;
 }
 
 // Runs fn inside one transaction.
