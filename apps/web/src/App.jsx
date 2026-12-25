@@ -13,6 +13,7 @@ import Terminology from './screens/Terminology.jsx';
 import Users from './screens/Users.jsx';
 import Audit from './screens/Audit.jsx';
 import Patient from './screens/Patient.jsx';
+import About from './screens/About.jsx';
 
 // page -> screen, its menu label (none: reached from another screen), and who sees it.
 export const PAGES = {
@@ -26,6 +27,7 @@ export const PAGES = {
   capabilities: { label: 'Capabilities', Screen: Capabilities },
   users: { label: 'Users and database', Screen: Users, roles: ['admin'] },
   audit: { label: 'Audit log', Screen: Audit, roles: ['admin'] },
+  about: { label: 'About', Screen: About },
 };
 
 export function Shell({ user, route, onSignOut }) {
