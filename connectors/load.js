@@ -4,6 +4,7 @@
 const adapter = require('../packages/core/context/adapter');
 const { ConnectorError } = require('./base');
 const { runAnalytic, everyoneCohort, SMALL } = require('./cohort');
+const patterns = require('./patterns');
 
 const batchFor = (snapshot) => `vrr_${snapshot.slice(0, 16)}`;
 
@@ -67,7 +68,34 @@ const importFhir = (extra) => async (conn, batchId, bundle, importPassword) => {
   return (await conn.request('POST', '/api/import-fhir', { headers, body: { batchId, bundle, ...extra } })).imported;
 };
 
+async function verifyPatterns(conn, batchId, want) {
+  const id = await patterns.batchId(conn, batchId);
+  const { totals, elements } = await conn.request('GET', `/api/batches/${id}/elements`);
+  const { conditions, observations, medications, patients } = want.totals;
+  compare('patterns', 'patients', totals.patients, patients);
+  compare('patterns', 'records', totals.records, conditions + observations + medications);
+  for (const [code, at] of want.conditions) {
+    const held = elements.find((e) => e.code === code);
+    compare('patterns', `patients with ${code}`, held?.patients, at.patients.size);
+    compare('patterns', `records of ${code}`, held.records, at.records);
+  }
+  return null;
+}
+
+// Patterns imports in a job and never writes over a batch. A batch already there is kept and then verified.
+async function sendPatterns(conn, batchName, bundle) {
+  const has = await patterns.batchId(conn, batchName).then(() => true, (err) => {
+    if (err.code !== 'no_batch') throw err;
+    return false;
+  });
+  if (has) return null;
+  const r = await conn.request('POST', '/api/batches', { body: { dataKind: 'synthetic', batchName, bundle } });
+  await patterns.job(conn, r.job);
+  return null;
+}
+
 const APPS = {
+  patterns: { send: sendPatterns, verify: verifyPatterns, ownPassword: false },
   case: { send: importFhir({ attested: true }), verify: verifyCase },
   cohort: {
     send: importFhir(),
@@ -82,14 +110,17 @@ const appFor = (app) => {
 
 async function loadDataset(pool, conn, { datasetId, importPassword }) {
   const spec = appFor(conn.app);
-  if (!importPassword) throw new ConnectorError(conn.app, 'config', 'the import password is required');
+  if (spec.ownPassword !== false && !importPassword) throw new ConnectorError(conn.app, 'config', 'the import password is required');
   const snapshot = await adapter.snapshot(pool, datasetId);
   const resources = await adapter.resources(pool, datasetId);
   const want = expected(resources);
   const batch = batchFor(snapshot);
   const bundle = { resourceType: 'Bundle', type: 'collection', entry: resources.map((resource) => ({ resource })) };
   const imported = await spec.send(conn, batch, bundle, importPassword);
-  for (const [what, n] of Object.entries(want.totals)) compare(conn.app, `imported ${what}`, imported?.[what], n);
+  // An app that reports what it stored is compared at once; every app is then asked what it holds.
+  if (imported !== null) {
+    for (const [what, n] of Object.entries(want.totals)) compare(conn.app, `imported ${what}`, imported?.[what], n);
+  }
   await spec.verify(conn, batch, want);
   const r = await pool.query(
     `INSERT INTO dataset_load (dataset_id, app, batch, snapshot_hash, counts) VALUES ($1,$2,$3,$4,$5)

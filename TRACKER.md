@@ -21,7 +21,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | P1 Study core | T | 5/5 | [tracker/P1.md](tracker/P1.md) | [log/P1.md](log/P1.md) |
 | P2 Capability infrastructure | C | 16/16 | [tracker/P2.md](tracker/P2.md) | [log/P2.md](log/P2.md) |
 | P3 Data and context layers | X | 8/8 | [tracker/P3.md](tracker/P3.md) | [log/P3.md](log/P3.md) |
-| P4 Service connectors | K | 5/7 | [tracker/P4.md](tracker/P4.md) | [log/P4.md](log/P4.md) |
+| P4 Service connectors | K | 6/7 | [tracker/P4.md](tracker/P4.md) | [log/P4.md](log/P4.md) |
 | P4A Context-driven research | M | 0/9 | [tracker/P4A.md](tracker/P4A.md) | [log/P4A.md](log/P4A.md) |
 | P5 Feasibility and execution without a model | F | 0/8 | [tracker/P5.md](tracker/P5.md) | [log/P5.md](log/P5.md) |
 | P6 Workspace | U | 0/16 | [tracker/P6.md](tracker/P6.md) | [log/P6.md](log/P6.md) |
