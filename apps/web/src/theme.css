@@ -47,3 +47,5 @@ pre { overflow-x: auto; background: var(--tint); padding: 8px; border-radius: va
   header nav { order: 3; flex-basis: 100%; }
   button { min-height: 40px; }
 }
+button.num { background: none; border: 0; padding: 0; min-height: 0; color: inherit; text-decoration: underline dotted; }
+button.num:hover { background: none; color: var(--accent); }

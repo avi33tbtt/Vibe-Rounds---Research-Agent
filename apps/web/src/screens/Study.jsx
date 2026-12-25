@@ -3,9 +3,11 @@ import { View, useLoad, Empty } from '../ui.jsx';
 import Plan from './Plan.jsx';
 import Versions from './Versions.jsx';
 import Execution from './Execution.jsx';
+import Results from './Results.jsx';
 
 export const TABS = { plan: { label: 'Study plan', Tab: Plan }, versions: { label: 'Versions and approval', Tab: Versions },
-  execution: { label: 'Execution', Tab: Execution } };
+  execution: { label: 'Execution', Tab: Execution },
+  results: { label: 'Results', Tab: Results } };
 
 export default function Study({ user, args: [id, tab = 'plan'] }) {
   const load = useLoad(() => api(`/studies/${id}`), [id]);
