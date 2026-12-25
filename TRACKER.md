@@ -26,7 +26,7 @@ Status: `TODO` `DONE` `BLOCKED`
 |---|---|---|---|---|---|
 | T1 | Project and study tables, state machine. Check: illegal transition refused | S | S3 | §3 | DONE |
 | T2 | Protocol schema and append-only versions. Check: update of old version fails in database | S | T1 | §3, R5 | DONE |
-| T3 | Approval tied to a version hash. Check: unapproved or edited version cannot run | S | T2, S4 | R4 | TODO |
+| T3 | Approval tied to a version hash. Check: unapproved or edited version cannot run | S | T2, S4 | R4 | DONE |
 | T4 | References, hypothesis registry, claim labels. Check: published claim without a source refused | S | T1 | R6 | TODO |
 | T5 | Run, step, decision, deviation records, append-only | S | T2 | §3 | TODO |
 
@@ -150,3 +150,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: S4 Login, three roles, append-only audit on every request.
 - 2026-12-25: T1 Project and study tables; illegal transitions refused by the database.
 - 2026-12-25: T2 Protocol schema and append-only versions; the database refuses updates.
+- 2026-12-25: T3 Approval tied to the version hash (admin or reviewer only); unapproved or edited versions cannot run.
