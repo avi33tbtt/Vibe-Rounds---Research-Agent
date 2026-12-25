@@ -13,6 +13,8 @@ const act = (fn) => async (req, res) => {
   } catch (err) {
     if (err instanceof Refused) return res.status(err.status).json({ error: err.message });
     if (PG[err.code]) return res.status(409).json({ error: PG[err.code] });
+    // P0001 is RAISE EXCEPTION: the messages of this project's own database rules.
+    if (err.code === 'P0001') return res.status(400).json({ error: err.message });
     // Core refusals are plain Errors; database, system and programming errors are not.
     if (err.constructor === Error && !err.code) return res.status(400).json({ error: err.message });
     console.error(err);

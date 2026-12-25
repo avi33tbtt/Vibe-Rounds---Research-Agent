@@ -48,4 +48,4 @@ const deviations = async (db, runId) => (await db.query(
    FROM deviation d LEFT JOIN protocol_version v ON v.id = d.new_version_id
    LEFT JOIN approval a ON a.version_id = d.new_version_id WHERE d.run_id = $1 ORDER BY d.id`, [runId])).rows;
 
-module.exports = { deviate, pauseRun, deviations, changedFields };
+module.exports = { deviate, pauseRun, deviations, changedFields, MATERIAL };

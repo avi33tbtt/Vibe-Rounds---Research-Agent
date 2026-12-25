@@ -1,8 +1,11 @@
 // The study plan: read, new protocol version, stage moves and feasibility.
 const express = require('express');
+const { requireRole } = require('../auth');
 const { act, read, write, idOf, found, Refused } = require('./http');
 const { transition } = require('../../../packages/core/study/study');
 const { addVersion } = require('../../../packages/core/study/protocol');
+const { approve } = require('../../../packages/core/study/approval');
+const { changedFields, MATERIAL } = require('../../../packages/core/execution/deviations');
 const { assess } = require('../../../packages/core/feasibility/assess');
 
 // Approved, running and later states are reached only by approving and running (R4), never by hand.
@@ -52,5 +55,20 @@ module.exports = ({ pool }) => {
 
   r.post('/versions/:id/feasibility', write, act(async (req) => assess(pool,
     { versionId: idOf(req.params.id), datasetId: idOf(req.body?.datasetId), userId: req.user.id })));
+
+  // The hash is of what the approver was shown (R4).
+  r.post('/versions/:id/approve', requireRole('reviewer', 'admin'), act(async (req) => {
+    await approve(pool, { versionId: idOf(req.params.id), hash: String(req.body?.hash || ''), userId: req.user.id });
+    return { ok: true };
+  }));
+
+  r.get('/studies/:id/compare', read, act(async (req) => {
+    const study = await studyOf(req);
+    const content = async (v) => found((await rows('SELECT content FROM protocol_version WHERE study_id = $1 AND version = $2',
+      [study.id, idOf(v)]))[0], 'version').content;
+    const [before, after] = [await content(req.query.from), await content(req.query.to)];
+    return changedFields(before, after).map((field) => ({ field, material: MATERIAL.includes(field),
+      before: before[field] ?? null, after: after[field] ?? null }));
+  }));
   return r;
 };

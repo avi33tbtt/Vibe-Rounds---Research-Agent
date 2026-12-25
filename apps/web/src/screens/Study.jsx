@@ -1,8 +1,9 @@
 import { api } from '../api.js';
 import { View, useLoad, Empty } from '../ui.jsx';
 import Plan from './Plan.jsx';
+import Versions from './Versions.jsx';
 
-export const TABS = { plan: { label: 'Study plan', Tab: Plan } };
+export const TABS = { plan: { label: 'Study plan', Tab: Plan }, versions: { label: 'Versions and approval', Tab: Versions } };
 
 export default function Study({ user, args: [id, tab = 'plan'] }) {
   const load = useLoad(() => api(`/studies/${id}`), [id]);
