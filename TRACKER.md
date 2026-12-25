@@ -40,7 +40,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | C5 | Registry tables, index, describe, version, status | S | C4, S3 | §5.3 | DONE |
 | C6 | Integrity and compatibility gates. Check: one changed byte is refused | S | C5 | §5.3 | DONE |
 | C7 | Validation gate with golden fixtures. Check: nondeterministic fixture fails | S | C6 | §5.3 | DONE |
-| C8 | Permission gate, approve and revoke. Check: unapproved cannot execute | S | C7, S4 | R1 | TODO |
+| C8 | Permission gate, approve and revoke. Check: unapproved cannot execute | S | C7, S4 | R1 | DONE |
 | C9 | Execution interface: contracts, limits, provenance | S | C8 | §5.4 | TODO |
 | C10 | Package runtime: separate process, no network, time and memory limits | S | C9 | §5.5, R3 | TODO |
 | C11 | Vendor first pure module (log-rank) with manifest and fixture. Check: runs end to end | S | C10, C3 | §5.5 | TODO |
@@ -160,3 +160,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C5 Capability registry: index, describe, versions, status enforced by the database.
 - 2026-12-25: C6 Integrity and compatibility gates (packages only; services wait for K1). One changed byte is refused.
 - 2026-12-25: C7 Validation gate with golden fixtures, admin-triggered; nondeterministic fixture fails.
+- 2026-12-25: C8 Admin approve and revoke with stated scope; unapproved cannot execute.

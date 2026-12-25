@@ -26,3 +26,17 @@ function demoPackage(t, { code = CODE, fixtures = [{ inputs: { n: 2 }, expected:
 }
 
 module.exports = { demoPackage };
+
+// Takes a demo package through every gate with a stand-in or real runner.
+async function checkedCapability(pool, root, manifest, { runner, userId }) {
+  const registry = require('../../packages/core/capability/registry');
+  const { runStaticGates } = require('../../packages/core/capability/gates');
+  const { runValidationGate } = require('../../packages/core/capability/validation');
+  const { id } = await registry.index(pool, manifest);
+  await runStaticGates(pool, id, { root });
+  const result = await runValidationGate(pool, id, { root, runner, userId });
+  if (!result.passed) throw new Error(result.errors.join('; '));
+  return id;
+}
+
+module.exports.checkedCapability = checkedCapability;
