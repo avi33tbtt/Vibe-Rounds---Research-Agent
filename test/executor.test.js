@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { compile } = require('../packages/core/execution/compile');
-const { createRun, executeRun, cancelRun, continueRun, runLog } = require('../packages/core/execution/executor');
+const { createRun, executeRun, cancelRun, continueRun, replayRun, runLog } = require('../packages/core/execution/executor');
 const { deviate, deviations } = require('../packages/core/execution/deviations');
 const { approve } = require('../packages/core/study/approval');
 const { addVersion } = require('../packages/core/study/protocol');
@@ -84,4 +84,20 @@ test('an edit during the last step does not let the run finish', async (t) => {
   });
   assert.strictEqual(out.status, 'paused');
   assert.ok(!(await names('succeeded')).includes('run'));
+});
+
+test('replay gives the same hashes without changing the run, and shows what differs', async (t) => {
+  const { pool, run, researcher, data, go } = await ready(t);
+  const replay = () => replayRun(pool, { runId: run.id, userId: researcher.id, runner: sandboxRunner, root });
+  await assert.rejects(replay(), /only a finished run/);
+  await go();
+  const before = (await runLog(pool, run.id)).steps.length;
+  const same = await replay();
+  assert.strictEqual(same.match, true);
+  assert.ok(same.steps.every((s) => s.before === s.after));
+  assert.strictEqual((await runLog(pool, run.id)).steps.length, before);
+  await pool.query('DELETE FROM fhir_resource WHERE dataset_id = $1 AND resource_type = $2', [data.id, 'MedicationRequest']);
+  const changed = await replay();
+  assert.strictEqual(changed.match, false);
+  assert.match(changed.steps[0].reason, /import hash/);
 });

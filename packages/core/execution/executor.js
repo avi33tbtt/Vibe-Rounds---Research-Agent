@@ -136,9 +136,31 @@ async function continueRun(pool, { runId, userId }) {
   return created;
 }
 
+// What must match on replay: everything computed, not when it ran or how long it took.
+const computed = (kind, detail) => (kind === 'capability' ? { outputs: detail.outputs,
+  checksum: detail.provenance.checksum, inputHash: detail.provenance.inputHash, outputHash: detail.provenance.outputHash }
+  : JSON.parse(JSON.stringify(detail)));
+
+// Recomputes a finished run from its plan and data and compares hashes (PLAN §13). The run is not changed.
+async function replayRun(pool, { runId, userId, runner, root }) {
+  const { run, plan, steps: logged, status } = await load(pool, runId);
+  if (status !== 'succeeded') throw new Error(`the run is ${status}; only a finished run can be replayed`);
+  const done = new Map(logged.filter((s) => s.status === 'succeeded' && s.name !== RUN).map((s) => [s.name, s.detail]));
+  const context = { db: pool, run, plan, userId, runner, root, done };
+  const compared = [];
+  for (const step of plan.steps) {
+    const before = sha256(computed(step.kind, done.get(step.id)));
+    try {
+      const after = sha256(computed(step.kind, await KINDS[step.kind](context, step)));
+      compared.push({ step: step.id, match: before === after, before, after });
+    } catch (err) { compared.push({ step: step.id, match: false, before, reason: err.message.slice(0, 500) }); }
+  }
+  return { runId, match: compared.every((c) => c.match), steps: compared };
+}
+
 async function runLog(db, runId) {
   const { run, plan, steps: logged, status } = await load(db, runId);
   return { runId, versionId: run.version_id, planId: plan.id, planHash: plan.hash, status, steps: logged };
 }
 
-module.exports = { createRun, executeRun, continueRun, cancelRun, runLog };
+module.exports = { createRun, executeRun, continueRun, cancelRun, replayRun, runLog };
