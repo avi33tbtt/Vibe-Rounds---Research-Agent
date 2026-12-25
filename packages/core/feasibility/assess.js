@@ -3,7 +3,7 @@
 const { validate } = require('../capability/schema');
 const { cohortRows, events, mask } = require('./cohort');
 const { resources, snapshot } = require('../context/adapter');
-const { codingOf } = require('../context/quality');
+const { codingOf, codesOf } = require('../context/quality');
 
 const shape = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
 // A count under 5 can never pass, so a verdict does not tell small counts apart.
@@ -61,8 +61,7 @@ function terminologyDimension({ elements }, all, t) {
   const concepts = [...elements].map(([ref, element]) => {
     const ofType = all.filter((r) => r.resourceType === element.resourceType);
     const uncoded = ofType.filter((r) => !codingOf(r)?.system || !codingOf(r)?.code).length;
-    const matched = ofType.filter((r) => (r.code || r.medicationCodeableConcept)?.coding
-      ?.some((c) => element.keys.has(`${c.system}|${c.code}`))).length;
+    const matched = ofType.filter((r) => codesOf(r).some((c) => element.keys.has(`${c.system}|${c.code}`))).length;
     const uncodedShare = ofType.length ? uncoded / ofType.length : 0;
     const status = matched ? atMost(uncodedShare, t.uncodedShare) : 'fail';
     return { element: ref, status, codes: element.keys.size, matchedRecords: mask(matched),

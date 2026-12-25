@@ -4,7 +4,7 @@
 const { validate } = require('../capability/schema');
 const { getElement } = require('../context/terminology');
 const { resources, datasetRow } = require('../context/adapter');
-const { dateOf } = require('../context/quality');
+const { dateOf, codesOf } = require('../context/quality');
 
 const SMALL = 5;
 const DAY = 86_400_000;
@@ -61,7 +61,7 @@ async function loadElements(db, definition) {
 // A patient's records of an element, oldest first. A value in another unit is not converted and reads as null.
 function events(record, element) {
   return record.filter((r) => r.resourceType === element.resourceType
-      && (r.code || r.medicationCodeableConcept)?.coding?.some((c) => element.keys.has(`${c.system}|${c.code}`)))
+      && codesOf(r).some((c) => element.keys.has(`${c.system}|${c.code}`)))
     .map((r) => {
       const q = r.valueQuantity;
       const same = typeof q?.value === 'number' && (!element.unit || (q.unit || q.code) === element.unit);

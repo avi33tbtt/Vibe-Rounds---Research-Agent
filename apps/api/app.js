@@ -55,6 +55,7 @@ function createApp({ pool, allowPrivateFhir = false }) {
   app.use('/api', require('./routes/plan')({ pool }));
   app.use('/api', require('./routes/runs')({ pool }));
   app.use('/api', require('./routes/capabilities')({ pool }));
+  app.use('/api', require('./routes/terminology')({ pool }));
   app.use('/api', require('./routes/data')({ pool, allowPrivateFhir }));
 
   app.use((err, req, res, next) => {

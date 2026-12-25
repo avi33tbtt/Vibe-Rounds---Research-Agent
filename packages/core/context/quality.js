@@ -5,6 +5,15 @@ const CLINICAL_DATE = { Condition: 'onsetDateTime', Observation: 'effectiveDateT
   Procedure: 'performedDateTime', Encounter: 'period' };
 
 const codingOf = (r) => (r.code || r.medicationCodeableConcept)?.coding?.[0];
+// A record with no code can still be matched by its text, once a person has mapped that text to a code.
+const TEXT_SYSTEM = 'urn:vrr:text';
+const textKey = (text) => String(text).trim().replace(/\s+/g, ' ').toLowerCase();
+const codesOf = (r) => {
+  const concept = r.code || r.medicationCodeableConcept;
+  const coded = (concept?.coding || []).filter((c) => c.system && c.code);
+  if (coded.length || typeof concept?.text !== 'string') return coded;
+  return [{ system: TEXT_SYSTEM, code: textKey(concept.text) }];
+};
 const dateOf = (r) => {
   const d = r.resourceType === 'Encounter' ? r.period?.start : r[CLINICAL_DATE[r.resourceType]];
   return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null;
@@ -63,4 +72,4 @@ async function quality(db, datasetId, options) {
   return measure(await resources(db, datasetId), options);
 }
 
-module.exports = { measure, quality, codingOf, dateOf };
+module.exports = { measure, quality, codingOf, dateOf, codesOf, textKey, TEXT_SYSTEM };
