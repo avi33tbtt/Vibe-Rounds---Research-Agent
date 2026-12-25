@@ -1,0 +1,86 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "clinical_threshold_rules",
+  "name": "Clinical threshold rules",
+  "category": "clinical_rules",
+  "source": {
+    "app": "viberounds_research",
+    "repo": "avi33tbtt/Vibe-Rounds---Research-Agent",
+    "commit": "58da7e6fd7b1f2f43e4c6de31ced94fc92264c7e"
+  },
+  "version": "1.0.0",
+  "integration": "package",
+  "binding": {
+    "connector": "package",
+    "operation": "evaluate",
+    "entry": "capabilities/rules/index.js",
+    "files": [
+      "capabilities/rules/index.js",
+      "capabilities/rules/fixtures.json"
+    ]
+  },
+  "inputs": {
+    "rules": {
+      "type": "object"
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+          }
+        },
+        "required": [
+          "system",
+          "code",
+          "unit",
+          "value",
+          "date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "outputs": {
+    "ruleSet": {
+      "type": "string"
+    },
+    "reviewStatus": {
+      "type": "string"
+    },
+    "results": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "fbf32fb067d3017ce75a73345ca5170eee904092d3c4cd9ea4b31b5c7e306a22"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [],
+    "patient_level_output": true
+  },
+  "execution_mode": "deterministic"
+}

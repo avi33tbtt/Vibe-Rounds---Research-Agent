@@ -1,0 +1,385 @@
+[
+ {
+  "inputs": {
+   "rules": {
+    "id": "demo",
+    "status": "draft",
+    "action": [
+     {
+      "id": "high",
+      "condition": [
+       {
+        "expression": {
+         "expression": "%resource.value.ofType(Quantity).value >= 10"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mg/dL"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "low",
+      "condition": [
+       {
+        "expression": {
+         "expression": "%resource.value.ofType(Quantity).value < 10"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mg/dL"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "odd",
+      "condition": [
+       {
+        "expression": {
+         "expression": "true"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mg/dL"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "unit",
+      "condition": [
+       {
+        "expression": {
+         "expression": "%resource.value.ofType(Quantity).value > 1"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mmol/L"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "observations": [
+    {
+     "system": "urn:demo",
+     "code": "x",
+     "unit": "mg/dL",
+     "value": 12,
+     "date": "2026-02-01"
+    },
+    {
+     "system": "urn:demo",
+     "code": "x",
+     "unit": "mg/dL",
+     "value": 5,
+     "date": "2026-01-01"
+    }
+   ]
+  },
+  "expected": {
+   "ruleSet": "demo",
+   "reviewStatus": "draft",
+   "results": [
+    {
+     "rule": "high",
+     "status": "met",
+     "date": "2026-02-01"
+    },
+    {
+     "rule": "low",
+     "status": "not_met",
+     "date": "2026-02-01"
+    },
+    {
+     "rule": "odd",
+     "status": "not_evaluated",
+     "reason": "unsupported expression"
+    },
+    {
+     "rule": "unit",
+     "status": "not_evaluated",
+     "reason": "unit not allowed",
+     "date": "2026-02-01"
+    }
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "rules": {
+    "id": "demo",
+    "status": "draft",
+    "action": [
+     {
+      "id": "high",
+      "condition": [
+       {
+        "expression": {
+         "expression": "%resource.value.ofType(Quantity).value >= 10"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mg/dL"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "low",
+      "condition": [
+       {
+        "expression": {
+         "expression": "%resource.value.ofType(Quantity).value < 10"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mg/dL"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "odd",
+      "condition": [
+       {
+        "expression": {
+         "expression": "true"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mg/dL"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "unit",
+      "condition": [
+       {
+        "expression": {
+         "expression": "%resource.value.ofType(Quantity).value > 1"
+        }
+       }
+      ],
+      "input": [
+       {
+        "codeFilter": [
+         {
+          "path": "code",
+          "code": [
+           {
+            "system": "urn:demo",
+            "code": "x"
+           }
+          ]
+         }
+        ],
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "mmol/L"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "observations": []
+  },
+  "expected": {
+   "ruleSet": "demo",
+   "reviewStatus": "draft",
+   "results": [
+    {
+     "rule": "high",
+     "status": "no_record"
+    },
+    {
+     "rule": "low",
+     "status": "no_record"
+    },
+    {
+     "rule": "odd",
+     "status": "not_evaluated",
+     "reason": "unsupported expression"
+    },
+    {
+     "rule": "unit",
+     "status": "no_record"
+    }
+   ]
+  }
+ }
+]
