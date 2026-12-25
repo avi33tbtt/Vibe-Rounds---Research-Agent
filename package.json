@@ -9,6 +9,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "build": "vite build apps/web",
+    "prestart": "vite build apps/web",
     "start": "node apps/api/server.js",
     "test": "node --test \"test/**/*.test.js\"",
     "lint": "node scripts/lint.js",
@@ -16,6 +18,9 @@
   },
   "dependencies": {
     "express": "^5.3.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6"
   }
 }

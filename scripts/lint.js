@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const SKIP = new Set(['node_modules', '.git', 'vendor']);
+const SKIP = new Set(['node_modules', '.git', 'vendor', 'dist']);
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
   if (SKIP.has(e.name)) return [];
   const full = path.join(dir, e.name);

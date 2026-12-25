@@ -1,12 +1,17 @@
+const path = require('node:path');
 const express = require('express');
 const auth = require('./auth');
 
 const MAX_FAILURES = 5;
 const LOCK_MS = 15 * 60 * 1000;
+const WEB = path.join(__dirname, '../web/dist');
+const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
 
 function createApp({ pool }) {
   const app = express();
   app.disable('x-powered-by');
+  // The built screens are public files with no data in them; everything under /api is audited.
+  app.use(express.static(WEB, { setHeaders: (res) => res.set('Content-Security-Policy', CSP) }));
   app.use(auth.identifyAndAudit(pool));
   app.use(express.json({ limit: '100kb' }));
   const failures = new Map(); // username -> { count, until }; in memory, per process
