@@ -46,7 +46,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | C11 | Vendor first pure module (log-rank) with manifest and fixture. Check: runs end to end | S | C10, C3 | §5.5 | DONE |
 | C12 | Vendor survival, Cox, logistic | S | C11 | §5.7 | DONE |
 | C13 | Vendor case temporal patterns and small-cell masking | S | C11, C2 | §5.7 | DONE |
-| C14 | Fix Cohort licence mismatch (Cohort repo) | S | – | §5.7 | TODO |
+| C14 | Fix Cohort licence mismatch (Cohort repo) | S | – | §5.7 | DONE |
 | C15 | Add `capability` role and check script (Marketplace repo). Check: both apps still sync | S | C4 | §5.7 | TODO |
 | C16 | Marketplace discovery: verify checksums, register as `discovered` only | S | C15, C5 | §5.1 | TODO |
 
@@ -166,3 +166,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C11 Vendored Patterns log-rank at a pinned commit with manifest and fixtures; runs end to end in the sandbox. Chi-square matched an independent calculation.
 - 2026-12-25: C12 Vendored Kaplan-Meier, Cox and logistic with small-group refusal; fixtures matched statsmodels/scipy.
 - 2026-12-25: C13 Vendored case temporal patterns (patient-level) and small-cell masking; run end to end in the sandbox.
+- 2026-12-25: C14 Cohort repo be88acb: package.json and lock file now say MIT, matching LICENSE.
