@@ -55,7 +55,7 @@ Status: `TODO` `DONE` `BLOCKED`
 |---|---|---|---|---|---|
 | X1 | Synthetic CKD + type 2 diabetes FHIR set with known planted association and missingness; fixed seed | S | S2 | §12, D5 | DONE |
 | X2 | FHIR import and data adapter: describe, count, snapshot hash | S | X1, S3 | §12 | DONE |
-| X3 | Data quality and coverage measures | S | X2 | §8 | TODO |
+| X3 | Data quality and coverage measures | S | X2 | §8 | DONE |
 | X4 | Element, terminology and mapping registries (layer 1) | S | X2 | §4 | TODO |
 | X5 | Temporal context registry: windows, sequences, intervals (layer 2) | S | X4 | §4 | TODO |
 | X6 | Forms, definitions and rules from Marketplace (layer 3) | S | X4, C16 | §4 | TODO |
@@ -171,3 +171,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C16 Discovery verifies length and sha256 and registers manifests as discovered only.
 - 2026-12-25: X1 Seeded generator with a planted SBP to eGFR-decline association and random missingness.
 - 2026-12-25: X2 FHIR Bundle import (all or nothing), describe, count and snapshot hash.
+- 2026-12-25: X3 Per-code coverage, follow-up span and defect counts.
