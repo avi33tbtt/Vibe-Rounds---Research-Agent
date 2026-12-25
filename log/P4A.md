@@ -10,3 +10,4 @@
 - 2026-12-25: M7 Trial items added to a test Marketplace were indexed, resolved and run on both scopes with no per-item code; a trial form added to a copy of the real Marketplace did the same. Added generic masked field coverage so an item with no app analytic has a population result.
 - 2026-12-25: M6 Patient view: timeline, per-unit trends, fields with no record for an item, and similar patients as counts and medians only, with groups under 5 masked.
 - 2026-12-25 M9 Context list per dataset with each item's status and gaps; patient search and view, marked patient-level. Unrecorded fields are listed for the item chosen.
+- 2026-12-25 M8 Items reach the model as handle, role, readiness and codes of known systems only; selections are pinned from the index.

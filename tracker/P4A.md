@@ -11,5 +11,5 @@
 | M5 | Run an item on one patient; fill a form from records. Check: output marked patient-level and kept from models | S | M3, K5 | §19, R8 | DONE |
 | M6 | Patient research data: timeline, trends, items with no record, similar patients. Check: groups under 5 masked | S | M5, F1, C13 | §19 | DONE |
 | M7 | Zero-code check: add a trial item to a test Marketplace. Check: it is indexed, resolved and runs on both scopes with no code change | S | M4, M5 | §19 | DONE |
-| M8 | Agents search and select indexed items. Check: text inside an item cannot act as an instruction | S | M3, X7, A3 | §19, §13 | TODO |
+| M8 | Agents search and select indexed items. Check: text inside an item cannot act as an instruction | S | M3, X7, A3 | §19, §13 | DONE |
 | M9 | Patient view and context list screens | S | M6, U1 | §19, §9 | DONE |
