@@ -13,3 +13,4 @@ Progress and tasks: [TRACKER.md](TRACKER.md). Open only the file that holds the 
 | §9 | Workspace, modes, app interface | [plan/05-workspace.md](plan/05-workspace.md) |
 | §10, §11, §13 | Architecture, stack, security | [plan/06-architecture.md](plan/06-architecture.md) |
 | §15, §16, §17, §18 | Releases, decisions, out of scope, open points | [plan/07-scope.md](plan/07-scope.md) |
+| §19 | Context-driven research: patient and population | [plan/08-context-research.md](plan/08-context-research.md) |
