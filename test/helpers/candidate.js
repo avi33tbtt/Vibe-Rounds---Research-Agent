@@ -5,3 +5,8 @@ const methods = { population: 'adults', followUp: 'one year', analysisPlan: 'com
   outcomes: 'eGFR decline', include: 'CKD', exclude: '', limitations: 'observational', requiredData: 'eGFR' };
 const designReplies = (...designs) => [finish({ candidates: designs.map(head) }), ...designs.map(() => finish(methods))];
 module.exports = { finish, designReplies, head, methods };
+
+const { definition } = require('./cohortdef');
+const { followUp, ...criteria } = definition();
+module.exports.criteria = criteria;
+module.exports.cohortReplies = () => [finish(criteria), finish({ baselineDays: 0, minDays: followUp.minDays, why: 'demo' })];
