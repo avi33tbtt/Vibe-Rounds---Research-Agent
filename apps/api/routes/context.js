@@ -3,6 +3,7 @@
 const express = require('express');
 const { act, read, idOf, found } = require('./http');
 const { resolve } = require('../../../packages/core/context/resolver');
+const { quality } = require('../../../packages/core/context/quality');
 const { patientView } = require('../../../packages/core/context/patient-view');
 
 module.exports = ({ pool }) => {
@@ -18,6 +19,14 @@ module.exports = ({ pool }) => {
     `SELECT d.id, d.name, d.imported_at AS "importedAt", d.snapshot_hash AS snapshot,
             (SELECT count(DISTINCT patient_id)::int FROM fhir_resource f WHERE f.dataset_id = d.id) AS patients
      FROM dataset d ORDER BY d.id DESC`)));
+
+  // Without asOf, dates are judged against the day the batch was imported.
+  r.get('/datasets/:id/quality', read, act(async (req) => {
+    const id = await dataset(req);
+    const asOf = String(req.query.asOf || (await rows(
+      "SELECT to_char(imported_at, 'YYYY-MM-DD') AS d FROM dataset WHERE id = $1", [id]))[0].d);
+    return { asOf, ...await quality(pool, id, { asOf }) };
+  }));
 
   r.get('/datasets/:id/context', read, act(async (req) => resolve(pool, { datasetId: await dataset(req) })));
 
