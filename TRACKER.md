@@ -23,7 +23,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | P3 Data and context layers | X | 8/8 | [tracker/P3.md](tracker/P3.md) | [log/P3.md](log/P3.md) |
 | P4 Service connectors | K | 8/8 | [tracker/P4.md](tracker/P4.md) | [log/P4.md](log/P4.md) |
 | P4A Context-driven research | M | 7/9 | [tracker/P4A.md](tracker/P4A.md) | [log/P4A.md](log/P4A.md) |
-| P5 Feasibility and execution without a model | F | 1/8 | [tracker/P5.md](tracker/P5.md) | [log/P5.md](log/P5.md) |
+| P5 Feasibility and execution without a model | F | 2/8 | [tracker/P5.md](tracker/P5.md) | [log/P5.md](log/P5.md) |
 | P6 Workspace | U | 0/16 | [tracker/P6.md](tracker/P6.md) | [log/P6.md](log/P6.md) |
 | P7 Agents: knowledge and design | A | 0/13 | [tracker/P7.md](tracker/P7.md) | [log/P7.md](log/P7.md) |
 | P8 Agents: execution, evidence, dossier | E | 0/7 | [tracker/P8.md](tracker/P8.md) | [log/P8.md](log/P8.md) |

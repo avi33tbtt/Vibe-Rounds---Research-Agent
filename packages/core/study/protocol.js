@@ -1,13 +1,14 @@
 const { withTransaction } = require('../../../db/pool');
 const { lockStudy, move } = require('./study');
 const { definitionProblems } = require('../feasibility/cohort');
+const { thresholdProblems } = require('../feasibility/assess');
 const { sha256: hashProtocol } = require('../canonical');
 
 // The protocol parts of PLAN §3.
 const TEXTS = ['question', 'rationale', 'design', 'population', 'analysisPlan'];
 const LISTS = ['exposures', 'outcomes', 'limitations', 'requiredData'];
 // cohort: the machine-readable definition. Optional while drafting; needed to check feasibility or run.
-const FIELDS = [...TEXTS, ...LISTS, 'followUp', 'eligibility', 'cohort'];
+const FIELDS = [...TEXTS, ...LISTS, 'followUp', 'eligibility', 'cohort', 'thresholds'];
 const CLOSED = ['complete', 'rejected', 'cancelled', 'failed'];
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -25,6 +26,7 @@ function validateProtocol(p) {
     errors.push('eligibility: { include: [..], exclude: [..] } required');
   }
   if (p.cohort !== undefined) errors.push(...definitionProblems(p.cohort));
+  if (p.thresholds !== undefined) errors.push(...thresholdProblems(p.thresholds));
   return errors;
 }
 
