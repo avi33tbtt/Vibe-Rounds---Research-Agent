@@ -87,4 +87,4 @@ async function resolve(db, { datasetId }) {
   return out;
 }
 
-module.exports = { resolve, meanings };
+module.exports = { resolve, meanings, approved };
