@@ -7,7 +7,7 @@ const LOCK_MS = 15 * 60 * 1000;
 const WEB = path.join(__dirname, '../web/dist');
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
 
-function createApp({ pool }) {
+function createApp({ pool, allowPrivateFhir = false }) {
   const app = express();
   app.disable('x-powered-by');
   // The built screens are public files with no data in them; everything under /api is audited.
@@ -55,7 +55,7 @@ function createApp({ pool }) {
   app.use('/api', require('./routes/plan')({ pool }));
   app.use('/api', require('./routes/runs')({ pool }));
   app.use('/api', require('./routes/capabilities')({ pool }));
-  app.use('/api', require('./routes/data')({ pool }));
+  app.use('/api', require('./routes/data')({ pool, allowPrivateFhir }));
 
   app.use((err, req, res, next) => {
     const status = err.status && err.status < 500 ? err.status : 500;

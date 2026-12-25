@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { View, useLoad, useAction, ErrorState } from '../ui.jsx';
 import Generate from './Generate.jsx';
+import Fetch from './Fetch.jsx';
 
 export function Batches({ list, canWrite, onDelete }) {
   const [asking, setAsking] = useState(null);
@@ -57,7 +58,7 @@ export default function Data({ user }) {
   return (
     <>
       <h1>Data</h1>
-      {canWrite && <><Generate onDone={load.reload} /><Upload onDone={load.reload} /></>}
+      {canWrite && <><Generate onDone={load.reload} /><Upload onDone={load.reload} /><Fetch onDone={load.reload} /></>}
       {error && <ErrorState error={error} />}
       <View load={load} empty="No batches yet.">{(list) => <Batches list={list} canWrite={canWrite} onDelete={remove} />}</View>
     </>

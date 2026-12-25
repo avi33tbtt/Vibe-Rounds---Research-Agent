@@ -1,9 +1,12 @@
 // Data batches: upload and delete. Synthetic data only (R9). The list is in context.js.
 const express = require('express');
+const { randomUUID } = require('node:crypto');
 const { act, write, idOf, found, Refused } = require('./http');
 const { importBundle } = require('../../../packages/core/context/adapter');
 const { generate } = require('../../../packages/core/context/synthetic');
 const { seedDemoElements } = require('../../../packages/core/context/terminology');
+
+const { fetchBundle } = require('../../../packages/core/context/fhir-fetch');
 
 const LIMIT = '25mb';
 
@@ -34,8 +37,35 @@ const batchName = (v) => {
   return v.trim();
 };
 
-module.exports = ({ pool }) => {
+module.exports = ({ pool, allowPrivateFhir = false }) => {
   const r = express.Router();
+  const jobs = new Map(); // in memory: a restart forgets them, and nothing is imported half way
+
+  r.post('/datasets/fetch', write, act(async (req) => {
+    const { url, synthetic } = req.body || {};
+    if (synthetic !== true) throw new Refused(400, 'confirm that the data is synthetic; real patient data is not accepted');
+    if (typeof url !== 'string' || url.length > 500) throw new Refused(400, 'a server address is required');
+    const name = batchName(req.body.name);
+    if ([...jobs.values()].some((j) => j.userId === req.user.id && j.status === 'running')) {
+      throw new Refused(409, 'you already have a fetch running');
+    }
+    for (const [id, j] of jobs) if (jobs.size >= 100 && j.status !== 'running') jobs.delete(id);
+    const job = { id: randomUUID(), userId: req.user.id, status: 'running', resources: 0, type: null };
+    jobs.set(job.id, job);
+    fetchBundle(url, { allowPrivate: allowPrivateFhir, onProgress: (p) => Object.assign(job, p) })
+      .then((bundle) => importBundle(pool, name, bundle))
+      .then((d) => Object.assign(job, { status: 'done', datasetId: d.id }))
+      .catch((err) => Object.assign(job, { status: 'failed',
+        error: err.code === '23505' ? 'that name is already used' : err.code ? 'internal error' : err.message }));
+    return { id: job.id };
+  }));
+
+  r.get('/jobs/:id', write, act(async (req) => {
+    const job = jobs.get(req.params.id);
+    if (!job || job.userId !== req.user.id) throw new Refused(404, 'no such job');
+    const { userId, ...rest } = job;
+    return rest;
+  }));
 
   // The large body is read only after the user is known to be allowed to send it.
   r.post('/datasets', write, express.json({ limit: LIMIT }), act(async (req) => {
