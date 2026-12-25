@@ -3,7 +3,7 @@ import { api } from '../api.js';
 import { View, useLoad, useAction, ErrorState } from '../ui.jsx';
 
 const BUDGETS = [['maxCalls', 'Model calls per study', 1, 1000], ['maxTokens', 'Reply tokens per call', 100, 8000],
-  ['maxMinutes', 'Minutes per agent turn', 1, 30]];
+  ['maxMinutes', 'Minutes per agent turn', 1, 30], ['maxRuns', 'Runs per study before agents stop', 1, 500]];
 
 export function SettingsForm({ saved, onSaved }) {
   const [form, setForm] = useState({ enabled: saved.enabled, provider: saved.provider, model: saved.model, apiKey: '',

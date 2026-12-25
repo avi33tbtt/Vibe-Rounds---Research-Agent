@@ -5,7 +5,7 @@ const { PROVIDERS } = require('./provider');
 const KEY = /^[\x21-\x7e]{8,500}$/; // printable, no spaces: it is sent in a header
 const MODEL = /^[A-Za-z0-9._:/-]{3,100}$/;
 // name -> [default, min, max]. Per study, except tokens (per call) and minutes (per agent turn).
-const BUDGETS = { maxCalls: [50, 1, 1000], maxTokens: [1500, 100, 8000], maxMinutes: [5, 1, 30] };
+const BUDGETS = { maxCalls: [50, 1, 1000], maxTokens: [1500, 100, 8000], maxMinutes: [5, 1, 30], maxRuns: [20, 1, 500] };
 
 const keyOf = (secret) => {
   if (typeof secret !== 'string' || secret.length < 16) {
