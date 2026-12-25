@@ -13,7 +13,9 @@ function createApp({ pool }) {
   // The built screens are public files with no data in them; everything under /api is audited.
   app.use(express.static(WEB, { setHeaders: (res) => res.set('Content-Security-Policy', CSP) }));
   app.use(auth.identifyAndAudit(pool));
-  app.use(express.json({ limit: '100kb' }));
+  // Uploads have their own limit, applied in their route after the sign-in check.
+  const small = express.json({ limit: '100kb' });
+  app.use((req, res, next) => (req.method === 'POST' && /^\/api\/datasets\/?$/i.test(req.path) ? next() : small(req, res, next)));
   const failures = new Map(); // username -> { count, until }; in memory, per process
 
   app.get('/health', (req, res) => res.json({ ok: true }));
@@ -53,11 +55,12 @@ function createApp({ pool }) {
   app.use('/api', require('./routes/plan')({ pool }));
   app.use('/api', require('./routes/runs')({ pool }));
   app.use('/api', require('./routes/capabilities')({ pool }));
+  app.use('/api', require('./routes/data')({ pool }));
 
   app.use((err, req, res, next) => {
     const status = err.status && err.status < 500 ? err.status : 500;
     if (status === 500) console.error(err);
-    res.status(status).json({ error: status === 500 ? 'internal error' : 'bad request' });
+    res.status(status).json({ error: status === 500 ? 'internal error' : status === 413 ? 'the file is too large' : 'bad request' });
   });
   return app;
 }

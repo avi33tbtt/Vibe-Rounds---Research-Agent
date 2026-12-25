@@ -7,6 +7,7 @@ import Studies from './screens/Studies.jsx';
 import Study from './screens/Study.jsx';
 import Context from './screens/Context.jsx';
 import Capabilities from './screens/Capabilities.jsx';
+import Data from './screens/Data.jsx';
 import Patient from './screens/Patient.jsx';
 
 // page -> screen, its menu label (none: reached from another screen), and who sees it.
@@ -15,6 +16,7 @@ export const PAGES = {
   study: { Screen: Study },
   context: { label: 'Context', Screen: Context },
   patient: { Screen: Patient },
+  data: { label: 'Data', Screen: Data },
   capabilities: { label: 'Capabilities', Screen: Capabilities },
 };
 
