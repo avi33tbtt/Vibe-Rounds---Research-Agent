@@ -18,6 +18,11 @@ const KNOWLEDGE = [
   ['hypothesis', 'SELECT id, 1 AS version, text, study_id, status FROM hypothesis'],
   ['claim', 'SELECT id, 1 AS version, text, study_id, label FROM claim'],
   ['protocol', `SELECT study_id AS id, version, content::text AS text, study_id, content, hash FROM protocol_version`],
+  // Previous studies: only versions a user approved.
+  ['study', `SELECT s.id, v.version, s.title || ': ' || (v.content->>'question') AS text, s.id AS study_id, v.content, v.hash
+     FROM study s JOIN protocol_version v ON v.study_id = s.id JOIN approval a ON a.version_id = v.id`],
+  ['template', `SELECT id, 1 AS version, title AS text, item_id, sha256, draft, body FROM content_item
+     WHERE role = 'template' AND usable AND id = ANY((SELECT items FROM content_sync ORDER BY id DESC LIMIT 1)::int[])`],
 ];
 
 const executable = `SELECT DISTINCT ON (capability_id, version) capability_id, version, sha256, manifest

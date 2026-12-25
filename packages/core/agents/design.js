@@ -1,5 +1,6 @@
 // Study design and methodology agents (PLAN §6): up to three candidates, then the methods of each.
 const { runAgent, say } = require('./loop');
+const { search, get } = require('../context/search');
 
 const DESIGNS = ['retrospective_cohort', 'case_control', 'cross_sectional', 'prospective_cohort', 'interventional'];
 const LINES = ['exposures', 'outcomes', 'include', 'exclude', 'limitations', 'requiredData'];
@@ -14,7 +15,23 @@ const designRole = {
   maxSteps: 5,
   input: { object: { question: { text: 2000 }, gaps: { max: 8, list: { text: 500 } } } },
   output: { object: { candidates: { max: 3, list: HEAD } } },
-  tools: {},
+  tools: {
+    previous_studies: {
+      about: 'Approved studies here whose title or question holds the text. An empty query lists all.',
+      args: { object: { query: { text: 100 } } },
+      result: { object: { studies: { max: 10, list: { object: { question: { text: 1000 }, design: { text: 500 } } } } } },
+      run: async (ctx, { query }) => {
+        const hits = (await search(ctx.pool, 'knowledge', query)).filter((h) => h.ref.startsWith('knowledge/study-'));
+        const studies = [];
+        for (const h of hits.reverse()) {
+          const found = await get(ctx.pool, h.ref);
+          if (found.study_id === ctx.studyId || studies.length >= 10) continue;
+          studies.push({ question: found.content.question.slice(0, 1000), design: found.content.design.slice(0, 500) });
+        }
+        return { studies };
+      },
+    },
+  },
   check: (ctx, out) => {
     if (!out.candidates.length) throw say('give at least one candidate');
     return out;
