@@ -52,6 +52,7 @@ function createApp({ pool }) {
   app.use('/api', require('./routes/context')({ pool }));
   app.use('/api', require('./routes/plan')({ pool }));
   app.use('/api', require('./routes/runs')({ pool }));
+  app.use('/api', require('./routes/capabilities')({ pool }));
 
   app.use((err, req, res, next) => {
     const status = err.status && err.status < 500 ? err.status : 500;
