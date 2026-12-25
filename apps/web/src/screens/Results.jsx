@@ -1,5 +1,6 @@
 import { api } from '../api.js';
 import { View, useLoad, Empty } from '../ui.jsx';
+import { download } from '../download.js';
 
 const SECTIONS = [['describe', 'Cohort characteristics'], ['descriptive', 'Descriptive statistics'],
   ['comparative', 'Comparative statistics'], ['longitudinal', 'Longitudinal findings'], ['analysis', 'Analyses'],
@@ -39,11 +40,18 @@ export function findings(run) {
   }).filter(Boolean);
 }
 
+// What is downloaded is what is on screen: masked results with their labels and provenance.
+export const resultsFile = (run, content) => ({ format: 'vrr-results/1',
+  notice: 'Synthetic data only. Observational: not causal proof. Not for clinical use.',
+  run: run.id, protocolVersion: run.version, limitations: content?.limitations || [],
+  findings: findings(run).map(({ section, data, provenance }) => ({ section, label: 'dataset finding', data, provenance })) });
+
 export function Report({ run, content }) {
   const all = findings(run);
   return (
     <>
       <p className="notice">Run {run.id}, protocol version {run.version}. Observational data: none of this is causal proof.</p>
+      <p><button className="plain" onClick={() => download(`results-run-${run.id}.json`, resultsFile(run, content))}>Download results</button></p>
       {SECTIONS.flatMap(([section, title]) => all.filter((f) => f.section === section).map((f) => (
         <section className="card" key={f.id}>
           <h2>{title} <span className="tag">dataset finding</span></h2>

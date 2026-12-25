@@ -1,6 +1,7 @@
 import { api } from '../api.js';
 import { View, useLoad, Empty } from '../ui.jsx';
 import Plan from './Plan.jsx';
+import { download } from '../download.js';
 import Versions from './Versions.jsx';
 import Execution from './Execution.jsx';
 import Results from './Results.jsx';
@@ -19,6 +20,7 @@ export default function Study({ user, args: [id, tab = 'plan'] }) {
           <p><a href="#/studies">Back to studies</a></p>
           <h1>{study.title} <span className="tag">{study.state}</span></h1>
           <p className="notice">Mode: human-operated</p>
+          <p><button className="plain" onClick={async () => download(`study-${study.id}.json`, await api(`/studies/${study.id}/file`))}>Save study file</button></p>
           <nav className="row">{Object.entries(TABS).map(([key, t]) => (
             <a key={key} href={`#/study/${study.id}/${key}`} aria-current={key === tab ? 'page' : undefined}>{t.label}</a>
           ))}</nav>

@@ -18,7 +18,27 @@ export function NewItem({ label, onAdd }) {
   );
 }
 
-export function ProjectList({ projects, canWrite, onStudy }) {
+function OpenFile({ projectId, onDone }) {
+  const { error, run } = useAction();
+  const open = (e) => {
+    const picked = e.target.files[0];
+    e.target.value = '';
+    if (picked) run(async () => {
+      let file;
+      try { file = JSON.parse(await picked.text()); } catch { throw new Error('that is not a study file'); }
+      await api(`/projects/${projectId}/open`, { file });
+      onDone();
+    });
+  };
+  return (
+    <>
+      <label>Open a saved study file (opens as a new draft)<input type="file" accept=".json" onChange={open} /></label>
+      {error && <ErrorState error={error} />}
+    </>
+  );
+}
+
+export function ProjectList({ projects, canWrite, onStudy, onOpened }) {
   return projects.map((p) => (
     <section className="card" key={p.id}>
       <h2>{p.name}</h2>
@@ -26,6 +46,7 @@ export function ProjectList({ projects, canWrite, onStudy }) {
         <ul>{p.studies.map((s) => <li key={s.id}><a href={`#/study/${s.id}`}>{s.title}</a> <span className="tag">{s.state}</span></li>)}</ul>
       ) : <p className="notice">No studies yet.</p>}
       {canWrite && <NewItem label="New study title" onAdd={(title) => onStudy(p.id, title)} />}
+      {canWrite && <OpenFile projectId={p.id} onDone={onOpened} />}
     </section>
   ));
 }
@@ -40,7 +61,7 @@ export default function Studies({ user }) {
       <h1>Studies</h1>
       {canWrite && <div className="card"><NewItem label="New project name" onAdd={addProject} /></div>}
       <View load={load} empty="No projects yet.">
-        {(projects) => <ProjectList projects={projects} canWrite={canWrite} onStudy={addStudy} />}
+        {(projects) => <ProjectList projects={projects} canWrite={canWrite} onStudy={addStudy} onOpened={load.reload} />}
       </View>
     </>
   );
