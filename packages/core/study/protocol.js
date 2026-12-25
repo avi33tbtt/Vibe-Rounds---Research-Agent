@@ -1,6 +1,6 @@
-const { createHash } = require('node:crypto');
 const { withTransaction } = require('../../../db/pool');
 const { lockStudy, move } = require('./study');
+const { sha256: hashProtocol } = require('../canonical');
 
 // The protocol parts of PLAN §3.
 const TEXTS = ['question', 'rationale', 'design', 'population', 'analysisPlan'];
@@ -24,16 +24,6 @@ function validateProtocol(p) {
   }
   return errors;
 }
-
-// Key order must not change the hash (jsonb does not keep it).
-const canonical = (v) => {
-  if (Array.isArray(v)) return `[${v.map(canonical).join(',')}]`;
-  if (v && typeof v === 'object') {
-    return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`;
-  }
-  return JSON.stringify(v);
-};
-const hashProtocol = (content) => createHash('sha256').update(canonical(content)).digest('hex');
 
 const addVersion = (pool, { studyId, content, reason, userId }) => withTransaction(pool, async (client) => {
   const errors = validateProtocol(content);
