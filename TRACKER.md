@@ -28,7 +28,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | T2 | Protocol schema and append-only versions. Check: update of old version fails in database | S | T1 | §3, R5 | DONE |
 | T3 | Approval tied to a version hash. Check: unapproved or edited version cannot run | S | T2, S4 | R4 | DONE |
 | T4 | References, hypothesis registry, claim labels. Check: published claim without a source refused | S | T1 | R6 | DONE |
-| T5 | Run, step, decision, deviation records, append-only | S | T2 | §3 | TODO |
+| T5 | Run, step, decision, deviation records, append-only | S | T2 | §3 | DONE |
 
 ## P2 Capability infrastructure
 | ID | Task and check | Size | Needs | Ref | Status |
@@ -152,3 +152,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: T2 Protocol schema and append-only versions; the database refuses updates.
 - 2026-12-25: T3 Approval tied to the version hash (admin or reviewer only); unapproved or edited versions cannot run.
 - 2026-12-25: T4 References, hypotheses and labelled claims; published claim without a source refused.
+- 2026-12-25: T5 Run, step, decision and deviation records, append-only.
