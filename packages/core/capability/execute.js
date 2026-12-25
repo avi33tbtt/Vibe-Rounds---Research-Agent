@@ -10,11 +10,13 @@ const LIMITS = { inputBytes: 1_000_000, outputBytes: 1_000_000, timeoutMs: 10_00
 const size = (v) => Buffer.byteLength(canonical(v));
 
 // Refusals before the code runs throw. Anything that goes wrong while running is recorded and returned.
-async function execute(db, { capabilityId, version, inputs, scope, userId, root, runner, limits = {} }) {
+async function execute(db, { capabilityId, version, inputs, scope, userId, root, runner, service, limits = {} }) {
   const max = { ...LIMITS, ...limits };
   const cap = await assertExecutable(db, capabilityId, version);
   if (!scope?.snapshot) throw new Error('scope.snapshot (the data used) is required');
-  const pkg = readPackage(root, cap.manifest);
+  const remote = cap.manifest.integration === 'service';
+  if (remote && !service) throw new Error('cannot execute: needs a connection to the app');
+  const pkg = remote ? { sha256: await service.checksum(cap.manifest) } : readPackage(root, cap.manifest);
   if (pkg.sha256 !== cap.sha256) throw new Error('cannot execute: checksum does not match the approved build');
   if (size(inputs) > max.inputBytes) throw new Error('inputs are too large');
   const problems = validate(contract(cap.manifest.inputs), inputs, 'inputs');
@@ -24,7 +26,8 @@ async function execute(db, { capabilityId, version, inputs, scope, userId, root,
   let outputs = null;
   let error = null;
   try {
-    const out = await runner({ manifest: cap.manifest, sources: pkg.sources }, inputs, max);
+    const out = remote ? await service.run(cap.manifest, inputs)
+      : await runner({ manifest: cap.manifest, sources: pkg.sources }, inputs, max);
     if (size(out) > max.outputBytes) throw new Error('outputs are too large');
     const wrong = validate(contract(cap.manifest.outputs), out, 'outputs');
     if (wrong.length) throw new Error(wrong.join('; '));

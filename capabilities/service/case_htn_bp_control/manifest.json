@@ -1,0 +1,74 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "case_htn_bp_control",
+  "name": "Hypertension: blood pressure control",
+  "category": "case_analytics",
+  "source": {
+    "app": "viberounds_case",
+    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+    "commit": "97083aa1fb67eaf8857e5ece1f7a9de114c31174"
+  },
+  "version": "1.0.0",
+  "integration": "service",
+  "binding": {
+    "connector": "case",
+    "operation": "htn-bp-control",
+    "files": [
+      "capabilities/service/case_htn_bp_control/fixtures.json"
+    ]
+  },
+  "inputs": {
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "patientLevel": {
+      "type": "boolean"
+    },
+    "analytic": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sections": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "1b8ea9f98b888efa4a26fd73a668cd5c7a930e4d3fb0f660bf38fbd04e0b3966"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [
+      "case"
+    ],
+    "patient_level_output": true
+  },
+  "execution_mode": "deterministic"
+}

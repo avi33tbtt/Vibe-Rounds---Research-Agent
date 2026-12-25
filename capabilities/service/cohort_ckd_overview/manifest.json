@@ -1,0 +1,77 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "cohort_ckd_overview",
+  "name": "Chronic kidney disease: overview",
+  "category": "cohort_analytics",
+  "source": {
+    "app": "viberounds_cohort",
+    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+    "commit": "be88acbadd50f2dbeff726b2776755c30015a2cf"
+  },
+  "version": "1.0.0",
+  "integration": "service",
+  "binding": {
+    "connector": "cohort",
+    "operation": "ckd_overview",
+    "files": [
+      "capabilities/service/cohort_ckd_overview/fixtures.json"
+    ]
+  },
+  "inputs": {
+    "batchId": {
+      "type": "string"
+    },
+    "cohortId": {
+      "type": "integer"
+    },
+    "mode": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "analytic": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "cohortId": {
+      "type": "integer"
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "patients": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "sections": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "cdf717e241acd5665f42da45a663510f474f3bbdae8ab1d3c7118cfa14c9a152"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [
+      "cohort"
+    ],
+    "patient_level_output": false
+  },
+  "execution_mode": "deterministic"
+}

@@ -18,7 +18,7 @@ async function runCaseAnalytic(conn, { analytic, mode = 'v2', batchId, patientId
   if (cases?.length !== 1 || cases[0] !== patientId) fail('scope', 'the app did not run on the patient asked for');
   if (!Array.isArray(result.sections)) fail('bad_response', 'no sections');
   return {
-    patientLevel: true, analytic, mode: result.mode, batchId, patientId, asOf: result.scope.asOf,
+    patientLevel: true, analytic, mode: result.mode, batchId, patientId, asOf: result.scope.asOf ?? null,
     sections: result.sections.map(({ id, title, cols, rows }) => ({ id, title, cols, rows })),
   };
 }

@@ -1,0 +1,74 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "case_encounter_history",
+  "name": "Encounter history",
+  "category": "case_analytics",
+  "source": {
+    "app": "viberounds_case",
+    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+    "commit": "97083aa1fb67eaf8857e5ece1f7a9de114c31174"
+  },
+  "version": "1.0.0",
+  "integration": "service",
+  "binding": {
+    "connector": "case",
+    "operation": "encounter-history",
+    "files": [
+      "capabilities/service/case_encounter_history/fixtures.json"
+    ]
+  },
+  "inputs": {
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "patientLevel": {
+      "type": "boolean"
+    },
+    "analytic": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sections": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "c72f4d31d21b4c993852c4a0ed84fc930f392657f98a5f61a0d933cb3adc8e8c"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [
+      "case"
+    ],
+    "patient_level_output": true
+  },
+  "execution_mode": "deterministic"
+}

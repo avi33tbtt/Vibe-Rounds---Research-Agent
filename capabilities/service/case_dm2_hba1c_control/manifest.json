@@ -1,0 +1,74 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "case_dm2_hba1c_control",
+  "name": "Type 2 diabetes: HbA1c control",
+  "category": "case_analytics",
+  "source": {
+    "app": "viberounds_case",
+    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+    "commit": "97083aa1fb67eaf8857e5ece1f7a9de114c31174"
+  },
+  "version": "1.0.0",
+  "integration": "service",
+  "binding": {
+    "connector": "case",
+    "operation": "dm2-hba1c-control",
+    "files": [
+      "capabilities/service/case_dm2_hba1c_control/fixtures.json"
+    ]
+  },
+  "inputs": {
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "patientLevel": {
+      "type": "boolean"
+    },
+    "analytic": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sections": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "d05298c17be2c2185b62642b8e3731c5d1bc336a912e3ea21fcb61d979d8e96d"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [
+      "case"
+    ],
+    "patient_level_output": true
+  },
+  "execution_mode": "deterministic"
+}

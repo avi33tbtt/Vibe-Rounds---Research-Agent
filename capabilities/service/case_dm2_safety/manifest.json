@@ -1,0 +1,74 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "case_dm2_safety",
+  "name": "Type 2 diabetes: medication safety",
+  "category": "case_analytics",
+  "source": {
+    "app": "viberounds_case",
+    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+    "commit": "97083aa1fb67eaf8857e5ece1f7a9de114c31174"
+  },
+  "version": "1.0.0",
+  "integration": "service",
+  "binding": {
+    "connector": "case",
+    "operation": "dm2-safety",
+    "files": [
+      "capabilities/service/case_dm2_safety/fixtures.json"
+    ]
+  },
+  "inputs": {
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "patientLevel": {
+      "type": "boolean"
+    },
+    "analytic": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "patientId": {
+      "type": "string"
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sections": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "15b022be5760c454df8c5c0f86fce8df5692b16cff015b1aee167a07f5b45f75"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [
+      "case"
+    ],
+    "patient_level_output": true
+  },
+  "execution_mode": "deterministic"
+}

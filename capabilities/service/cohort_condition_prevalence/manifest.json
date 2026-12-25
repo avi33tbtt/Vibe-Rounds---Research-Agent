@@ -1,0 +1,77 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "cohort_condition_prevalence",
+  "name": "Condition prevalence & incidence",
+  "category": "cohort_analytics",
+  "source": {
+    "app": "viberounds_cohort",
+    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+    "commit": "be88acbadd50f2dbeff726b2776755c30015a2cf"
+  },
+  "version": "1.0.0",
+  "integration": "service",
+  "binding": {
+    "connector": "cohort",
+    "operation": "condition_prevalence",
+    "files": [
+      "capabilities/service/cohort_condition_prevalence/fixtures.json"
+    ]
+  },
+  "inputs": {
+    "batchId": {
+      "type": "string"
+    },
+    "cohortId": {
+      "type": "integer"
+    },
+    "mode": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "analytic": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "batchId": {
+      "type": "string"
+    },
+    "cohortId": {
+      "type": "integer"
+    },
+    "asOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "patients": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "sections": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "e61a03b85be038a99101adb218e0d084f6dfcc142c0839b61bd5a476dd07b594"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [
+      "cohort"
+    ],
+    "patient_level_output": false
+  },
+  "execution_mode": "deterministic"
+}

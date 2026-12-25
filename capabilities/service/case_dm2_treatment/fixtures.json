@@ -1,0 +1,22 @@
+{
+  "dataset": {
+    "patients": 60,
+    "seed": 20261225
+  },
+  "cases": [
+    {
+      "inputs": {
+        "mode": "v2",
+        "patientId": "syn-20261225-1"
+      },
+      "expected": "bacdf5a16d37e4740e17b685d166249ff23242cb867b3901bf46bcd1bb875871"
+    },
+    {
+      "inputs": {
+        "mode": "v4",
+        "patientId": "syn-20261225-1"
+      },
+      "expected": "d0c15704c805315c557765d2d8771fdc22272285e116abe86c7d0087e43c0d14"
+    }
+  ]
+}

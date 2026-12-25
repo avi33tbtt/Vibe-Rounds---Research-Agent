@@ -55,7 +55,7 @@ async function runAnalytic(conn, { analytic, mode = 'v2', batchId, cohortId }) {
     return { name, columns: s.columns, rows: maskSection(s.rows, spec) };
   });
   return {
-    analytic, mode, batchId, cohortId, asOf: scope.asOf,
+    analytic, mode, batchId, cohortId, asOf: scope.asOf ?? null,
     patients: scope.patients >= SMALL ? scope.patients : '<5',
     sections,
   };
