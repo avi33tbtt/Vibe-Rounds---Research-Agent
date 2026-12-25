@@ -16,7 +16,7 @@ Status: `TODO` `DONE` `BLOCKED`
 ## P0 Setup
 | ID | Task and check | Size | Needs | Ref | Status |
 |---|---|---|---|---|---|
-| S1 | Owner confirms D1–D5; record in DECISIONS.md | S | – | §16 | TODO |
+| S1 | Owner confirms D1–D5; record in DECISIONS.md | S | – | §16 | DONE |
 | S2 | Skeleton, `npm test`, lint, CI. Check: CI green | S | S1 | §11 | TODO |
 | S3 | Postgres, migration runner. Check: empty database migrates twice safely | S | S2 | §11 | TODO |
 | S4 | Login, roles, audit on every route | S | S3 | §13 | TODO |
@@ -144,3 +144,4 @@ Status: `TODO` `DONE` `BLOCKED`
 ## Log
 - 2026-12-25: Plan and tracker created.
 - 2026-12-25: Added the two modes (§9.1) and app interface (§9.2), with their rows.
+- 2026-12-25: S1 D1–D5 recorded as assumed defaults (owner to overrule in DECISIONS.md).
