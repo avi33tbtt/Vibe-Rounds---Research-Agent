@@ -7,3 +7,4 @@
 - 2026-12-25: M3 Items matched to approved capabilities, dataset codes and units, and modules. Real content: 6 partial, 32 blocked, none ready, as service capabilities cannot pass the gates yet (row K8 added; M4 needs it).
 - 2026-12-25: M4 Population run of an item through approved service capabilities; provenance holds content, capability and snapshot checksums; run on the real Cohort app with the ckd and dm2 modules.
 - 2026-12-25: M5 One patient: form fields filled from the record and case analytics run, all marked patient-level and refused by assertModelSafe; checked on the real Case app.
+- 2026-12-25: M7 Trial items added to a test Marketplace were indexed, resolved and run on both scopes with no per-item code; a trial form added to a copy of the real Marketplace did the same. Added generic masked field coverage so an item with no app analytic has a population result.

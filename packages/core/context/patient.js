@@ -51,6 +51,31 @@ async function fillFields(db, itemRow, record) {
   return out;
 }
 
+// How many patients have a record for each field. A count under 5, or one short of everyone by under 5, is masked.
+async function fieldCoverage(db, itemRow, all) {
+  const byPatient = new Map();
+  for (const r of all) {
+    const id = r.resourceType === 'Patient' ? r.id : r.subject.reference.slice('Patient/'.length);
+    byPatient.set(id, [...(byPatient.get(id) || []), r]);
+  }
+  const counts = new Map();
+  for (const record of byPatient.values()) {
+    for (const f of await fillFields(db, itemRow, record)) {
+      const at = counts.get(f.field) || counts.set(f.field, { field: f.field, codes: f.codes, patients: 0 }).get(f.field);
+      if (f.status === 'unusable') at.reason = f.reason;
+      else at.codes = f.codes;
+      if (f.status === 'recorded') at.patients += 1;
+    }
+  }
+  const small = (n) => n > 0 && n < 5;
+  const total = byPatient.size;
+  return [...counts.values()].map((f) => {
+    if (f.reason) return { field: f.field, reason: f.reason };
+    if (small(f.patients)) return { ...f, patients: '<5' };
+    return { ...f, patients: small(total - f.patients) ? null : f.patients };
+  });
+}
+
 // The observations of a record, as the rule capability reads them.
 const observationsOf = (record) => record
   .filter((r) => r.resourceType === 'Observation' && typeof r.valueQuantity?.value === 'number' && dateOf(r))
@@ -72,4 +97,4 @@ function assertModelSafe(value) {
   return value;
 }
 
-module.exports = { patientRecord, fillFields, observationsOf, itemRowOf, assertModelSafe };
+module.exports = { patientRecord, fillFields, fieldCoverage, observationsOf, itemRowOf, assertModelSafe };

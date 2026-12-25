@@ -10,6 +10,6 @@
 | M4 | Run an item on a population through app capabilities. Check: provenance holds content and capability checksums | S | M3, K2, K3, K8 | §19 | DONE |
 | M5 | Run an item on one patient; fill a form from records. Check: output marked patient-level and kept from models | S | M3, K5 | §19, R8 | DONE |
 | M6 | Patient research data: timeline, trends, items with no record, similar patients. Check: groups under 5 masked | S | M5, F1, C13 | §19 | TODO |
-| M7 | Zero-code check: add a trial item to a test Marketplace. Check: it is indexed, resolved and runs on both scopes with no code change | S | M4, M5 | §19 | TODO |
+| M7 | Zero-code check: add a trial item to a test Marketplace. Check: it is indexed, resolved and runs on both scopes with no code change | S | M4, M5 | §19 | DONE |
 | M8 | Agents search and select indexed items. Check: text inside an item cannot act as an instruction | S | M3, X7, A3 | §19, §13 | TODO |
 | M9 | Patient view and context list screens | S | M6, U1 | §19, §9 | TODO |

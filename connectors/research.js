@@ -46,6 +46,8 @@ async function runOnPopulation(pool, { datasetId, role, itemId, userId, services
   return {
     scope: 'population', patientLevel: false, label: 'dataset finding', item: contentOf(item),
     status: item.status, gaps: item.gaps, results, skipped,
+    fields: await patient.fieldCoverage(pool, (await patient.itemRowOf(pool, item)).id,
+      await adapter.resources(pool, datasetId)),
     ...(!results.length && { reason: 'no approved population analytic for this item' }),
   };
 }
