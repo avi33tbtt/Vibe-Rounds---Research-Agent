@@ -8,7 +8,7 @@ const text = (v) => typeof v === 'string' && v !== '';
 const FORMATS = {
   template: (b) => text(b.key) && Array.isArray(b.steps),
   profile: (b) => text(b.key) && text(b.template),
-  'disease-module': (b) => b.schema === 'vibe-rounds-disease-module/2',
+  'disease-module': (b) => /^vibe-rounds-disease-module\/[12]$/.test(b.schema),
   'disease-rules': (b) => b.schema === 'vibe-cohort-rules/1',
   'form-package': (b) => b.format === 'vcei-package/1',
   form: (b) => b.resourceType === 'Questionnaire',
