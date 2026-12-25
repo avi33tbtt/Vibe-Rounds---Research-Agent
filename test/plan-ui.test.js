@@ -1,0 +1,41 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { serve } = require('./helpers/server');
+const { loadWeb } = require('./helpers/web');
+const { freshDb } = require('./helpers/db');
+const { syntheticData, definition, thresholds } = require('./helpers/cohortdef');
+const { demoProtocol } = require('./helpers/study');
+
+test('write, edit, move and assess a protocol; approval cannot be set by hand', async (t) => {
+  const pool = await freshDb(t);
+  const data = await syntheticData(pool);
+  const { signIn } = await serve(t, { pool });
+  const user = await signIn('researcher');
+  const reviewer = await signIn('reviewer');
+  const project = (await user('/projects', { name: 'p' })).body;
+  const study = (await user(`/projects/${project.id}/studies`, { title: 's' })).body;
+  const path = `/studies/${study.id}`;
+  assert.strictEqual((await user(`${path}/state`, { to: 'knowledge' })).status, 200);
+  assert.match((await user(`${path}/versions`, { content: {} })).body.error, /invalid protocol/);
+  const content = { ...demoProtocol(), cohort: definition(), thresholds: thresholds() };
+  const v1 = (await user(`${path}/versions`, { content, base: 0 })).body;
+  assert.strictEqual((await user(`${path}/versions`, { content, base: 0, reason: 'x' })).status, 409);
+  assert.strictEqual((await user(`${path}/versions`, { content, base: 1 })).status, 400);
+  assert.strictEqual((await reviewer(`${path}/versions`, { content, base: 1, reason: 'x' })).status, 403);
+  assert.strictEqual((await user(`${path}/state`, { to: 'approved' })).status, 400);
+  assert.match((await user(`${path}/state`, { to: 'protocol-ready' })).body.error, /illegal transition/);
+  const assessed = (await user(`/versions/${v1.id}/feasibility`, { datasetId: data.id })).body;
+  assert.ok(['pass', 'weak', 'fail'].includes(assessed.verdict));
+  const read = (await reviewer(path)).body;
+  assert.strictEqual(read.versions[0].feasibility.result.verdict, assessed.verdict);
+
+  const { load, html } = await loadWeb(t);
+  const { toForm, fromForm } = await load('protocol.js');
+  assert.deepStrictEqual(fromForm(toForm(content)), content);
+  assert.throws(() => fromForm({ ...toForm(content), cohort: '{' }), /Cohort definition: not valid JSON/);
+  const { default: Plan } = await load('screens/Plan.jsx');
+  const page = html(Plan, { study: read, user: { role: 'reviewer' }, reload() {} });
+  assert.match(page, /Protocol, version 1/);
+  assert.match(page, /Verdict/);
+  assert.doesNotMatch(page, /Edit protocol/);
+});

@@ -4,12 +4,14 @@ import { parseRoute } from './route.js';
 import { ThemeToggle, Loading, Empty } from './ui.jsx';
 import SignIn from './screens/SignIn.jsx';
 import Studies from './screens/Studies.jsx';
+import Study from './screens/Study.jsx';
 import Context from './screens/Context.jsx';
 import Patient from './screens/Patient.jsx';
 
 // page -> screen, its menu label (none: reached from another screen), and who sees it.
 export const PAGES = {
   studies: { label: 'Studies', Screen: Studies },
+  study: { Screen: Study },
   context: { label: 'Context', Screen: Context },
   patient: { Screen: Patient },
 };
