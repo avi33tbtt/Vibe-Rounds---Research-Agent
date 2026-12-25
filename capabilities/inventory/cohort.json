@@ -1,0 +1,4841 @@
+{
+ "source": {
+  "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+  "commit": "b9f9963a4963c9e0b4e9cf96c0558a1d952b03e1"
+ },
+ "observed": {
+  "date": "2026-12-25",
+  "data": "synthetic, 300 patients, seed 7",
+  "args": "defaults only, no active cohort"
+ },
+ "analytics": [
+  {
+   "id": "demographics",
+   "category": "Population",
+   "title": "Demographic distributions",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "dim",
+     "type": "select",
+     "default": "all"
+    },
+    {
+     "name": "concept",
+     "type": "select"
+    },
+    {
+     "name": "term",
+     "type": "text",
+     "modes": [
+      "v1"
+     ]
+    },
+    {
+     "name": "code",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "from",
+     "type": "date",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "to",
+     "type": "date",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "gender",
+     "title": "Gender",
+     "columns": [
+      "value",
+      "count",
+      "percentage"
+     ]
+    },
+    {
+     "name": "age",
+     "title": "Age bands",
+     "columns": [
+      "value",
+      "count",
+      "percentage"
+     ]
+    },
+    {
+     "name": "race",
+     "title": "Race",
+     "columns": [
+      "value",
+      "count",
+      "percentage"
+     ]
+    },
+    {
+     "name": "ethnicity",
+     "title": "Ethnicity",
+     "columns": [
+      "value",
+      "count",
+      "percentage"
+     ]
+    },
+    {
+     "name": "new_cases_by_year",
+     "title": "Index events by year and gender (age measured at index date)",
+     "columns": [
+      "year",
+      "gender",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "condition_prevalence",
+   "category": "Conditions",
+   "title": "Condition prevalence & incidence",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select"
+    },
+    {
+     "name": "expand",
+     "type": "select",
+     "default": ""
+    },
+    {
+     "name": "term",
+     "type": "text",
+     "modes": [
+      "v1"
+     ]
+    },
+    {
+     "name": "code",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "prevalence",
+     "title": "Patients with condition mentioned in text",
+     "columns": [
+      "condition",
+      "patients",
+      "pct_of_patients",
+      "code",
+      "code_system",
+      "display",
+      "records"
+     ]
+    },
+    {
+     "name": "incidence",
+     "title": "New cases per year and cumulative prevalence",
+     "columns": [
+      "code",
+      "display",
+      "year",
+      "new_cases",
+      "cumulative_patients",
+      "cumulative_pct"
+     ]
+    },
+    {
+     "name": "span",
+     "title": "First and last recorded onset per code",
+     "columns": [
+      "code",
+      "display",
+      "patients",
+      "first_onset",
+      "last_onset"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "medication_utilization",
+   "category": "Medications",
+   "title": "Medication utilization",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select"
+    },
+    {
+     "name": "expand",
+     "type": "select",
+     "default": ""
+    },
+    {
+     "name": "term",
+     "type": "text",
+     "modes": [
+      "v1"
+     ]
+    },
+    {
+     "name": "code",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "drugs",
+     "title": "Patients with drug mentioned in medication text",
+     "columns": [
+      "medication",
+      "patients",
+      "records",
+      "pct_of_patients",
+      "code",
+      "display",
+      "prescriptions",
+      "rx_per_patient"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Prescriptions, patients and new starts per year",
+     "columns": [
+      "code",
+      "year",
+      "prescriptions",
+      "patients",
+      "new_starts"
+     ]
+    },
+    {
+     "name": "duration",
+     "title": "Exposure span per patient (first to last prescription)",
+     "columns": [
+      "code",
+      "patients",
+      "median_days_exposure",
+      "avg_prescriptions"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "lab_vital_summary",
+   "category": "Labs & vitals",
+   "title": "Lab & vital sign summary",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "lab",
+     "type": "select",
+     "default": "hba1c"
+    },
+    {
+     "name": "term",
+     "type": "text",
+     "modes": [
+      "v1"
+     ]
+    },
+    {
+     "name": "code",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "ranges",
+     "type": "select",
+     "default": "data",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "summary",
+     "title": "Result statistics (test identified by text)",
+     "columns": [
+      "results",
+      "patients",
+      "mean",
+      "median",
+      "p25",
+      "p75",
+      "min",
+      "max",
+      "pct_abnormal",
+      "range_source",
+      "ref_low",
+      "ref_high",
+      "unit",
+      "applies_to"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Yearly trend (abnormal from the data)",
+     "columns": [
+      "year",
+      "results",
+      "patients",
+      "mean",
+      "pct_abnormal"
+     ]
+    },
+    {
+     "name": "change",
+     "title": "Per-patient change, first vs last result (patients with 2+ results)",
+     "columns": [
+      "patients",
+      "mean_first",
+      "mean_last",
+      "mean_change",
+      "median_follow_up_days",
+      "pct_improved"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "comorbidity",
+   "category": "Conditions",
+   "title": "Comorbidity patterns",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "dxcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "windowDays",
+     "type": "number",
+     "default": 365,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "pairs",
+     "title": "Condition pairs co-mentioned in text",
+     "columns": [
+      "item_a",
+      "item_b",
+      "patients_both",
+      "patients_a",
+      "patients_b",
+      "pct_of_a_with_b",
+      "lift"
+     ]
+    },
+    {
+     "name": "ordered_pairs",
+     "title": "B diagnosed within 365 days after A",
+     "columns": [
+      "first_condition",
+      "then_condition",
+      "patients",
+      "patients_with_first",
+      "pct_of_first",
+      "median_days_gap"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "treatment_patterns",
+   "category": "Medications",
+   "title": "Treatment patterns (condition to first-line drugs)",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "default": "diabetes"
+    },
+    {
+     "name": "dxcodes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "rxdrug",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "drugcodes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_drug",
+     "title": "Diabetes mellitus type 2: patients with first-line drug mentioned",
+     "columns": [
+      "drug",
+      "patients_on_drug",
+      "patients_with_condition",
+      "pct",
+      "patients",
+      "median_days_from_diagnosis"
+     ]
+    },
+    {
+     "name": "time_to_treatment",
+     "title": "Diabetes mellitus type 2: time from first diagnosis to first first-line prescription",
+     "columns": [
+      "patients_with_condition",
+      "ever_treated",
+      "pct_treated",
+      "treated_before_diagnosis",
+      "pct_within_30d",
+      "pct_within_90d",
+      "pct_within_365d",
+      "median_days_to_treatment",
+      "p25_days",
+      "p75_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "encounter_utilization",
+   "category": "Utilization",
+   "title": "Encounter utilization & readmissions",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "visit_type",
+     "title": "Visit type inferred from note text",
+     "columns": [
+      "visit_type",
+      "encounters",
+      "patients"
+     ]
+    },
+    {
+     "name": "reasons",
+     "title": "Top visit reasons (free text)",
+     "columns": [
+      "reason",
+      "encounters",
+      "patients"
+     ]
+    },
+    {
+     "name": "by_class",
+     "title": "Encounters by class code",
+     "columns": [
+      "class_code",
+      "encounters",
+      "patients",
+      "encounters_per_patient",
+      "avg_length_days"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Encounters per year by class",
+     "columns": [
+      "year",
+      "class_code",
+      "encounters",
+      "patients",
+      "avg_length_days"
+     ]
+    },
+    {
+     "name": "ed_rate",
+     "title": "Emergency visits per 1,000 active patients",
+     "columns": [
+      "year",
+      "ed_visits",
+      "active_patients",
+      "ed_visits_per_1000"
+     ]
+    },
+    {
+     "name": "readmission",
+     "title": "30-day all-cause inpatient readmission by discharge year",
+     "columns": [
+      "year",
+      "discharges",
+      "readmissions_30d",
+      "readmission_rate_pct"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "chronic_control",
+   "category": "Quality measures",
+   "title": "Chronic disease control",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "measure",
+     "type": "select",
+     "default": "diabetes_hba1c"
+    },
+    {
+     "name": "condition",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "test",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "loinc",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "unit",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "op",
+     "type": "select",
+     "default": "lt",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "goal",
+     "type": "number",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "goal2",
+     "type": "number",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "poor",
+     "type": "number",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "summary",
+     "title": "Diabetes: HbA1c < 7% (mean of all results; condition and test found in text)",
+     "columns": [
+      "patients_with_condition",
+      "patients_tested",
+      "pct_tested",
+      "at_goal",
+      "pct_at_goal_of_tested",
+      "pct_poor_control_of_tested",
+      "mean_of_patient_means"
+     ]
+    },
+    {
+     "name": "last_12_months",
+     "title": "Diabetes: HbA1c < 7%: latest result within 12 months of the as-of date",
+     "columns": [
+      "patients_with_condition",
+      "tested_last_12m",
+      "pct_tested_last_12m",
+      "at_goal",
+      "pct_at_goal_of_all",
+      "pct_poor_of_tested"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Control rate by year (last result of the year per patient)",
+     "columns": [
+      "year",
+      "patients_tested",
+      "at_goal",
+      "pct_at_goal"
+     ]
+    },
+    {
+     "name": "testing_interval",
+     "title": "Days between consecutive tests",
+     "columns": [
+      "intervals",
+      "median_days",
+      "p90_days",
+      "pct_gaps_over_1y"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "preventive_screening",
+   "category": "Quality measures",
+   "title": "Preventive screening / care gaps",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "screen",
+     "type": "select",
+     "default": "mammogram"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "item",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "kind",
+     "type": "select",
+     "default": "pr",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "codes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "sex",
+     "type": "select",
+     "default": "",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "minAge",
+     "type": "number",
+     "default": 0,
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "maxAge",
+     "type": "number",
+     "default": 120,
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "condition",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "interval",
+     "type": "number",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "summary",
+     "title": "Mammography (women 50-74, every 2 years)",
+     "columns": [
+      "eligible",
+      "ever_screened",
+      "pct_screened",
+      "up_to_date",
+      "overdue",
+      "never_screened",
+      "pct_up_to_date",
+      "median_years_since_last"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Eligible patients screened per year",
+     "columns": [
+      "year",
+      "patients_screened"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "polypharmacy",
+   "category": "Medications",
+   "title": "Polypharmacy & risky combinations",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "threshold",
+     "type": "number",
+     "default": 5
+    },
+    {
+     "name": "pairA",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "pairAcodes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "pairB",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "pairBcodes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "distribution",
+     "title": "Distinct drugs per patient (named in text)",
+     "columns": [
+      "count_per_patient",
+      "patients"
+     ]
+    },
+    {
+     "name": "summary",
+     "title": "Patients with 5+ drugs",
+     "columns": [
+      "patients_on_any_drug",
+      "polypharmacy_patients",
+      "pct_polypharmacy",
+      "ever_polypharmacy_in_12m_window",
+      "pct_ever",
+      "patients_with_rx_last_12m",
+      "currently_polypharmacy",
+      "pct_current"
+     ]
+    },
+    {
+     "name": "risky_pairs",
+     "title": "Patients ever prescribed a risky pair",
+     "columns": [
+      "note",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "allergy_profile",
+   "category": "Safety",
+   "title": "Allergy profile & drug-allergy conflicts",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "alitem",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "alcodes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "aldrugs",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "allergens",
+     "title": "Allergens named in text",
+     "columns": [
+      "allergen",
+      "patients",
+      "pct_of_patients",
+      "allergen_code",
+      "severe",
+      "pct_severe"
+     ]
+    },
+    {
+     "name": "conflicts",
+     "title": "Penicillin allergy in text and amoxicillin in medication text",
+     "columns": [
+      "penicillin_allergic_patients",
+      "also_on_amoxicillin",
+      "true_conflicts",
+      "pct_conflict"
+     ]
+    },
+    {
+     "name": "reactions",
+     "title": "Reaction and severity",
+     "columns": [
+      "reaction",
+      "severity",
+      "records"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "New allergy records per year by severity",
+     "columns": [
+      "year",
+      "severity",
+      "records"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "procedure_volume",
+   "category": "Utilization",
+   "title": "Procedure volume",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "term",
+     "type": "text",
+     "modes": [
+      "v1"
+     ]
+    },
+    {
+     "name": "code",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "procedures",
+     "title": "Procedures mentioned in text",
+     "columns": [
+      "procedure",
+      "patients",
+      "records",
+      "code",
+      "display",
+      "procedures"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Procedures per year",
+     "columns": [
+      "code",
+      "year",
+      "procedures",
+      "patients"
+     ]
+    },
+    {
+     "name": "age_at_procedure",
+     "title": "Median age at procedure",
+     "columns": [
+      "code",
+      "procedures",
+      "median_age"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "multimorbidity",
+   "category": "Conditions",
+   "title": "Multimorbidity burden",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "distribution",
+     "title": "Chronic conditions per patient (from text)",
+     "columns": [
+      "count_per_patient",
+      "patients"
+     ]
+    },
+    {
+     "name": "summary",
+     "title": "Summary",
+     "columns": [
+      "patients",
+      "mean_chronic_conditions",
+      "pct_2plus",
+      "pct_3plus"
+     ]
+    },
+    {
+     "name": "accrual",
+     "title": "Patients with 2+ and 3+ chronic conditions at the end of each year",
+     "columns": [
+      "year",
+      "with_1plus",
+      "with_2plus",
+      "with_3plus",
+      "pct_2plus"
+     ]
+    },
+    {
+     "name": "second_condition",
+     "title": "Time from first to second chronic diagnosis",
+     "columns": [
+      "patients_with_2plus",
+      "median_years_between_1st_and_2nd",
+      "median_age_at_2nd"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "data_quality",
+   "category": "Data quality",
+   "title": "Data quality & completeness",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "text_coverage",
+     "title": "Records with usable narrative text",
+     "columns": [
+      "resource",
+      "records",
+      "with_text",
+      "pct_with_text",
+      "avg_text_length"
+     ]
+    },
+    {
+     "name": "coding_coverage",
+     "title": "Records with a code",
+     "columns": [
+      "resource",
+      "records",
+      "coded",
+      "pct_coded",
+      "distinct_codes",
+      "recognised_system"
+     ]
+    },
+    {
+     "name": "unrecognised_systems",
+     "title": "Code systems that are not SNOMED / ICD / LOINC / RxNorm",
+     "columns": [
+      "code_system",
+      "records"
+     ]
+    },
+    {
+     "name": "date_quality",
+     "title": "Date completeness and impossible dates",
+     "columns": [
+      "resource",
+      "records",
+      "with_date",
+      "pct_dated",
+      "earliest",
+      "latest",
+      "before_birth",
+      "in_future"
+     ]
+    },
+    {
+     "name": "end_before_start",
+     "title": "Encounters ending before they start",
+     "columns": [
+      "encounters",
+      "end_before_start"
+     ]
+    },
+    {
+     "name": "coverage_by_year",
+     "title": "Records per year",
+     "columns": [
+      "year",
+      "diagnoses",
+      "observations",
+      "medications",
+      "procedures",
+      "encounters"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "high_utilizers",
+   "category": "Utilization",
+   "title": "High utilizers (encounter tiers)",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "tiers",
+     "title": "Encounter tiers (all time)",
+     "columns": [
+      "tier",
+      "patients",
+      "encounters",
+      "pct_of_all_encounters",
+      "avg_encounters"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "equity_check",
+   "category": "Equity",
+   "title": "Equity check (disparity ratios)",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "by",
+     "type": "select",
+     "default": "race"
+    },
+    {
+     "name": "event",
+     "type": "select",
+     "default": "ed"
+    },
+    {
+     "name": "evitem",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "evcodes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "evkind",
+     "type": "select",
+     "default": "dx",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "disparity",
+     "title": "Rate by group (all time)",
+     "columns": [
+      "group",
+      "patients",
+      "with_event",
+      "rate_pct",
+      "rate_ratio_vs_largest",
+      "note"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "chronic_candidates",
+   "category": "Conditions",
+   "title": "Chronic condition candidates (from recurrence)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "minPct",
+     "type": "number",
+     "default": 50,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "minPatients",
+     "type": "number",
+     "default": 10,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "candidates",
+     "title": "Chronic candidates ranked by recurrence evidence",
+     "columns": [
+      "code",
+      "condition",
+      "patients",
+      "patients_2y_followup",
+      "pct_dx_recurring",
+      "pct_treatment_recurring",
+      "score_pct",
+      "verdict",
+      "dictionary_flag"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "treatment_links",
+   "category": "Medications",
+   "title": "Treatment links (suggested, from the data)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "minPatients",
+     "type": "number",
+     "default": 20,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "minLift",
+     "type": "number",
+     "default": 2,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "windowDays",
+     "type": "number",
+     "default": 90,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 50,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "links",
+     "title": "Suggested diagnosis-drug links (ranked by lift)",
+     "columns": [
+      "condition_code",
+      "condition",
+      "drug_code",
+      "drug",
+      "patients",
+      "pct_of_condition_patients",
+      "condition_patients",
+      "drug_patients",
+      "lift",
+      "in_dictionary_map"
+     ]
+    },
+    {
+     "name": "dictionary_pairs",
+     "title": "The dictionary treatment map checked against the data",
+     "columns": [
+      "condition",
+      "drug",
+      "patients",
+      "condition_patients",
+      "drug_patients",
+      "lift",
+      "suggested_by_data"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "coprescription_candidates",
+   "category": "Medications",
+   "title": "Co-prescription candidates (frequent overlap, needs clinical review)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "minPatients",
+     "type": "number",
+     "default": 20,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "minLift",
+     "type": "number",
+     "default": 1.5,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "supply",
+     "type": "number",
+     "default": 30,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 50,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "candidates",
+     "title": "Frequent co-prescription candidates (ranked by lift)",
+     "columns": [
+      "drug_a_code",
+      "drug_a",
+      "drug_b_code",
+      "drug_b",
+      "patients_overlapping",
+      "pct_of_less_used_drug",
+      "patients_drug_a",
+      "patients_drug_b",
+      "lift",
+      "in_dictionary_risky_pairs",
+      "review_status"
+     ]
+    },
+    {
+     "name": "dictionary_risky_pairs",
+     "title": "The dictionary risky pairs checked against the data (for comparison only)",
+     "columns": [
+      "drug_a",
+      "drug_b",
+      "dictionary_note",
+      "patients_overlapping",
+      "patients_drug_a",
+      "patients_drug_b",
+      "lift",
+      "listed_as_candidate"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "learned_terms",
+   "category": "Conditions",
+   "title": "Learned terms (display strings and phrases per diagnosis code)",
+   "modes": [
+    "v2"
+   ],
+   "inputs": [
+    {
+     "name": "minRecords",
+     "type": "number",
+     "default": 5,
+     "modes": [
+      "v2"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 50,
+     "modes": [
+      "v2"
+     ]
+    },
+    {
+     "name": "minShare",
+     "type": "number",
+     "default": 20,
+     "modes": [
+      "v2"
+     ]
+    },
+    {
+     "name": "topPhrases",
+     "type": "number",
+     "default": 10,
+     "modes": [
+      "v2"
+     ]
+    },
+    {
+     "name": "minSpecificity",
+     "type": "number",
+     "default": 3,
+     "modes": [
+      "v2"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "displays",
+     "title": "Display strings per diagnosis code",
+     "columns": [
+      "code",
+      "condition",
+      "display_string",
+      "records",
+      "patients",
+      "pct_of_code_records"
+     ]
+    },
+    {
+     "name": "phrases",
+     "title": "Words and two-word phrases in the narrative text of each code",
+     "columns": [
+      "code",
+      "condition",
+      "phrase",
+      "records_with",
+      "pct_of_code_records",
+      "pct_of_all_records",
+      "specificity"
+     ]
+    },
+    {
+     "name": "suggested_terms",
+     "title": "Suggested V1 search terms per code (display strings first, then the most specific phrases)",
+     "columns": [
+      "code",
+      "condition",
+      "terms",
+      "n_terms",
+      "from_display",
+      "from_phrases",
+      "dictionary_terms",
+      "dictionary_terms_found"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "lab_ranges",
+   "category": "Labs & vitals",
+   "title": "Lab ranges from the data",
+   "modes": [
+    "v2",
+    "v3"
+   ],
+   "inputs": [
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "ranges",
+     "title": "Range source and abnormal rate per lab code and unit",
+     "columns": [
+      "code",
+      "test",
+      "unit",
+      "results",
+      "range_source",
+      "lower_limit",
+      "upper_limit",
+      "results_with_basis",
+      "results_judged",
+      "pct_abnormal_data",
+      "pct_abnormal_dictionary"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "risk_stratification",
+   "category": "Risk",
+   "title": "Risk stratification (points score)",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "ranges",
+     "type": "select",
+     "default": "data",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "tiers",
+     "title": "Risk tiers (codes only)",
+     "columns": [
+      "tier",
+      "patients",
+      "pct_of_patients",
+      "avg_chronic_conditions",
+      "avg_distinct_drugs",
+      "avg_abnormal_labs",
+      "avg_admissions_12m"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "guideline_adherence",
+   "category": "Quality",
+   "title": "Guideline adherence (control measures)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "condition",
+     "type": "select",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "test",
+     "type": "select",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "loinc",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "unit",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "op",
+     "type": "select",
+     "default": "lt",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "goal",
+     "type": "number",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "goal2",
+     "type": "number",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "poor",
+     "type": "number",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "measures",
+     "title": "Control measures (last 12 months)",
+     "columns": [
+      "measure",
+      "patients_with_condition",
+      "tested_last_12m",
+      "at_goal",
+      "pct_at_goal",
+      "pct_not_at_goal",
+      "pct_not_tested_gap",
+      "pct_poor_control"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "test_ordering",
+   "category": "Laboratory",
+   "title": "Test-ordering intensity",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "code",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_code",
+     "title": "Results per patient by LOINC code",
+     "columns": [
+      "code",
+      "display",
+      "patients",
+      "results",
+      "results_per_patient",
+      "patient_years",
+      "results_per_patient_year"
+     ]
+    },
+    {
+     "name": "by_quarter",
+     "title": "Quarterly trend for the most-used tests",
+     "columns": [
+      "code",
+      "year",
+      "quarter",
+      "results",
+      "patients_tested",
+      "results_per_tested_patient"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "lab_cooccurrence",
+   "category": "Laboratory",
+   "title": "Lab co-occurrence (tests ordered together)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "minPairs",
+     "type": "number",
+     "default": 20,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "topN",
+     "type": "number",
+     "default": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "pairs",
+     "title": "Test pairs ordered together (same patient, same day)",
+     "columns": [
+      "test_a",
+      "test_b",
+      "code_a",
+      "code_b",
+      "pair_days",
+      "days_with_a",
+      "days_with_b",
+      "pct_of_a_days_with_b",
+      "lift"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "readmission_drivers",
+   "category": "Utilization",
+   "title": "Readmission drivers (30-day)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "drivers",
+     "title": "Readmission rate by driver",
+     "columns": [
+      "driver",
+      "discharges_with",
+      "readmit_pct_with",
+      "discharges_without",
+      "readmit_pct_without",
+      "diff_pct_points",
+      "risk_ratio"
+     ]
+    },
+    {
+     "name": "reconcile",
+     "title": "Reconciliation: all discharges",
+     "columns": [
+      "discharges",
+      "readmissions_30d",
+      "readmission_rate_pct"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "payer_mix",
+   "category": "Insurance & cost",
+   "title": "Payer mix",
+   "modes": [
+    "v2",
+    "v4"
+   ],
+   "inputs": [
+    {
+     "name": "on",
+     "type": "date",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (coverage)",
+     "columns": [
+      "coverage_periods",
+      "patients_with_coverage",
+      "note"
+     ]
+    },
+    {
+     "name": "by_payer",
+     "title": "Patients by payer type (ever covered)",
+     "columns": [
+      "payer",
+      "patients",
+      "pct_of_patients"
+     ]
+    },
+    {
+     "name": "uninsured",
+     "title": "Uninsured share (no coverage record, or self-pay only)",
+     "columns": [
+      "patients",
+      "uninsured_patients",
+      "uninsured_pct"
+     ]
+    },
+    {
+     "name": "by_age_sex",
+     "title": "Payer type by age band and sex",
+     "columns": [
+      "age_band",
+      "sex",
+      "payer",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "coverage_continuity",
+   "category": "Insurance & cost",
+   "title": "Coverage continuity",
+   "modes": [
+    "v4"
+   ],
+   "inputs": [
+    {
+     "name": "gapDays",
+     "type": "number",
+     "default": 30,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (coverage)",
+     "columns": [
+      "coverage_periods",
+      "patients_with_coverage",
+      "note"
+     ]
+    },
+    {
+     "name": "summary",
+     "title": "Coverage continuity (patients with at least one coverage period)",
+     "columns": [
+      "patients",
+      "avg_months_insured",
+      "with_gap",
+      "with_gap_pct",
+      "with_switch",
+      "with_switch_pct",
+      "lost_coverage",
+      "lost_coverage_pct"
+     ]
+    },
+    {
+     "name": "switches",
+     "title": "Switches between payer types (from -> to)",
+     "columns": [
+      "from_payer",
+      "to_payer",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "cost_summary",
+   "category": "Insurance & cost",
+   "title": "Cost summary (billed, allowed, paid)",
+   "modes": [
+    "v2",
+    "v4"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (claims)",
+     "columns": [
+      "claims",
+      "patients_with_claims",
+      "note"
+     ]
+    },
+    {
+     "name": "by_type",
+     "title": "Claims by claim type",
+     "columns": [
+      "claim_type",
+      "claims",
+      "patients",
+      "billed",
+      "allowed",
+      "paid",
+      "patient_share",
+      "paid_per_patient",
+      "paid_per_encounter",
+      "patient_share_pct_of_allowed"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Claims by service year",
+     "columns": [
+      "year",
+      "claims",
+      "patients",
+      "billed",
+      "allowed",
+      "paid",
+      "patient_share",
+      "paid_per_patient",
+      "paid_per_encounter",
+      "patient_share_pct_of_allowed"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "high_cost_claimants",
+   "category": "Insurance & cost",
+   "title": "High-cost claimants",
+   "modes": [
+    "v2",
+    "v4"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (claims)",
+     "columns": [
+      "claims",
+      "patients_with_claims",
+      "note"
+     ]
+    },
+    {
+     "name": "share",
+     "title": "Share of total paid by tier",
+     "columns": [
+      "tier",
+      "patients",
+      "paid",
+      "pct_of_total_paid",
+      "avg_paid"
+     ]
+    },
+    {
+     "name": "use",
+     "title": "Inpatient and ED use by tier",
+     "columns": [
+      "tier",
+      "patients",
+      "admissions_per_patient",
+      "ed_visits_per_patient"
+     ]
+    },
+    {
+     "name": "conditions",
+     "title": "Most common diagnoses among the top 5% (patients with the code)",
+     "columns": [
+      "code",
+      "display",
+      "patients",
+      "pct_of_top_5"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "utilization_by_payer",
+   "category": "Insurance & cost",
+   "title": "Utilization by payer",
+   "modes": [
+    "v2",
+    "v4"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (coverage)",
+     "columns": [
+      "coverage_periods",
+      "patients_with_coverage",
+      "note"
+     ]
+    },
+    {
+     "name": "by_payer",
+     "title": "Encounters by payer type (all time)",
+     "columns": [
+      "payer",
+      "patients",
+      "ambulatory",
+      "emergency",
+      "inpatient",
+      "ambulatory_per_1000",
+      "emergency_per_1000",
+      "inpatient_per_1000",
+      "encounters_per_patient"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "readmission_by_payer",
+   "category": "Insurance & cost",
+   "title": "Readmission by payer (30-day)",
+   "modes": [
+    "v4"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (coverage)",
+     "columns": [
+      "coverage_periods",
+      "patients_with_coverage",
+      "note"
+     ]
+    },
+    {
+     "name": "by_payer",
+     "title": "30-day readmission rate by payer at discharge",
+     "columns": [
+      "payer",
+      "discharges",
+      "patients",
+      "readmissions_30d",
+      "readmission_rate_pct"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "denials_and_burden",
+   "category": "Insurance & cost",
+   "title": "Denials & patient burden",
+   "modes": [
+    "v2",
+    "v4"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (claims)",
+     "columns": [
+      "claims",
+      "patients_with_claims",
+      "note"
+     ]
+    },
+    {
+     "name": "by_payer",
+     "title": "Denials and patient share by payer and claim type",
+     "columns": [
+      "payer",
+      "claim_type",
+      "claims",
+      "patients",
+      "denied",
+      "denial_rate_pct",
+      "patient_share",
+      "patient_share_pct_of_allowed"
+     ]
+    },
+    {
+     "name": "by_year",
+     "title": "Denials and patient share by service year and payer",
+     "columns": [
+      "year",
+      "payer",
+      "claims",
+      "patients",
+      "denied",
+      "denial_rate_pct",
+      "patient_share",
+      "patient_share_pct_of_allowed"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "cost_by_condition",
+   "category": "Insurance & cost",
+   "title": "Cost by condition",
+   "modes": [
+    "v2",
+    "v4"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "default": "diabetes"
+    },
+    {
+     "name": "dxcodes",
+     "type": "text"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "data",
+     "title": "Insurance data in scope (claims)",
+     "columns": [
+      "claims",
+      "patients_with_claims",
+      "note"
+     ]
+    },
+    {
+     "name": "compare",
+     "title": "Cost per patient: with the condition vs the rest",
+     "columns": [
+      "grp",
+      "patients",
+      "patients_with_claims",
+      "claims_per_patient",
+      "billed_per_patient",
+      "allowed_per_patient",
+      "paid_per_patient",
+      "patient_share_per_patient"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "seasonal_pattern",
+   "category": "Utilization",
+   "title": "Seasonal pattern (by calendar month)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "source",
+     "type": "select",
+     "default": "en",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "cls",
+     "type": "select",
+     "default": "",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "code",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "months",
+     "title": "Observed vs expected by month",
+     "columns": [
+      "month",
+      "month_name",
+      "observed",
+      "expected",
+      "ratio"
+     ]
+    },
+    {
+     "name": "span",
+     "title": "Data span used",
+     "columns": [
+      "first_date",
+      "last_date",
+      "events",
+      "years_covered"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "region_payer",
+   "category": "Equity",
+   "title": "Region x payer mix",
+   "modes": [
+    "v2",
+    "v3"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "mix",
+     "title": "Patients by state and payer",
+     "columns": [
+      "state",
+      "payer",
+      "patients",
+      "pct_of_state",
+      "pct_of_all_patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "vaccination_coverage",
+   "category": "Prevention",
+   "title": "Vaccination coverage",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "vaccine",
+     "type": "select",
+     "default": "all"
+    },
+    {
+     "name": "by",
+     "type": "select",
+     "default": "none"
+    },
+    {
+     "name": "months",
+     "type": "number",
+     "default": 12,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "vname",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "vxitem",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "vxcodes",
+     "type": "text",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "vsex",
+     "type": "select",
+     "default": "",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "vminAge",
+     "type": "number",
+     "default": 0,
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "vmaxAge",
+     "type": "number",
+     "default": 120,
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "vcondition",
+     "type": "select",
+     "modes": [
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "coverage",
+     "title": "Ever vaccinated (by CVX code or draft SNOMED CT code)",
+     "columns": [
+      "vaccine",
+      "group",
+      "eligible",
+      "vaccinated",
+      "coverage_pct",
+      "avg_doses_if_vaccinated",
+      "note"
+     ]
+    },
+    {
+     "name": "recent",
+     "title": "Vaccinated in the last 12 months",
+     "columns": [
+      "vaccine",
+      "group",
+      "eligible",
+      "vaccinated",
+      "coverage_pct",
+      "avg_doses_if_vaccinated",
+      "note"
+     ]
+    },
+    {
+     "name": "series",
+     "title": "COVID-19 series completion (doses on or before the as-of date)",
+     "columns": [
+      "group",
+      "eligible",
+      "started",
+      "primary_series_complete",
+      "with_booster",
+      "complete_pct_of_eligible",
+      "complete_pct_of_started",
+      "note"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "medication_adherence",
+   "category": "Medications",
+   "title": "Medication adherence (PDC proxy)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "drug",
+     "type": "select",
+     "default": "metformin",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "supply",
+     "type": "number",
+     "default": 30,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "grace",
+     "type": "number",
+     "default": 45,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "by",
+     "type": "select",
+     "default": "none",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "rxdrug",
+     "type": "select",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "drugcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "scope",
+     "title": "Scope check",
+     "columns": [
+      "patients_on_drug",
+      "patients_evaluable",
+      "fills",
+      "avg_fills_per_patient",
+      "avg_span_days",
+      "covered_exceeds_span"
+     ]
+    },
+    {
+     "name": "summary",
+     "title": "PDC summary (evaluable patients)",
+     "columns": [
+      "group",
+      "patients",
+      "mean_pdc",
+      "median_pdc",
+      "adherent",
+      "adherent_pct",
+      "note"
+     ]
+    },
+    {
+     "name": "bands",
+     "title": "PDC bands (evaluable patients)",
+     "columns": [
+      "group",
+      "band",
+      "patients",
+      "pct_of_group"
+     ]
+    },
+    {
+     "name": "persistence",
+     "title": "Persistence (evaluable patients)",
+     "columns": [
+      "group",
+      "patients",
+      "median_persistence_days",
+      "patients_with_180d_followup",
+      "pct_persistent_180d",
+      "patients_with_365d_followup",
+      "pct_persistent_365d",
+      "still_on_drug_pct",
+      "note"
+     ]
+    },
+    {
+     "name": "sample",
+     "title": "Validation sample: 5 lowest and 5 highest PDC (check one by hand)",
+     "columns": [
+      "sample",
+      "patient_id",
+      "fills",
+      "first_fill",
+      "last_fill",
+      "covered_days",
+      "span_days",
+      "pdc",
+      "persistence_days",
+      "stopped"
+     ]
+    }
+   ],
+   "patientLevel": "yes",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "derived_values",
+   "category": "Derived values",
+   "title": "Derived values (eGFR, CHA2DS2-VASc)",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "months",
+     "type": "number",
+     "default": 12,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "vasc_score",
+     "title": "CHA2DS2-VASc score distribution (AF patients; conditions ever coded, age at the as-of date)",
+     "columns": [
+      "score",
+      "patients",
+      "pct_of_af_patients"
+     ]
+    },
+    {
+     "name": "vasc_components",
+     "title": "CHA2DS2-VASc components",
+     "columns": [
+      "af_patients",
+      "mean_score",
+      "pct_score_2_plus",
+      "pct_heart_failure",
+      "pct_hypertension",
+      "pct_diabetes",
+      "pct_stroke",
+      "pct_vascular",
+      "pct_female",
+      "age_unknown"
+     ]
+    },
+    {
+     "name": "egfr_summary",
+     "title": "eGFR from the latest creatinine in the last 12 months",
+     "columns": [
+      "patients_with_creatinine",
+      "egfr_computed",
+      "mean_egfr",
+      "median_egfr",
+      "pct_below_60"
+     ]
+    },
+    {
+     "name": "egfr_stages",
+     "title": "CKD stage by eGFR (G1 90+, G2 60-89, G3a 45-59, G3b 30-44, G4 15-29, G5 under 15)",
+     "columns": [
+      "stage",
+      "patients",
+      "pct_of_patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "pico_study",
+   "category": "Evidence (PICO/PECO)",
+   "title": "PICO study: intervention vs comparison",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "default": "diabetes",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "dxcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "iv",
+     "type": "text",
+     "default": "861007",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "cmp",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "outcome",
+     "type": "select",
+     "default": "ed",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "ocode",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "oitem",
+     "type": "select",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "days",
+     "type": "number",
+     "default": 365,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "attrition",
+     "title": "Attrition: Diabetes mellitus type 2, intervention 861007 vs not on the intervention",
+     "columns": [
+      "step",
+      "patients"
+     ]
+    },
+    {
+     "name": "counts",
+     "title": "Outcome counts: ED visit in days 91-455",
+     "columns": [
+      "arm",
+      "n",
+      "events",
+      "risk_pct"
+     ]
+    },
+    {
+     "name": "effect",
+     "title": "Effect estimate (intervention vs comparison, unadjusted)",
+     "columns": [
+      "exposed_events",
+      "exposed_n",
+      "comparison_events",
+      "comparison_n",
+      "risk_exposed_pct",
+      "risk_comparison_pct",
+      "abs_risk_diff_pct",
+      "risk_ratio",
+      "rr_ci_low",
+      "rr_ci_high",
+      "odds_ratio",
+      "or_ci_low",
+      "or_ci_high",
+      "nnt_or_nnh",
+      "note"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "peco_study",
+   "category": "Evidence (PICO/PECO)",
+   "title": "PECO study: exposure vs comparison",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "default": "diabetes",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "dxcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "etype",
+     "type": "select",
+     "default": "drug",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "iv",
+     "type": "text",
+     "default": "861007",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "cmp",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "outcome",
+     "type": "select",
+     "default": "dx",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "ocode",
+     "type": "text",
+     "default": "709044004",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "oitem",
+     "type": "select",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "days",
+     "type": "number",
+     "default": 365,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "attrition",
+     "title": "Attrition: Diabetes mellitus type 2, exposure 861007 vs not on the exposure",
+     "columns": [
+      "step",
+      "patients"
+     ]
+    },
+    {
+     "name": "counts",
+     "title": "Outcome counts: new diagnosis in days 91-455",
+     "columns": [
+      "arm",
+      "n",
+      "events",
+      "risk_pct"
+     ]
+    },
+    {
+     "name": "effect",
+     "title": "Effect estimate (exposure vs comparison, unadjusted)",
+     "columns": [
+      "exposed_events",
+      "exposed_n",
+      "comparison_events",
+      "comparison_n",
+      "risk_exposed_pct",
+      "risk_comparison_pct",
+      "abs_risk_diff_pct",
+      "risk_ratio",
+      "rr_ci_low",
+      "rr_ci_high",
+      "odds_ratio",
+      "or_ci_low",
+      "or_ci_high",
+      "nnt_or_nnh",
+      "note"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "pathway_frequencies",
+   "category": "Pathways",
+   "title": "Pathway frequencies (event sequences with day-lags)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "pathway",
+     "type": "select",
+     "default": "drug_dx_esc",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "window",
+     "type": "number",
+     "default": 365,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "minN",
+     "type": "number",
+     "default": 10,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "scope",
+     "title": "Chains found: Drug -> diagnosis -> escalation (within 365 days)",
+     "columns": [
+      "patients",
+      "with_step1",
+      "with_step2",
+      "with_step3",
+      "complete_chain_pct"
+     ]
+    },
+    {
+     "name": "patterns",
+     "title": "Most common patterns (top 40; patterns under 10 patients are grouped)",
+     "columns": [
+      "step1",
+      "step2",
+      "reached_step3",
+      "patients",
+      "pct_of_step1_chains"
+     ]
+    },
+    {
+     "name": "lags",
+     "title": "Days between steps (per hop)",
+     "columns": [
+      "hop",
+      "attempted",
+      "pairs",
+      "pct_of_attempted_hops",
+      "mean_days",
+      "median_days",
+      "p25_days",
+      "p75_days",
+      "min_days",
+      "max_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "checkpoint_timing",
+   "category": "Pathways",
+   "title": "Checkpoint timing (days from diagnosis to first escalation)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "default": "diabetes",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "dxcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "window",
+     "type": "number",
+     "default": 90,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "scope",
+     "title": "Patients and follow-up",
+     "columns": [
+      "patients_with_condition",
+      "excluded_short_followup",
+      "eligible",
+      "escalated",
+      "escalated_pct",
+      "median_days_to_escalation"
+     ]
+    },
+    {
+     "name": "bands",
+     "title": "Timing bands",
+     "columns": [
+      "band",
+      "patients",
+      "pct_of_eligible"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "kaplan_meier",
+   "category": "Survival",
+   "title": "Kaplan-Meier survival (time to event)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "default": "diabetes",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "dxcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "event",
+     "type": "select",
+     "default": "death",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "evitem",
+     "type": "select",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "evcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "evkind",
+     "type": "select",
+     "default": "dx",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "maxDays",
+     "type": "number",
+     "default": 365,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "bucket",
+     "type": "select",
+     "default": "7",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "scope",
+     "title": "Patients, events and censoring",
+     "columns": [
+      "patients_with_condition",
+      "in_analysis",
+      "events",
+      "censored",
+      "median_followup_days"
+     ]
+    },
+    {
+     "name": "curve",
+     "title": "Life table (7-day rows, up to 365 days)",
+     "columns": [
+      "day_from",
+      "day_to",
+      "at_risk",
+      "events",
+      "censored",
+      "survival",
+      "survival_pct",
+      "ci_low",
+      "ci_high"
+     ]
+    },
+    {
+     "name": "summary",
+     "title": "Median survival and survival at 30, 90 and 365 days",
+     "columns": [
+      "median_survival_days",
+      "survival_pct_30d",
+      "survival_pct_90d",
+      "survival_pct_365d"
+     ]
+    },
+    {
+     "name": "check",
+     "title": "Check: no censoring means KM = 1 - cumulative proportion",
+     "columns": [
+      "censored_before_horizon",
+      "rows_compared",
+      "max_abs_difference",
+      "note"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "medication_sequence",
+   "category": "Pathways",
+   "title": "Medication sequence (earlier-line to later-line drug)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "concept",
+     "type": "select",
+     "default": "all",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "dxcodes",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "earlier",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "later",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sequence",
+     "title": "Earlier-line to later-line drug",
+     "columns": [
+      "condition",
+      "earlier_line_drug",
+      "later_line_drug",
+      "patients_with_condition",
+      "on_earlier_line",
+      "on_later_line",
+      "later_started_after",
+      "started_same_day",
+      "later_started_first",
+      "pct_of_earlier_line_moving_on",
+      "median_gap_days",
+      "p25_gap_days",
+      "p75_gap_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "inpatient_trajectory",
+   "category": "Utilization",
+   "title": "Inpatient trajectory (9 stages)",
+   "modes": [
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "longStay",
+     "type": "number",
+     "default": 7,
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "node_stage",
+     "type": "select",
+     "default": "",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "node",
+     "type": "text",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    },
+    {
+     "name": "direction",
+     "type": "select",
+     "default": "forward",
+     "modes": [
+      "v4",
+      "v5"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "scope",
+     "title": "Episode scope and available detail",
+     "columns": [
+      "episodes",
+      "patients",
+      "with_admit_source",
+      "with_principal_dx",
+      "with_disposition",
+      "with_escalation_stay",
+      "with_in_stay_orders"
+     ]
+    },
+    {
+     "name": "nodes",
+     "title": "Nodes: episodes per stage and value",
+     "columns": [
+      "stage_no",
+      "stage",
+      "value",
+      "episodes",
+      "pct_of_episodes"
+     ]
+    },
+    {
+     "name": "ribbons",
+     "title": "Ribbons: episodes between consecutive stages (top 40 per transition)",
+     "columns": [
+      "from_stage",
+      "from_value",
+      "to_stage",
+      "to_value",
+      "episodes",
+      "pct_of_from"
+     ]
+    },
+    {
+     "name": "stage_check",
+     "title": "Stage check: episodes with a value per stage (all nine stages)",
+     "columns": [
+      "stage_no",
+      "stage",
+      "episodes_with_value",
+      "episodes_covered",
+      "episodes",
+      "value_rows",
+      "distinct_values"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "ckd_overview",
+   "category": "Disease: Chronic kidney disease",
+   "title": "Chronic kidney disease: overview",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "denominator",
+     "title": "Patients with Chronic kidney disease",
+     "columns": [
+      "patients",
+      "first_index_date",
+      "last_index_date"
+     ]
+    },
+    {
+     "name": "age_sex",
+     "title": "Patients by age band and sex (age at the as-of date)",
+     "columns": [
+      "age_band",
+      "gender",
+      "patients"
+     ]
+    },
+    {
+     "name": "comorbidity",
+     "title": "Listed complications per patient (0, 1, 2, 3 or more)",
+     "columns": [
+      "complications",
+      "patients"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "new_cases_per_year",
+     "title": "New cases per year (year of first dated diagnosis)",
+     "columns": [
+      "year",
+      "new_cases"
+     ]
+    },
+    {
+     "name": "years_since_diagnosis",
+     "title": "Years since diagnosis at the as-of date",
+     "columns": [
+      "since_diagnosis",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "ckd_control",
+   "category": "Disease: Chronic kidney disease",
+   "title": "Chronic kidney disease: control",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "bands",
+     "title": "Patients by uacr band (mean of all results, found in text)",
+     "columns": [
+      "band",
+      "patients"
+     ]
+    },
+    {
+     "name": "at_goal",
+     "title": "Patients at goal (mean of all results, found in text)",
+     "columns": [
+      "cohort",
+      "with_result",
+      "at_goal",
+      "pct_at_goal"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "recent",
+     "title": "Patients with a uacr result in the last 12 months before the as-of date",
+     "columns": [
+      "cohort",
+      "with_recent_result",
+      "at_goal",
+      "pct_at_goal",
+      "without_recent_result"
+     ]
+    },
+    {
+     "name": "control_by_year",
+     "title": "Control rate by year (last uacr result of each patient in that year)",
+     "columns": [
+      "year",
+      "patients_tested",
+      "at_goal",
+      "pct_at_goal"
+     ]
+    },
+    {
+     "name": "days_between_tests",
+     "title": "Days between uacr tests",
+     "columns": [
+      "patients_with_2_or_more_tests",
+      "intervals",
+      "mean_days",
+      "median_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "ckd_treatment",
+   "category": "Disease: Chronic kidney disease",
+   "title": "Chronic kidney disease: treatment",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "drugClass",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_class",
+     "title": "Patients on each drug class (any record)",
+     "columns": [
+      "drug_class",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "classes_per_patient",
+     "title": "Number of drug classes per patient (0, 1, 2, 3 or more)",
+     "columns": [
+      "classes",
+      "patients"
+     ]
+    },
+    {
+     "name": "regimen",
+     "title": "No drug, monotherapy or combination (2 or more classes ever recorded, not necessarily at the same time)",
+     "columns": [
+      "regimen",
+      "patients"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "first_class",
+     "title": "First drug class started (a tie on the same day goes to the class listed first in the profile)",
+     "columns": [
+      "first_drug_class",
+      "patients"
+     ]
+    },
+    {
+     "name": "days_to_first_drug",
+     "title": "Days from diagnosis to the first drug (patients who started on or after the diagnosis date; earlier starts are counted separately)",
+     "columns": [
+      "patients_with_drug",
+      "started_before_diagnosis",
+      "mean_days",
+      "median_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "ckd_monitoring",
+   "category": "Disease: Chronic kidney disease",
+   "title": "Chronic kidney disease: monitoring",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "items",
+     "title": "Monitoring items ever recorded (share of the cohort)",
+     "columns": [
+      "item",
+      "kind",
+      "patients_done",
+      "pct_done",
+      "window_days",
+      "patients_done_in_window",
+      "pct_in_window",
+      "patients_done_ever",
+      "pct_ever"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "ckd_safety",
+   "category": "Disease: Chronic kidney disease",
+   "title": "Chronic kidney disease: safety",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "drugClass",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_rule",
+     "title": "Patients flagged by each safety rule (drug class record plus the latest lab result; a missing result never flags)",
+     "columns": [
+      "rule",
+      "drug_class",
+      "patients_on_drug_class",
+      "patients_flagged",
+      "pct_of_cohort",
+      "pct_of_drug_users"
+     ]
+    },
+    {
+     "name": "any_flag",
+     "title": "Patients flagged by at least one rule",
+     "columns": [
+      "cohort",
+      "patients_flagged",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "ckd_complications",
+   "category": "Disease: Chronic kidney disease",
+   "title": "Chronic kidney disease: complications",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "prevalence",
+     "title": "Patients with each listed complication (coded record, share of the cohort)",
+     "columns": [
+      "complication",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "by_age_band",
+     "title": "Complications by age band (age at the as-of date; patients without a birth date are left out)",
+     "columns": [
+      "age_band",
+      "complication",
+      "patients_with",
+      "band_patients",
+      "pct_of_band"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "ckd_care_gaps",
+   "category": "Disease: Chronic kidney disease",
+   "title": "Chronic kidney disease: care gaps",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "gaps",
+     "title": "Patients in each care gap (a patient can be in several; the drill-down lists the patient ids)",
+     "columns": [
+      "gap",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "any_gap",
+     "title": "Patients with at least one care gap",
+     "columns": [
+      "cohort",
+      "patients_with_a_gap",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_overview",
+   "category": "Disease: Type 2 diabetes",
+   "title": "Type 2 diabetes: overview",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "denominator",
+     "title": "Patients with Type 2 diabetes",
+     "columns": [
+      "patients",
+      "first_index_date",
+      "last_index_date"
+     ]
+    },
+    {
+     "name": "age_sex",
+     "title": "Patients by age band and sex (age at the as-of date)",
+     "columns": [
+      "age_band",
+      "gender",
+      "patients"
+     ]
+    },
+    {
+     "name": "comorbidity",
+     "title": "Listed complications per patient (0, 1, 2, 3 or more)",
+     "columns": [
+      "complications",
+      "patients"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "new_cases_per_year",
+     "title": "New cases per year (year of first dated diagnosis)",
+     "columns": [
+      "year",
+      "new_cases"
+     ]
+    },
+    {
+     "name": "years_since_diagnosis",
+     "title": "Years since diagnosis at the as-of date",
+     "columns": [
+      "since_diagnosis",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_control",
+   "category": "Disease: Type 2 diabetes",
+   "title": "Type 2 diabetes: control",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "bands",
+     "title": "Patients by hba1c band (mean of all results, found in text)",
+     "columns": [
+      "band",
+      "patients"
+     ]
+    },
+    {
+     "name": "at_goal",
+     "title": "Patients at goal (mean of all results, found in text)",
+     "columns": [
+      "cohort",
+      "with_result",
+      "at_goal",
+      "pct_at_goal"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "recent",
+     "title": "Patients with a hba1c result in the last 12 months before the as-of date",
+     "columns": [
+      "cohort",
+      "with_recent_result",
+      "at_goal",
+      "pct_at_goal",
+      "without_recent_result"
+     ]
+    },
+    {
+     "name": "control_by_year",
+     "title": "Control rate by year (last hba1c result of each patient in that year)",
+     "columns": [
+      "year",
+      "patients_tested",
+      "at_goal",
+      "pct_at_goal"
+     ]
+    },
+    {
+     "name": "days_between_tests",
+     "title": "Days between hba1c tests",
+     "columns": [
+      "patients_with_2_or_more_tests",
+      "intervals",
+      "mean_days",
+      "median_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_treatment",
+   "category": "Disease: Type 2 diabetes",
+   "title": "Type 2 diabetes: treatment",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "drugClass",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_class",
+     "title": "Patients on each drug class (any record)",
+     "columns": [
+      "drug_class",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "classes_per_patient",
+     "title": "Number of drug classes per patient (0, 1, 2, 3 or more)",
+     "columns": [
+      "classes",
+      "patients"
+     ]
+    },
+    {
+     "name": "regimen",
+     "title": "No drug, monotherapy or combination (2 or more classes ever recorded, not necessarily at the same time)",
+     "columns": [
+      "regimen",
+      "patients"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "first_class",
+     "title": "First drug class started (a tie on the same day goes to the class listed first in the profile)",
+     "columns": [
+      "first_drug_class",
+      "patients"
+     ]
+    },
+    {
+     "name": "days_to_first_drug",
+     "title": "Days from diagnosis to the first drug (patients who started on or after the diagnosis date; earlier starts are counted separately)",
+     "columns": [
+      "patients_with_drug",
+      "started_before_diagnosis",
+      "mean_days",
+      "median_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_monitoring",
+   "category": "Disease: Type 2 diabetes",
+   "title": "Type 2 diabetes: monitoring",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "items",
+     "title": "Monitoring items ever recorded (share of the cohort)",
+     "columns": [
+      "item",
+      "kind",
+      "patients_done",
+      "pct_done",
+      "window_days",
+      "patients_done_in_window",
+      "pct_in_window",
+      "patients_done_ever",
+      "pct_ever"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_safety",
+   "category": "Disease: Type 2 diabetes",
+   "title": "Type 2 diabetes: safety",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "drugClass",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_rule",
+     "title": "Patients flagged by each safety rule (drug class record plus the latest lab result; a missing result never flags)",
+     "columns": [
+      "rule",
+      "drug_class",
+      "patients_on_drug_class",
+      "patients_flagged",
+      "pct_of_cohort",
+      "pct_of_drug_users"
+     ]
+    },
+    {
+     "name": "any_flag",
+     "title": "Patients flagged by at least one rule",
+     "columns": [
+      "cohort",
+      "patients_flagged",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_complications",
+   "category": "Disease: Type 2 diabetes",
+   "title": "Type 2 diabetes: complications",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "prevalence",
+     "title": "Patients with each listed complication (coded record, share of the cohort)",
+     "columns": [
+      "complication",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "by_age_band",
+     "title": "Complications by age band (age at the as-of date; patients without a birth date are left out)",
+     "columns": [
+      "age_band",
+      "complication",
+      "patients_with",
+      "band_patients",
+      "pct_of_band"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_care_gaps",
+   "category": "Disease: Type 2 diabetes",
+   "title": "Type 2 diabetes: care gaps",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "gaps",
+     "title": "Patients in each care gap (a patient can be in several; the drill-down lists the patient ids)",
+     "columns": [
+      "gap",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "any_gap",
+     "title": "Patients with at least one care gap",
+     "columns": [
+      "cohort",
+      "patients_with_a_gap",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_htn_overview",
+   "category": "Disease: DM2 + HTN",
+   "title": "DM2 + HTN: overview",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "denominator",
+     "title": "Patients with DM2 + HTN",
+     "columns": [
+      "patients",
+      "first_index_date",
+      "last_index_date"
+     ]
+    },
+    {
+     "name": "age_sex",
+     "title": "Patients by age band and sex (age at the as-of date)",
+     "columns": [
+      "age_band",
+      "gender",
+      "patients"
+     ]
+    },
+    {
+     "name": "comorbidity",
+     "title": "Listed complications per patient (0, 1, 2, 3 or more)",
+     "columns": [
+      "complications",
+      "patients"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "new_cases_per_year",
+     "title": "New cases per year (year of first dated diagnosis)",
+     "columns": [
+      "year",
+      "new_cases"
+     ]
+    },
+    {
+     "name": "years_since_diagnosis",
+     "title": "Years since diagnosis at the as-of date",
+     "columns": [
+      "since_diagnosis",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "dm2_htn_overlap",
+   "category": "Disease: DM2 + HTN",
+   "title": "DM2 + HTN: overlap",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "both_conditions",
+     "title": "Patients with each condition and with both (share of each condition group who have both)",
+     "columns": [
+      "grp",
+      "patients",
+      "pct_with_both"
+     ]
+    },
+    {
+     "name": "control",
+     "title": "Control in patients with both conditions (latest result; a missing result is not at goal)",
+     "columns": [
+      "measure",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "shared_classes",
+     "title": "Shared drug classes in patients with both conditions (any record)",
+     "columns": [
+      "drug_class",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "shared_monitoring",
+     "title": "Shared monitoring items in patients with both conditions, ever recorded",
+     "columns": [
+      "item",
+      "patients_done",
+      "pct_done",
+      "window_days",
+      "patients_done_in_window",
+      "pct_in_window",
+      "patients_done_ever",
+      "pct_ever"
+     ]
+    },
+    {
+     "name": "safety_flag",
+     "title": "Patients with both conditions flagged by the safety rules of the included profiles (drug class record plus latest lab)",
+     "columns": [
+      "flagged_by",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "htn_overview",
+   "category": "Disease: Hypertension",
+   "title": "Hypertension: overview",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "denominator",
+     "title": "Patients with Hypertension",
+     "columns": [
+      "patients",
+      "first_index_date",
+      "last_index_date"
+     ]
+    },
+    {
+     "name": "age_sex",
+     "title": "Patients by age band and sex (age at the as-of date)",
+     "columns": [
+      "age_band",
+      "gender",
+      "patients"
+     ]
+    },
+    {
+     "name": "comorbidity",
+     "title": "Listed complications per patient (0, 1, 2, 3 or more)",
+     "columns": [
+      "complications",
+      "patients"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "new_cases_per_year",
+     "title": "New cases per year (year of first dated diagnosis)",
+     "columns": [
+      "year",
+      "new_cases"
+     ]
+    },
+    {
+     "name": "years_since_diagnosis",
+     "title": "Years since diagnosis at the as-of date",
+     "columns": [
+      "since_diagnosis",
+      "patients"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "htn_control",
+   "category": "Disease: Hypertension",
+   "title": "Hypertension: control",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "bpGoal",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "bands",
+     "title": "Patients by sbp band (mean of all results, found in text)",
+     "columns": [
+      "band",
+      "patients"
+     ]
+    },
+    {
+     "name": "at_goal",
+     "title": "Patients at goal (both readings) (mean of all results, found in text)",
+     "columns": [
+      "cohort",
+      "with_result",
+      "at_goal",
+      "pct_at_goal"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "recent",
+     "title": "Patients with a sbp result in the last 12 months before the as-of date",
+     "columns": [
+      "cohort",
+      "with_recent_result",
+      "at_goal",
+      "pct_at_goal",
+      "without_recent_result"
+     ]
+    },
+    {
+     "name": "control_by_year",
+     "title": "Control rate by year (last sbp result of each patient in that year)",
+     "columns": [
+      "year",
+      "patients_tested",
+      "at_goal",
+      "pct_at_goal"
+     ]
+    },
+    {
+     "name": "days_between_tests",
+     "title": "Days between sbp tests",
+     "columns": [
+      "patients_with_2_or_more_tests",
+      "intervals",
+      "mean_days",
+      "median_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "htn_treatment",
+   "category": "Disease: Hypertension",
+   "title": "Hypertension: treatment",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "drugClass",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_class",
+     "title": "Patients on each drug class (any record)",
+     "columns": [
+      "drug_class",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "classes_per_patient",
+     "title": "Number of drug classes per patient (0, 1, 2, 3 or more)",
+     "columns": [
+      "classes",
+      "patients"
+     ]
+    },
+    {
+     "name": "regimen",
+     "title": "No drug, monotherapy or combination (2 or more classes ever recorded, not necessarily at the same time)",
+     "columns": [
+      "regimen",
+      "patients"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    },
+    {
+     "name": "first_class",
+     "title": "First drug class started (a tie on the same day goes to the class listed first in the profile)",
+     "columns": [
+      "first_drug_class",
+      "patients"
+     ]
+    },
+    {
+     "name": "days_to_first_drug",
+     "title": "Days from diagnosis to the first drug (patients who started on or after the diagnosis date; earlier starts are counted separately)",
+     "columns": [
+      "patients_with_drug",
+      "started_before_diagnosis",
+      "mean_days",
+      "median_days"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "htn_monitoring",
+   "category": "Disease: Hypertension",
+   "title": "Hypertension: monitoring",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "items",
+     "title": "Monitoring items ever recorded (share of the cohort)",
+     "columns": [
+      "item",
+      "kind",
+      "patients_done",
+      "pct_done",
+      "window_days",
+      "patients_done_in_window",
+      "pct_in_window",
+      "patients_done_ever",
+      "pct_ever"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "htn_safety",
+   "category": "Disease: Hypertension",
+   "title": "Hypertension: safety",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "drugClass",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "by_rule",
+     "title": "Patients flagged by each safety rule (drug class record plus the latest lab result; a missing result never flags)",
+     "columns": [
+      "rule",
+      "drug_class",
+      "patients_on_drug_class",
+      "patients_flagged",
+      "pct_of_cohort",
+      "pct_of_drug_users"
+     ]
+    },
+    {
+     "name": "any_flag",
+     "title": "Patients flagged by at least one rule",
+     "columns": [
+      "cohort",
+      "patients_flagged",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  },
+  {
+   "id": "htn_care_gaps",
+   "category": "Disease: Hypertension",
+   "title": "Hypertension: care gaps",
+   "modes": [
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "inputs": [
+    {
+     "name": "bpGoal",
+     "type": "select",
+     "default": ""
+    }
+   ],
+   "outputs": [
+    {
+     "name": "gaps",
+     "title": "Patients in each care gap (a patient can be in several; the drill-down lists the patient ids)",
+     "columns": [
+      "gap",
+      "patients",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "any_gap",
+     "title": "Patients with at least one care gap",
+     "columns": [
+      "cohort",
+      "patients_with_a_gap",
+      "pct_of_cohort"
+     ]
+    },
+    {
+     "name": "thresholds",
+     "title": "Thresholds used (demo, clinician review needed)",
+     "columns": [
+      "threshold",
+      "value",
+      "unit",
+      "status"
+     ]
+    }
+   ],
+   "patientLevel": "no",
+   "drilldown": "patient ids if drilldown=true, where the section supports it"
+  }
+ ]
+}

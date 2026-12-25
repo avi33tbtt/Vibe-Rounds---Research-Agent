@@ -33,7 +33,7 @@ Status: `TODO` `DONE` `BLOCKED`
 ## P2 Capability infrastructure
 | ID | Task and check | Size | Needs | Ref | Status |
 |---|---|---|---|---|---|
-| C1 | Inventory of Cohort app analytics: id, inputs, outputs, patient-level or not | S | – | §5.7 | TODO |
+| C1 | Inventory of Cohort app analytics: id, inputs, outputs, patient-level or not | S | – | §5.7 | DONE |
 | C2 | Same for Case app | S | – | §5.7 | TODO |
 | C3 | Same for Patterns, plus list of pure modules to vendor | S | – | §5.7 | TODO |
 | C4 | Manifest JSON Schema and validator. Check: the §5.2 example validates; broken ones fail | S | S2 | §5.2 | TODO |
@@ -153,3 +153,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: T3 Approval tied to the version hash (admin or reviewer only); unapproved or edited versions cannot run.
 - 2026-12-25: T4 References, hypotheses and labelled claims; published claim without a source refused.
 - 2026-12-25: T5 Run, step, decision and deviation records, append-only.
+- 2026-12-25: C1 Cohort inventory: 68 analytics run on synthetic data; capabilities/inventory/.
