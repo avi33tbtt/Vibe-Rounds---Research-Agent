@@ -34,7 +34,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | ID | Task and check | Size | Needs | Ref | Status |
 |---|---|---|---|---|---|
 | C1 | Inventory of Cohort app analytics: id, inputs, outputs, patient-level or not | S | – | §5.7 | DONE |
-| C2 | Same for Case app | S | – | §5.7 | TODO |
+| C2 | Same for Case app | S | – | §5.7 | DONE |
 | C3 | Same for Patterns, plus list of pure modules to vendor | S | – | §5.7 | TODO |
 | C4 | Manifest JSON Schema and validator. Check: the §5.2 example validates; broken ones fail | S | S2 | §5.2 | TODO |
 | C5 | Registry tables, index, describe, version, status | S | C4, S3 | §5.3 | TODO |
@@ -154,3 +154,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: T4 References, hypotheses and labelled claims; published claim without a source refused.
 - 2026-12-25: T5 Run, step, decision and deviation records, append-only.
 - 2026-12-25: C1 Cohort inventory: 68 analytics run on synthetic data; capabilities/inventory/.
+- 2026-12-25: C2 Case inventory: 24 analytics run on synthetic data, all patient-level.

@@ -1,0 +1,2248 @@
+{
+ "source": {
+  "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+  "commit": "97083aa1fb67eaf8857e5ece1f7a9de114c31174"
+ },
+ "observed": {
+  "date": "2026-12-25",
+  "data": "synthetic, 20 cases, seed inv",
+  "args": "defaults (what-changed: since=2022-01-01)"
+ },
+ "analytics": [
+  {
+   "id": "case-snapshot",
+   "title": "Case snapshot",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Case snapshot",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Age (years)",
+      "Sex",
+      "Problems named in text",
+      "Problem records without text",
+      "Drugs named in text",
+      "Drug records without text",
+      "Allergy records",
+      "Coded problems",
+      "Problem records without a code",
+      "Coded drugs",
+      "Drug records without a code",
+      "Enriched problem codes",
+      "Enriched drug codes",
+      "Enriched allergy records",
+      "Last encounter (on or before as-of)",
+      "Problem and drug records after as-of (left out)",
+      "Undated problem and drug records"
+     ]
+    },
+    {
+     "name": "problems",
+     "title": "Problems named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Text",
+      "Read from",
+      "Records",
+      "Code",
+      "System",
+      "Name (demo dictionary)",
+      "Records (on or before as-of)",
+      "First recorded",
+      "Last recorded",
+      "Undated records",
+      "Status (as stored)"
+     ]
+    },
+    {
+     "name": "drugs",
+     "title": "Drugs named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Text",
+      "Read from",
+      "Records",
+      "Code",
+      "Name (demo dictionary)",
+      "Records (on or before as-of)",
+      "First recorded",
+      "Last recorded",
+      "Undated records",
+      "Status (as stored)"
+     ]
+    },
+    {
+     "name": "allergies",
+     "title": "Allergies (as stored)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Allergen",
+      "Reaction",
+      "Severity",
+      "Records",
+      "Allergen (as stored)",
+      "Name (demo dictionary)"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Records coded by enrichment (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Kind",
+      "Code (enriched)",
+      "System (enriched)",
+      "Name (from the decision)",
+      "Records",
+      "Source of the code",
+      "First recorded",
+      "Last recorded",
+      "Undated records"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "problem-list",
+   "title": "Problem list and chronology",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Problem list",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Problems named in text",
+      "Problem records without text",
+      "Coded problems",
+      "Problem records without a code",
+      "Code systems",
+      "Problem records coded by enrichment",
+      "Active",
+      "Resolved",
+      "No status",
+      "Records after as-of (left out)",
+      "Undated problem records",
+      "Enriched problem codes"
+     ]
+    },
+    {
+     "name": "problems",
+     "title": "Problems named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Text",
+      "Read from",
+      "Records",
+      "Code",
+      "System",
+      "Name (demo dictionary)"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Problems coded by enrichment (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code (enriched)",
+      "System (enriched)",
+      "Name (from the decision)",
+      "Records",
+      "Source of the code",
+      "First recorded",
+      "Last recorded",
+      "Records (on or before as-of)",
+      "Undated records"
+     ]
+    },
+    {
+     "name": "chronology",
+     "title": "Problems by first recorded date",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Order",
+      "Code",
+      "System",
+      "Name (demo dictionary)",
+      "First recorded",
+      "Last recorded",
+      "Records (on or before as-of)",
+      "Undated records",
+      "Status (as stored)",
+      "Days from first record to as-of"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "comorbidity-burden",
+   "title": "Comorbidity and burden",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Comorbidity and burden",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Chronic conditions named in text",
+      "Pairs",
+      "Problem records with other text",
+      "Records with a negated mention (left out)",
+      "Problem records without text",
+      "Chronic conditions (coded)",
+      "Other coded problems (not in the demo chronic list)",
+      "Problem records without a code",
+      "Chronic conditions added by enrichment",
+      "Chronic conditions with enrichment",
+      "Pairs with enrichment",
+      "Chronic conditions",
+      "Active",
+      "Resolved",
+      "No status",
+      "Days from first to last diagnosis",
+      "Chronic records after as-of (left out)",
+      "Undated chronic records"
+     ]
+    },
+    {
+     "name": "conditions",
+     "title": "Chronic conditions named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Condition (demo dictionary)",
+      "Records",
+      "Code"
+     ]
+    },
+    {
+     "name": "pairs",
+     "title": "Pairs of chronic conditions",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Condition A",
+      "Condition B"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Chronic conditions found through enrichment (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code (enriched)",
+      "Condition (demo dictionary)",
+      "Records",
+      "Source of the code",
+      "First recorded",
+      "Last recorded",
+      "Records (on or before as-of)",
+      "Undated records"
+     ]
+    },
+    {
+     "name": "accrual",
+     "title": "Chronic conditions in order of first record",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Order",
+      "Code",
+      "Condition (demo dictionary)",
+      "First recorded",
+      "Last recorded",
+      "Records (on or before as-of)",
+      "Undated records",
+      "Status (as stored)",
+      "Days since previous condition"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "medication-history",
+   "title": "Medication history",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Medication history",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Drugs named in text",
+      "Drug records with other text",
+      "Records with a negated mention (left out)",
+      "Drug records without text",
+      "Coded drugs",
+      "Of which named in the demo dictionary",
+      "Drug records without a code",
+      "Drug records coded by enrichment",
+      "Records after as-of (left out)",
+      "Undated drug records",
+      "Enriched drug codes"
+     ]
+    },
+    {
+     "name": "drugs",
+     "title": "Drugs named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Drug (demo dictionary)",
+      "Records",
+      "Code",
+      "Name (demo dictionary)",
+      "Order",
+      "First prescribed",
+      "Last prescribed",
+      "Records (on or before as-of)",
+      "Undated records",
+      "Status (as stored)",
+      "Shortest gap between records (days)",
+      "Longest gap between records (days)",
+      "Days from last prescribed to as-of"
+     ]
+    },
+    {
+     "name": "other",
+     "title": "Other drug text (not in the demo dictionary)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Text",
+      "Read from",
+      "Records"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Drugs coded by enrichment (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code (enriched)",
+      "System (enriched)",
+      "Name (from the decision)",
+      "Records",
+      "Source of the code",
+      "First prescribed",
+      "Last prescribed",
+      "Records (on or before as-of)",
+      "Undated records"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "medication-safety",
+   "title": "Medication safety",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Medication safety",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Distinct drugs named in text",
+      "Risky pairs found",
+      "Drug records with other text (not counted)",
+      "Records with a negated mention (left out)",
+      "Drug records without text",
+      "Distinct coded drugs",
+      "Of which in the demo dictionary",
+      "Drug records without a code",
+      "Risky pairs that depend on enrichment",
+      "Conflicts that depend on enrichment",
+      "Distinct coded drugs (dated, on or before as-of)",
+      "Risky pairs listed",
+      "Risky pairs with a drug that has only undated records (not listed)",
+      "Records after as-of (left out)",
+      "Undated drug records"
+     ]
+    },
+    {
+     "name": "pairs",
+     "title": "Risky pairs (demo list)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Drug A",
+      "Drug B",
+      "Note (demo text)",
+      "Code A",
+      "Code B",
+      "A first prescribed",
+      "A last prescribed",
+      "B first prescribed",
+      "B last prescribed",
+      "Days between first records"
+     ]
+    },
+    {
+     "name": "conflicts",
+     "title": "Allergy and drug conflicts (demo mapping)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Allergen",
+      "Allergen code",
+      "Drug",
+      "Drug code",
+      "Note (demo text)",
+      "Allergy first recorded",
+      "Drug first prescribed",
+      "Drug last prescribed",
+      "Days from allergy record to first prescription",
+      "Relation"
+     ]
+    },
+    {
+     "name": "enriched-pairs",
+     "title": "Risky pairs that depend on enrichment (demo list)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Drug A",
+      "Drug B",
+      "Depends on enrichment",
+      "Note (demo text)",
+      "A first prescribed",
+      "A last prescribed",
+      "B first prescribed",
+      "B last prescribed"
+     ]
+    },
+    {
+     "name": "enriched-conflicts",
+     "title": "Allergy and drug conflicts that depend on enrichment (demo mapping)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Allergen",
+      "Drug",
+      "Depends on enrichment",
+      "Note (demo text)",
+      "Allergy first recorded",
+      "Drug first prescribed",
+      "Drug last prescribed"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "allergy-profile",
+   "title": "Allergy profile",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Allergy profile",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Allergens named in text",
+      "Allergy records with other text",
+      "Records with a negated mention (left out)",
+      "Allergy records without text",
+      "Coded allergens",
+      "Of which named in the demo dictionary",
+      "Allergy records without a code",
+      "Allergy records coded by enrichment",
+      "Records after as-of (left out)",
+      "Records without a usable date",
+      "Enriched allergen codes"
+     ]
+    },
+    {
+     "name": "allergens",
+     "title": "Allergens named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Allergen (demo dictionary)",
+      "Reaction (as stored)",
+      "Severity (as stored)",
+      "Records",
+      "Code",
+      "System",
+      "Name (demo dictionary)"
+     ]
+    },
+    {
+     "name": "other",
+     "title": "Other allergy text (not in the demo dictionary)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Text (as stored)",
+      "Reaction (as stored)",
+      "Severity (as stored)",
+      "Records"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Allergens coded by enrichment (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code (enriched)",
+      "System (enriched)",
+      "Name (from the decision)",
+      "Records",
+      "Source of the code",
+      "First recorded",
+      "Last recorded",
+      "Records (dated, on or before as-of)",
+      "Undated records"
+     ]
+    },
+    {
+     "name": "chronology",
+     "title": "Allergens by first recorded date",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Order",
+      "Code",
+      "System",
+      "Name (demo dictionary)",
+      "First recorded",
+      "Last recorded",
+      "Records (dated, on or before as-of)",
+      "Undated records",
+      "Reactions (as stored)",
+      "Severities (as stored)",
+      "Days since previous allergen",
+      "Days from first record to as-of"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "lab-trends",
+   "title": "Lab and vital trends",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Lab and vital trends",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Tests named in text",
+      "Records naming a test",
+      "Numbers written in text",
+      "Records with other text",
+      "Records with a negated mention (left out)",
+      "Records without text",
+      "Test code and unit rows",
+      "Distinct test codes",
+      "Coded records with a number",
+      "Coded records without a number",
+      "Records without a code",
+      "Records coded by enrichment",
+      "Rows with a trend (2 or more days)",
+      "Numeric records used",
+      "Records after as-of (left out)",
+      "Records without a usable date",
+      "Dated records without a number",
+      "Enriched test codes"
+     ]
+    },
+    {
+     "name": "tests",
+     "title": "Tests named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Test (demo dictionary)",
+      "Records",
+      "Numbers written in text",
+      "Written numbers (as written, no time order)",
+      "Code",
+      "System",
+      "Name (demo dictionary)",
+      "Unit (as stored)",
+      "Numeric values",
+      "Lowest",
+      "Highest",
+      "Records with a source flag",
+      "Flags as stored (records)",
+      "Ref low",
+      "Ref high",
+      "Applies to",
+      "Range source",
+      "Flag (lowest)",
+      "Flag (highest)",
+      "Numeric records used",
+      "Days with a value",
+      "First day",
+      "First value",
+      "Last day",
+      "Last value",
+      "Change (last minus first)",
+      "Days first to last",
+      "Slope per year",
+      "Days with several values",
+      "Dated records without a number",
+      "Records without a usable date",
+      "Records after as-of (left out)",
+      "Records used with a source flag",
+      "Flag on the last day (as stored)",
+      "Flag (last day)",
+      "Last value outside range"
+     ]
+    },
+    {
+     "name": "other",
+     "title": "Other lab text (not in the demo dictionary)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Text",
+      "Read from",
+      "Records"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Tests coded by enrichment (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code (enriched)",
+      "System (enriched)",
+      "Name (from the decision)",
+      "Records",
+      "Source of the code",
+      "First observed",
+      "Last observed",
+      "Records (on or before as-of)",
+      "Undated records"
+     ]
+    },
+    {
+     "name": "series",
+     "title": "Values by day",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code",
+      "System",
+      "Unit (as stored)",
+      "Day",
+      "Value (mean of the day)",
+      "Records that day",
+      "Name"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "chronic-control",
+   "title": "Chronic disease control",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Chronic disease control",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Measures with condition and result",
+      "Measures with condition, no result",
+      "Measures with result, no condition",
+      "Written numbers in another unit (not compared)",
+      "Result records in another unit or none (not read)",
+      "Measures whose state differs with enrichment",
+      "Result records after as-of (left out)",
+      "Result records without a usable date"
+     ]
+    },
+    {
+     "name": "measures",
+     "title": "Control measures (demo list) named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Measure",
+      "Condition records naming it",
+      "Test records naming it",
+      "Numbers written in text",
+      "Written numbers (as written, no time order)",
+      "Written numbers in another unit (not compared)",
+      "State",
+      "Condition records (coded)",
+      "Result records (numeric, dictionary unit)",
+      "Lowest",
+      "Highest",
+      "Result records in another unit or none (not read)",
+      "Condition records (on or before as-of)",
+      "Condition first recorded",
+      "Condition records without a date",
+      "Result days",
+      "First result day",
+      "Last result day",
+      "Last value",
+      "Months from last test to as-of",
+      "Result records after as-of (left out)",
+      "Result records without a usable date",
+      "Ref low",
+      "Ref high",
+      "Applies to",
+      "Range source",
+      "Flag (last value, reference range)"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Control measures reached through enrichment (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Measure",
+      "Condition records (enriched)",
+      "Result records (enriched, dictionary unit)",
+      "Lowest (enriched)",
+      "Highest (enriched)",
+      "Enriched results in another unit or none (not read)",
+      "State (source and enriched)",
+      "Source of the code",
+      "Enriched condition records (on or before as-of)",
+      "Enriched condition first recorded",
+      "Enriched condition records without a date",
+      "Enriched result days",
+      "First enriched result day",
+      "Last enriched result day",
+      "Last enriched value",
+      "Months from last enriched result to as-of",
+      "Enriched results after as-of (left out)",
+      "Enriched results without a usable date"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "encounter-history",
+   "title": "Encounter history",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Encounter history",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Encounter records",
+      "Visit types named in text",
+      "Records naming a visit type",
+      "Records with other text",
+      "Records with a negated mention (left out)",
+      "Encounter records without text",
+      "Distinct class codes",
+      "Records without a class code",
+      "Encounters (start on or before as-of)",
+      "Emergency visits (class EMER)",
+      "Admissions (class IMP)",
+      "First encounter",
+      "Last encounter",
+      "Days from last encounter to as-of",
+      "Records after as-of (left out)",
+      "Records without a usable start date",
+      "Records without an end date",
+      "Records with an end before the start or after as-of",
+      "Admissions that are readmissions (within 30 days)"
+     ]
+    },
+    {
+     "name": "types",
+     "title": "Visit types named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Visit type (demo words)",
+      "Records"
+     ]
+    },
+    {
+     "name": "other",
+     "title": "Other encounter text (not in the demo words)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Text",
+      "Read from",
+      "Records"
+     ]
+    },
+    {
+     "name": "classes",
+     "title": "Encounters by class code (as stored)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Class code (as stored)",
+      "Records",
+      "First start",
+      "Last start",
+      "Records with a length",
+      "Mean length (days)",
+      "Longest (days)"
+     ]
+    },
+    {
+     "name": "timeline",
+     "title": "Encounters in date order",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Order",
+      "Start",
+      "End",
+      "Class code (as stored)",
+      "Records",
+      "Length of stay (days)"
+     ]
+    },
+    {
+     "name": "readmissions",
+     "title": "Readmissions within 30 days (plain date rule)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Admission start",
+      "Admission end",
+      "Records",
+      "Earlier admission start",
+      "Earlier admission end",
+      "Days from that end to this start"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "care-gaps",
+   "title": "Care gaps and screening",
+   "modes": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Care gaps and screening",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Age (years)",
+      "Sex",
+      "Screenings eligible (demo rules)",
+      "Eligible with a screening named in text",
+      "Eligible with none named",
+      "Screenings unknown (age or sex missing)",
+      "Records with a negated mention (left out)",
+      "Procedure records with other text",
+      "Procedure records without text",
+      "Eligible with a coded record",
+      "Eligible with no coded record",
+      "Other procedure records",
+      "Procedure records without a code",
+      "Eligible screenings recorded only through enrichment",
+      "Inside interval",
+      "Overdue",
+      "No record up to as-of",
+      "Only undated records",
+      "Eligibility unknown",
+      "Screening statuses that differ with enrichment"
+     ]
+    },
+    {
+     "name": "screenings",
+     "title": "Screenings by demo rule",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Screening (demo rule)",
+      "Eligible",
+      "Records naming it",
+      "Procedure records",
+      "Ever recorded",
+      "Records used",
+      "Last recorded",
+      "Next due",
+      "Days since last",
+      "Status",
+      "Records after as-of (left out)",
+      "Undated records"
+     ]
+    },
+    {
+     "name": "enriched",
+     "title": "Screenings seen by an enriched procedure code (not in the source)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Screening (demo rule)",
+      "Eligible",
+      "Enriched procedure records",
+      "Ever recorded with a source code",
+      "Status (with enrichment)",
+      "Source of the code",
+      "Enriched records used",
+      "Last recorded (enriched)",
+      "Last recorded (source)",
+      "Next due (with enrichment)",
+      "Enriched records after as-of (left out)",
+      "Enriched undated records"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v3|v4|v5"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "case-pathway",
+   "title": "Case pathway",
+   "modes": [
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Case pathway",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Events placed",
+      "First coded problem",
+      "First coded drug prescribed",
+      "First lab or vital record",
+      "Last lab or vital record",
+      "Admissions (distinct start dates)",
+      "First event",
+      "Last event",
+      "Days from first to last event",
+      "Records after as-of (left out)",
+      "Undated records (not placed)"
+     ]
+    },
+    {
+     "name": "events",
+     "title": "Pathway events in date order",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Order",
+      "Date",
+      "Lane",
+      "Event",
+      "Days since previous event",
+      "Days since first event"
+     ]
+    },
+    {
+     "name": "journey-1",
+     "title": "Patient journey: syninv-p1",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-2",
+     "title": "Patient journey: syninv-p2",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-3",
+     "title": "Patient journey: syninv-p3",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-4",
+     "title": "Patient journey: syninv-p4",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-5",
+     "title": "Patient journey: syninv-p5",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-6",
+     "title": "Patient journey: syninv-p6",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-7",
+     "title": "Patient journey: syninv-p7",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-8",
+     "title": "Patient journey: syninv-p8",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-9",
+     "title": "Patient journey: syninv-p9",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-10",
+     "title": "Patient journey: syninv-p10",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-11",
+     "title": "Patient journey: syninv-p11",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-12",
+     "title": "Patient journey: syninv-p12",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-13",
+     "title": "Patient journey: syninv-p13",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-14",
+     "title": "Patient journey: syninv-p14",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-15",
+     "title": "Patient journey: syninv-p15",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-16",
+     "title": "Patient journey: syninv-p16",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-17",
+     "title": "Patient journey: syninv-p17",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-18",
+     "title": "Patient journey: syninv-p18",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-19",
+     "title": "Patient journey: syninv-p19",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "journey-20",
+     "title": "Patient journey: syninv-p20",
+     "kind": "timeline",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "what-changed",
+   "title": "What changed since",
+   "modes": [
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "What changed since 2022-01-01",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "New problems",
+      "New drugs",
+      "Drugs with no record since",
+      "Lab or vital codes with a value since",
+      "Records after as-of (left out)",
+      "Undated records (not placed)"
+     ]
+    },
+    {
+     "name": "problems",
+     "title": "New problems",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code",
+      "System",
+      "Name (demo dictionary)",
+      "First recorded",
+      "Days after the since date"
+     ]
+    },
+    {
+     "name": "drugs",
+     "title": "New drugs and drugs with no record since",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Change",
+      "Code",
+      "Name (demo dictionary)",
+      "First prescribed",
+      "Last prescribed"
+     ]
+    },
+    {
+     "name": "results",
+     "title": "Lab and vital results since",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Code",
+      "System",
+      "Name (demo dictionary)",
+      "Unit (as stored)",
+      "Last day on or before since",
+      "Value then",
+      "Latest day since",
+      "Latest value",
+      "Change",
+      "Numeric records since",
+      "Ref low",
+      "Ref high",
+      "Applies to",
+      "Range source",
+      "Flag then",
+      "Flag latest"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v4"
+    },
+    {
+     "name": "since",
+     "type": "date",
+     "required": true
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "data-quality",
+   "title": "Data quality of the case",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Data quality of the case: text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Records rated (problems, observations, medications, procedures, encounters)",
+      "With a name",
+      "With a narrative",
+      "With neither",
+      "With any text (% of records)",
+      "Records",
+      "Records with a code",
+      "Records without a code",
+      "Coded (% of records)",
+      "Coded records with an unknown code system",
+      "Dated records",
+      "Records without a usable date",
+      "Dated (% of records)",
+      "Impossible-date findings (all rules)"
+     ]
+    },
+    {
+     "name": "domains",
+     "title": "Text coverage by record type",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Record type",
+      "Records",
+      "With a name",
+      "With a narrative",
+      "With both",
+      "With neither",
+      "With any text (% of records)",
+      "With a code",
+      "Without a code",
+      "Coded (% of records)",
+      "Coded, known system",
+      "Coded, other system",
+      "Coded, no system stated",
+      "Dated",
+      "Undated",
+      "Date not a real date (allergies)",
+      "Dated (% of records)",
+      "Before 1900",
+      "After today",
+      "Before birth date",
+      "After as-of date",
+      "Encounters ending before start"
+     ]
+    },
+    {
+     "name": "systems",
+     "title": "Code systems not in the demo dictionary (as stored)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Record type",
+      "Code system (as stored)",
+      "Coded records"
+     ]
+    },
+    {
+     "name": "years",
+     "title": "Dated records per calendar year",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Record type",
+      "Year",
+      "Records"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "dm2-hba1c-control",
+   "title": "Type 2 diabetes: HbA1c control",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Type 2 diabetes: HbA1c control",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Records naming diabetes",
+      "Records naming HbA1c",
+      "Distinct written values",
+      "Lowest written",
+      "Highest written",
+      "Records in another unit (not read)",
+      "Data status",
+      "Coded type 2 diabetes records",
+      "HbA1c results",
+      "Lowest",
+      "Highest",
+      "Results in another unit or none (not read)",
+      "Result days",
+      "Latest result day",
+      "Latest HbA1c (%)",
+      "Trend",
+      "Days since latest test",
+      "Results after as-of (left out)",
+      "Results without a usable date"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "HbA1c values written in text (no time order)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Value",
+      "Unit (as written)",
+      "Records",
+      "Value (%)",
+      "Day",
+      "HbA1c (%)"
+     ]
+    },
+    {
+     "name": "detail-chart",
+     "title": "HbA1c values, all cases together (chart)",
+     "kind": "series",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "dm2-treatment",
+   "title": "Type 2 diabetes: treatment and inertia",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Type 2 diabetes: treatment and inertia",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Medication records",
+      "Glucose-lowering classes named",
+      "Metformin (first line)",
+      "CKD / HF / ASCVD named",
+      "SGLT2i or GLP1-RA where indicated",
+      "Data status",
+      "Coded medication records",
+      "Medication records without a code",
+      "Glucose-lowering classes recorded",
+      "CKD / HF / ASCVD coded",
+      "Recorded in last 365 days"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "Glucose-lowering classes named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Class",
+      "Records",
+      "First record",
+      "RxNorm code",
+      "Kind",
+      "Last record"
+     ]
+    },
+    {
+     "name": "detail-timeline-1",
+     "title": "Drug starts and changes: syninv-p14 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "dm2-screening",
+   "title": "Type 2 diabetes: monitoring and screening",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Type 2 diabetes: monitoring and screening",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "UACR",
+      "eGFR",
+      "Retinal exam",
+      "Foot exam",
+      "Lipid panel",
+      "Items named",
+      "Data status",
+      "Coded type 2 diabetes records",
+      "Items recorded",
+      "Items not recorded",
+      "Items not assessable",
+      "Lab records without a code",
+      "Procedure records without a code",
+      "Items never recorded"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "Screening items named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Item",
+      "Records",
+      "Status",
+      "Last recorded",
+      "Days since",
+      "Next due (demo)"
+     ]
+    },
+    {
+     "name": "detail-timeline-1",
+     "title": "Screening, last recorded: syninv-p3 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-2",
+     "title": "Screening, last recorded: syninv-p7 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-3",
+     "title": "Screening, last recorded: syninv-p14 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-4",
+     "title": "Screening, last recorded: syninv-p15 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-5",
+     "title": "Screening, last recorded: syninv-p20 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "dm2-safety",
+   "title": "Type 2 diabetes: medication safety",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Type 2 diabetes: medication safety",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Medication records",
+      "Metformin records naming it",
+      "Sulfonylurea records naming it",
+      "Insulin records naming it",
+      "Records naming CKD",
+      "Records naming hypoglycaemia",
+      "Lowest eGFR written",
+      "Data status",
+      "Coded medication records",
+      "Medication records without a code",
+      "Metformin recorded",
+      "Sulfonylurea recorded",
+      "Insulin recorded",
+      "CKD coded",
+      "Advanced CKD coded",
+      "Hypoglycaemia coded records",
+      "Lowest eGFR recorded (undated)",
+      "Metformin (recent)",
+      "Sulfonylurea (recent)",
+      "Insulin (recent)",
+      "Latest eGFR",
+      "eGFR date"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "Metformin, sulfonylurea and insulin records (no time order)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Class",
+      "Records",
+      "RxNorm code",
+      "First record",
+      "Last record"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "dm2-complications",
+   "title": "Type 2 diabetes: complications and cardiovascular protection",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Type 2 diabetes: complications and cardiovascular protection",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Complications named",
+      "Cardiovascular drugs named",
+      "Lowest eGFR written",
+      "Data status",
+      "Complications coded",
+      "Cardiovascular drugs recorded",
+      "Lowest eGFR (undated)",
+      "Highest UACR (undated, mg/g)",
+      "Cardiovascular drugs (last 365 days)",
+      "Latest eGFR",
+      "eGFR date",
+      "Latest UACR (mg/g)",
+      "UACR date"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "Complications and drugs named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Kind",
+      "Name",
+      "First record",
+      "Last record"
+     ]
+    },
+    {
+     "name": "detail-timeline-1",
+     "title": "Complications, first recorded: syninv-p3 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-2",
+     "title": "Complications, first recorded: syninv-p6 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-3",
+     "title": "Complications, first recorded: syninv-p7 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-4",
+     "title": "Complications, first recorded: syninv-p13 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-5",
+     "title": "Complications, first recorded: syninv-p14 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-6",
+     "title": "Complications, first recorded: syninv-p15 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "htn-bp-control",
+   "title": "Hypertension: blood pressure control",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Hypertension: blood pressure control",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Records naming hypertension",
+      "Records naming blood pressure",
+      "Lowest systolic written",
+      "Highest systolic written",
+      "Lowest diastolic written",
+      "Highest diastolic written",
+      "Data status",
+      "Coded hypertension records",
+      "Systolic results",
+      "Diastolic results",
+      "Lowest systolic",
+      "Highest systolic",
+      "Lowest diastolic",
+      "Highest diastolic",
+      "Results in another unit (not read)",
+      "Blood pressure days",
+      "Latest day",
+      "Latest systolic",
+      "Latest diastolic",
+      "Mean systolic (last days)",
+      "Mean diastolic (last days)",
+      "Systolic trend",
+      "Days since latest reading",
+      "Days with only one of systolic / diastolic (not used)",
+      "Results after as-of (left out)",
+      "Results without a usable date"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "Blood pressures written as systolic/diastolic (no time order)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Systolic",
+      "Diastolic",
+      "Records",
+      "Kind",
+      "Value (mmHg)",
+      "Day"
+     ]
+    },
+    {
+     "name": "detail-chart-systolic",
+     "title": "Blood pressure, systolic (chart)",
+     "kind": "series",
+     "columns": []
+    },
+    {
+     "name": "detail-chart-diastolic",
+     "title": "Blood pressure, diastolic (chart)",
+     "kind": "series",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "htn-treatment",
+   "title": "Hypertension: treatment, resistance and inertia",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Hypertension: treatment, resistance and inertia",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Records naming hypertension",
+      "Medication records",
+      "Antihypertensive classes named",
+      "Number of classes",
+      "Data status",
+      "Coded hypertension records",
+      "Coded medication records",
+      "Medication records without a code",
+      "Antihypertensive classes recorded",
+      "Antihypertensive classes (last 365 days)"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "Antihypertensive classes named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Class",
+      "Records",
+      "First record",
+      "RxNorm code",
+      "Kind",
+      "Last record"
+     ]
+    },
+    {
+     "name": "detail-timeline-1",
+     "title": "Drug starts and changes: syninv-p2 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-2",
+     "title": "Drug starts and changes: syninv-p8 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-3",
+     "title": "Drug starts and changes: syninv-p11 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-4",
+     "title": "Drug starts and changes: syninv-p14 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-5",
+     "title": "Drug starts and changes: syninv-p15 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    },
+    {
+     "name": "detail-timeline-6",
+     "title": "Drug starts and changes: syninv-p17 (timeline)",
+     "kind": "timeline",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "htn-safety",
+   "title": "Hypertension: monitoring and medication safety",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Hypertension: monitoring and medication safety",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "ACEi records naming it",
+      "ARB records naming it",
+      "Thiazide records naming it",
+      "Beta blocker records naming it",
+      "Records naming asthma / COPD",
+      "Highest potassium written",
+      "Lowest sodium written",
+      "Lowest eGFR written",
+      "Data status",
+      "ACEi recorded",
+      "ARB recorded",
+      "Thiazide recorded",
+      "Beta blocker recorded",
+      "Asthma / COPD coded",
+      "Highest potassium (undated)",
+      "Lowest sodium (undated)",
+      "Lowest eGFR (undated)",
+      "First ACEi / ARB record",
+      "ACEi, ARB, thiazide, beta blocker (last 365 days)",
+      "Latest potassium",
+      "Latest sodium",
+      "Latest eGFR"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "ACEi, ARB, thiazide and beta blocker records",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Class",
+      "RxNorm code",
+      "First record",
+      "Last record",
+      "Records"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "htn-risk-followup",
+   "title": "Hypertension: target organ, risk factors and follow-up",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Hypertension: target organ, risk factors and follow-up",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Target-organ findings named",
+      "Lowest eGFR written",
+      "Highest UACR written",
+      "Highest LDL written",
+      "Highest BMI written",
+      "Records naming smoking",
+      "Data status",
+      "Target-organ findings coded",
+      "Lowest eGFR (undated)",
+      "Highest UACR (undated, mg/g)",
+      "Smoking-status records",
+      "Encounter records",
+      "Latest eGFR",
+      "Latest UACR (mg/g)",
+      "Latest LDL (mg/dL)",
+      "Latest BMI",
+      "Latest smoking-status record",
+      "Latest BP day",
+      "Days since latest BP",
+      "Encounters looked at (last 3)",
+      "Of these with a BP on the day"
+     ]
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "dm2-htn-bundle",
+   "title": "Type 2 diabetes with hypertension: cardiometabolic bundle",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "Type 2 diabetes with hypertension: cardiometabolic bundle",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Records naming diabetes",
+      "Records naming hypertension",
+      "Statin records naming it",
+      "ACEi / ARB records naming it",
+      "SGLT2i records naming it",
+      "Data status",
+      "Coded type 2 diabetes records",
+      "Coded hypertension records",
+      "Statin recorded",
+      "ACEi / ARB recorded",
+      "SGLT2i recorded",
+      "CKD / HF / ASCVD coded",
+      "Lowest eGFR (undated)",
+      "Highest UACR (undated, mg/g)",
+      "Smoking-status records",
+      "Latest HbA1c (%)",
+      "HbA1c day",
+      "Latest BP",
+      "BP day",
+      "Latest LDL (mg/dL)",
+      "Latest UACR (mg/g)",
+      "Latest eGFR"
+     ]
+    },
+    {
+     "name": "trend",
+     "title": "Dated values: eGFR, UACR, potassium, BMI and body weight (a day with several values is shown as their mean)",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Measure",
+      "Day",
+      "Value",
+      "Unit"
+     ]
+    },
+    {
+     "name": "trend-chart-egfr",
+     "title": "eGFR by day (chart)",
+     "kind": "series",
+     "columns": []
+    },
+    {
+     "name": "trend-chart-bmi",
+     "title": "BMI by day (chart)",
+     "kind": "series",
+     "columns": []
+    },
+    {
+     "name": "trend-chart-weight",
+     "title": "Body weight by day (chart)",
+     "kind": "series",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  },
+  {
+   "id": "ckd-staging",
+   "title": "CKD: stage, albuminuria and kidney-relevant drugs",
+   "modes": [
+    "v1",
+    "v2",
+    "v4"
+   ],
+   "outputs": [
+    {
+     "name": "overview",
+     "title": "CKD: stage, albuminuria and kidney-relevant drugs",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "CKD named in problems",
+      "Lowest eGFR written",
+      "Kidney-relevant drugs named",
+      "Data status",
+      "CKD coded",
+      "Lowest eGFR (undated)",
+      "Highest UACR (undated, mg/g)",
+      "Kidney-relevant drugs recorded",
+      "Latest eGFR",
+      "eGFR date",
+      "Earliest eGFR",
+      "eGFR change",
+      "Latest UACR (mg/g)",
+      "UACR date",
+      "Kidney-relevant drugs (last 365 days)"
+     ]
+    },
+    {
+     "name": "detail",
+     "title": "Drugs named in text",
+     "kind": "table",
+     "columns": [
+      "Case",
+      "Kind",
+      "Name",
+      "Day",
+      "eGFR"
+     ]
+    },
+    {
+     "name": "detail-chart",
+     "title": "eGFR by day (chart)",
+     "kind": "series",
+     "columns": []
+    }
+   ],
+   "inputs": [
+    {
+     "name": "cases",
+     "type": "list of 1-20 case keys, one batch or group"
+    },
+    {
+     "name": "mode",
+     "type": "v1|v2|v4"
+    }
+   ],
+   "patientLevel": "yes"
+  }
+ ]
+}
