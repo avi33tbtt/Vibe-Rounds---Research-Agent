@@ -53,7 +53,7 @@ Status: `TODO` `DONE` `BLOCKED`
 ## P3 Data and context layers
 | ID | Task and check | Size | Needs | Ref | Status |
 |---|---|---|---|---|---|
-| X1 | Synthetic CKD + type 2 diabetes FHIR set with known planted association and missingness; fixed seed | S | S2 | §12, D5 | TODO |
+| X1 | Synthetic CKD + type 2 diabetes FHIR set with known planted association and missingness; fixed seed | S | S2 | §12, D5 | DONE |
 | X2 | FHIR import and data adapter: describe, count, snapshot hash | S | X1, S3 | §12 | TODO |
 | X3 | Data quality and coverage measures | S | X2 | §8 | TODO |
 | X4 | Element, terminology and mapping registries (layer 1) | S | X2 | §4 | TODO |
@@ -169,3 +169,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C14 Cohort repo be88acb: package.json and lock file now say MIT, matching LICENSE.
 - 2026-12-25: C15 Marketplace 0ccc315: role capability, six manifests, check script in CI; both apps sync the new content.
 - 2026-12-25: C16 Discovery verifies length and sha256 and registers manifests as discovered only.
+- 2026-12-25: X1 Seeded generator with a planted SBP to eGFR-decline association and random missingness.
