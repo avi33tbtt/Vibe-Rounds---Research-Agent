@@ -17,3 +17,13 @@ async function studyFixture(t) {
 }
 
 module.exports = { studyFixture };
+
+// Invented placeholder text, for tests only.
+const demoProtocol = () => ({
+  question: 'demo question', rationale: 'demo rationale', design: 'demo design', population: 'demo population',
+  exposures: ['demo exposure'], outcomes: ['demo outcome'], followUp: 'demo follow-up',
+  eligibility: { include: ['demo include'], exclude: [] }, analysisPlan: 'demo analysis',
+  limitations: ['synthetic data'], requiredData: ['demo data'],
+});
+
+module.exports.demoProtocol = demoProtocol;
