@@ -1,0 +1,1 @@
+[{"inputs":{"groups":[{"name":"a","patients":12,"records":30,"dataPoints":40},{"name":"b","patients":4,"records":9,"dataPoints":9}]},"expected":{"groups":[{"name":"a","patients":12,"records":30,"dataPoints":40},{"name":"b","patients":"<5","records":null,"dataPoints":null}]}}]
