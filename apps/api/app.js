@@ -1,13 +1,15 @@
 const path = require('node:path');
 const express = require('express');
 const auth = require('./auth');
+const { createModel } = require('../../packages/core/agents/model');
 
 const MAX_FAILURES = 5;
 const LOCK_MS = 15 * 60 * 1000;
 const WEB = path.join(__dirname, '../web/dist');
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
 
-function createApp({ pool, allowPrivateFhir = false }) {
+function createApp({ pool, allowPrivateFhir = false, secret = process.env.APP_SECRET, ask }) {
+  const model = createModel({ pool, secret, ask });
   const app = express();
   app.disable('x-powered-by');
   // The built screens are public files with no data in them; everything under /api is audited.
@@ -56,6 +58,7 @@ function createApp({ pool, allowPrivateFhir = false }) {
   app.use('/api', require('./routes/runs')({ pool }));
   app.use('/api', require('./routes/capabilities')({ pool }));
   app.use('/api', require('./routes/admin')({ pool }));
+  app.use('/api', require('./routes/ai')({ pool, model, secret }));
   app.use('/api', require('./routes/terminology')({ pool }));
   app.use('/api', require('./routes/data')({ pool, allowPrivateFhir }));
 
