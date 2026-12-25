@@ -142,4 +142,4 @@ async function assess(db, { versionId, datasetId, userId }) {
   return { id: r.rows[0].id, snapshot: hash, ...result };
 }
 
-module.exports = { assess, thresholdProblems, worst, atLeast, atMost, part };
+module.exports = { assess, dimensions, thresholdProblems, worst, atLeast, atMost, part };
