@@ -10,6 +10,8 @@ const { snapshot } = require('../context/adapter');
 const { cohortRows, cohortCounts, mask } = require('../feasibility/cohort');
 const { sha256 } = require('../canonical');
 const { FEEDS, analysable } = require('./feeds');
+const { pauseRun } = require('./deviations');
+const { compile } = require('./compile');
 
 const RUN = 'run'; // the step name that carries the run's own status
 
@@ -72,11 +74,15 @@ async function steps(pool, { runId, userId, runner, root }) {
     await addStep(pool, { runId, name: RUN, status: 'failed', detail });
     return { runId, status: 'failed', step: name, reason: detail.reason };
   };
+  const edited = async (db) => (await db.query(
+    'SELECT latest_version($1) <> $2 AS yes', [run.study_id, run.version_id])).rows[0].yes;
+  const pause = async (db) => ({ runId, status: 'paused', ...await pauseRun(db, runId) });
   // The plan lists every step after the ones it needs.
   for (const step of plan.steps) {
     if (done.has(step.id)) continue;
     if ((await load(pool, runId)).status === 'cancelled') return { runId, status: 'cancelled' };
-    // Checked before every step: a protocol edited during the run stops it (R4, R5).
+    // Checked before every step: a protocol edited during the run pauses it (R4, R5).
+    if (await edited(pool)) return pause(pool);
     try { await assertRunnable(pool, run.version_id); } catch (err) { return stop(null, err); }
     await addStep(pool, { runId, name: step.id, status: failed.has(step.id) ? 'retried' : 'started' });
     try {
@@ -88,6 +94,7 @@ async function steps(pool, { runId, userId, runner, root }) {
   return withTransaction(pool, async (client) => {
     const study = await lockStudy(client, run.study_id);
     if ((await load(client, runId)).status === 'cancelled') return { runId, status: 'cancelled' };
+    if (await edited(client)) return pause(client);
     await addStep(client, { runId, name: RUN, status: 'succeeded' });
     if (study.state === 'running') await move(client, study, 'evaluating', userId);
     return { runId, status: 'succeeded' };
@@ -114,9 +121,20 @@ const cancelRun = (pool, { runId, userId }) => withTransaction(pool, async (clie
   await addStep(client, { runId, name: RUN, status: 'cancelled', detail: { userId } });
 });
 
+// After re-approval: a new run of the new version on the same data. The paused run is closed, pointing to it.
+async function continueRun(pool, { runId, userId }) {
+  const { run, plan, status } = await load(pool, runId);
+  if (status !== 'paused') throw new Error(`the run is ${status}, not paused`);
+  const latest = (await pool.query('SELECT latest_version($1) AS id', [run.study_id])).rows[0].id;
+  const next = await compile(pool, { versionId: latest, datasetId: plan.dataset_id });
+  const created = await createRun(pool, { planId: next.id, userId });
+  await addStep(pool, { runId, name: RUN, status: 'cancelled', detail: { supersededBy: created.id, userId } });
+  return created;
+}
+
 async function runLog(db, runId) {
   const { run, plan, steps: logged, status } = await load(db, runId);
   return { runId, versionId: run.version_id, planId: plan.id, planHash: plan.hash, status, steps: logged };
 }
 
-module.exports = { createRun, executeRun, cancelRun, runLog };
+module.exports = { createRun, executeRun, continueRun, cancelRun, runLog };

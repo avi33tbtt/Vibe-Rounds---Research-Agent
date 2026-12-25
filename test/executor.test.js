@@ -2,7 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { compile } = require('../packages/core/execution/compile');
-const { createRun, executeRun, cancelRun, runLog } = require('../packages/core/execution/executor');
+const { createRun, executeRun, cancelRun, continueRun, runLog } = require('../packages/core/execution/executor');
+const { deviate, deviations } = require('../packages/core/execution/deviations');
+const { approve } = require('../packages/core/study/approval');
 const { addVersion } = require('../packages/core/study/protocol');
 const { sandboxRunner } = require('../packages/core/runtime/sandbox');
 const { approvedStudy } = require('./helpers/cohortdef');
@@ -53,11 +55,32 @@ test('a cancelled run stays cancelled, also when cancelled while running', async
   await assert.rejects(cancelRun(pool, { runId: run.id, userId: researcher.id }), /already been cancelled/);
 });
 
-test('a protocol edited after the run started stops it', async (t) => {
-  const { pool, study, version, researcher, go, names } = await ready(t);
-  await addVersion(pool, { studyId: study.id, content: version.content, reason: 'changed', userId: researcher.id });
-  const out = await go();
-  assert.strictEqual(out.status, 'failed');
-  assert.match(out.reason, /edited/);
+test('a changed outcome pauses the run until the new version is approved', async (t) => {
+  const { pool, run, version, researcher, reviewer, go, names } = await ready(t);
+  const content = { ...version.content, outcomes: ['another outcome'] };
+  await assert.rejects(deviate(pool, { runId: run.id, content, reason: ' ', userId: researcher.id }), /reason/);
+  const paused = await deviate(pool, { runId: run.id, content, reason: 'outcome redefined', userId: researcher.id });
+  assert.deepStrictEqual(paused.material, ['outcomes']);
+  assert.strictEqual((await go()).status, 'paused');
   assert.deepStrictEqual(await names('succeeded'), []);
+  await assert.rejects(continueRun(pool, { runId: run.id, userId: researcher.id }), /not approved/);
+  const [d] = await deviations(pool, run.id);
+  assert.deepStrictEqual([d.approved, d.version], [false, 3]);
+  const next = (await pool.query('SELECT id, hash FROM protocol_version WHERE id = $1', [d.newVersionId])).rows[0];
+  await approve(pool, { versionId: next.id, hash: next.hash, userId: reviewer.id });
+  const after = await continueRun(pool, { runId: run.id, userId: researcher.id });
+  assert.strictEqual(after.version_id, next.id);
+  assert.strictEqual((await executeRun(pool, { runId: after.id, userId: researcher.id, runner: sandboxRunner, root })).status,
+    'succeeded');
+  assert.strictEqual((await go()).status, 'cancelled');
+});
+
+test('an edit during the last step does not let the run finish', async (t) => {
+  const { pool, study, version, researcher, go, names } = await ready(t);
+  const out = await go(async (...args) => {
+    await addVersion(pool, { studyId: study.id, content: version.content, reason: 'late', userId: researcher.id });
+    return sandboxRunner(...args);
+  });
+  assert.strictEqual(out.status, 'paused');
+  assert.ok(!(await names('succeeded')).includes('run'));
 });
