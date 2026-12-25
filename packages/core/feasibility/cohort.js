@@ -85,19 +85,21 @@ function outcomeOf(o, all, cutoff) {
   const before = all.filter((e) => e.date <= cutoff);
   if (o.kind === 'occurrence') {
     if (before.length) return { atRisk: false, measurable: false, event: null };
-    return { atRisk: true, measurable: true, event: after[0]?.date || null };
+    return { atRisk: true, measurable: true, event: after[0]?.date || null, until: null };
   }
   const values = after.filter((e) => e.value !== null);
+  const until = values.at(-1)?.date || null;
   if (o.kind === 'threshold') {
     const start = before.filter((e) => e.value !== null).at(-1);
     if (start && OPS[o.op](start.value, o.value)) return { atRisk: false, measurable: false, event: null };
-    return { atRisk: true, measurable: values.length > 0, event: values.find((e) => OPS[o.op](e.value, o.value))?.date || null };
+    return { atRisk: true, measurable: values.length > 0, until,
+      event: values.find((e) => OPS[o.op](e.value, o.value))?.date || null };
   }
   const start = before.filter((e) => e.value !== null).at(-1);
   if (!start || start.value <= 0 || !values.length) return { atRisk: true, measurable: false, event: null };
   const limit = start.value * (1 - o.percent / 100);
   return { atRisk: true, measurable: true, event: values.find((e) => e.value <= limit)?.date || null,
-    baseline: start.value, last: values.at(-1).value };
+    until, baseline: start.value, last: values.at(-1).value };
 }
 
 // One row per patient who reaches the index event. Patient-level: it stays inside the engine.
@@ -121,11 +123,13 @@ function buildRows(definition, elements, all) {
     const included = ageOk && definition.include.every((c) => base(c) === true);
     const excluded = definition.exclude.some((c) => base(c) === true);
     const last = record.map(dateOf).filter(Boolean).sort().at(-1) || index;
+    const outcome = outcomeOf(definition.outcome, events(record, elements.get(definition.outcome.element)), cutoff);
+    if (definition.outcome.kind === 'occurrence') outcome.until = last.slice(0, 10);
     rows.push({
       patientId, index, age, gender: patient.gender || null, included, excluded,
       followDays: Math.round((Date.parse(last) - Date.parse(index)) / DAY),
       exposed: base(definition.exposure),
-      outcome: outcomeOf(definition.outcome, events(record, elements.get(definition.outcome.element)), cutoff),
+      outcome,
     });
   }
   return { total: patients.size, rows };

@@ -8,7 +8,7 @@ const { sha256: hashProtocol } = require('../canonical');
 const TEXTS = ['question', 'rationale', 'design', 'population', 'analysisPlan'];
 const LISTS = ['exposures', 'outcomes', 'limitations', 'requiredData'];
 // cohort: the machine-readable definition. Optional while drafting; needed to check feasibility or run.
-const FIELDS = [...TEXTS, ...LISTS, 'followUp', 'eligibility', 'cohort', 'thresholds'];
+const FIELDS = [...TEXTS, ...LISTS, 'followUp', 'eligibility', 'cohort', 'thresholds', 'analyses'];
 const CLOSED = ['complete', 'rejected', 'cancelled', 'failed'];
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -27,6 +27,12 @@ function validateProtocol(p) {
   }
   if (p.cohort !== undefined) errors.push(...definitionProblems(p.cohort));
   if (p.thresholds !== undefined) errors.push(...thresholdProblems(p.thresholds));
+  // Capabilities are pinned to the build the approver saw.
+  if (p.analyses !== undefined && !(Array.isArray(p.analyses) && p.analyses.every((a) => a
+      && Object.keys(a).sort().join() === 'capability,checksum,version'
+      && isText(a.capability) && isText(a.version) && /^[0-9a-f]{64}$/.test(a.checksum)))) {
+    errors.push('analyses: list of { capability, version, checksum } required');
+  }
   return errors;
 }
 

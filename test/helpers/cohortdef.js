@@ -35,4 +35,31 @@ async function protocolStudy(t, changes = {}) {
   return { ...fixture, data, content, version };
 }
 
-module.exports = { definition, thresholds, syntheticData, protocolStudy };
+// Takes the committed log-rank capability through every gate and returns the entry a protocol pins.
+async function approvedLogrank(pool, userId) {
+  const path = require('node:path');
+  const { approve } = require('../../packages/core/capability/permission');
+  const { sandboxRunner } = require('../../packages/core/runtime/sandbox');
+  const { checkedCapability } = require('./capability');
+  const manifest = require('../../capabilities/logrank/manifest.json');
+  const id = await checkedCapability(pool, path.join(__dirname, '../..'), manifest, { userId, runner: sandboxRunner });
+  await approve(pool, id, { userId, scope: { data: 'none', network: [] } });
+  return { capability: manifest.capability_id, version: manifest.version, checksum: manifest.integrity.sha256 };
+}
+
+// An approved study whose protocol asks for one log-rank analysis.
+async function approvedStudy(t) {
+  const { approve } = require('../../packages/core/study/approval');
+  const { addVersion } = require('../../packages/core/study/protocol');
+  const { createUser } = require('../../apps/api/auth');
+  const fixture = await protocolStudy(t);
+  const { pool, researcher, reviewer, study, content } = fixture;
+  const admin = (await createUser(pool, { username: 'adm', role: 'admin', password: 'correct-horse-1' })).id;
+  const analysis = await approvedLogrank(pool, admin);
+  const version = await addVersion(pool, { studyId: study.id, content: { ...content, analyses: [analysis] },
+    reason: 'name the analysis', userId: researcher.id });
+  await approve(pool, { versionId: version.id, hash: version.hash, userId: reviewer.id });
+  return { ...fixture, version, analysis, admin };
+}
+
+module.exports = { approvedStudy, approvedLogrank, definition, thresholds, syntheticData, protocolStudy };
