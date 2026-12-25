@@ -3,3 +3,4 @@
 - 2026-12-25: Added §19 and rows M1–M9 (patient- and population-centred research from Marketplace content).
 - 2026-12-25: §19 and M2: every coded form or element field is a research variable.
 - 2026-12-25: M1 Both Marketplace lists indexed after size and checksum checks, with role, version, draft flag and a reason for anything unusable; run on the real Marketplace.
+- 2026-12-25: M2 Needs (coded fields with units, analytics, modules) read from every current item, with a reason where none; 130 research variables from the real Marketplace.
