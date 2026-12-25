@@ -42,7 +42,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | C7 | Validation gate with golden fixtures. Check: nondeterministic fixture fails | S | C6 | §5.3 | DONE |
 | C8 | Permission gate, approve and revoke. Check: unapproved cannot execute | S | C7, S4 | R1 | DONE |
 | C9 | Execution interface: contracts, limits, provenance | S | C8 | §5.4 | DONE |
-| C10 | Package runtime: separate process, no network, time and memory limits | S | C9 | §5.5, R3 | TODO |
+| C10 | Package runtime: separate process, no network, time and memory limits | S | C9 | §5.5, R3 | DONE |
 | C11 | Vendor first pure module (log-rank) with manifest and fixture. Check: runs end to end | S | C10, C3 | §5.5 | TODO |
 | C12 | Vendor survival, Cox, logistic | S | C11 | §5.7 | TODO |
 | C13 | Vendor case temporal patterns and small-cell masking | S | C11, C2 | §5.7 | TODO |
@@ -162,3 +162,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C7 Validation gate with golden fixtures, admin-triggered; nondeterministic fixture fails.
 - 2026-12-25: C8 Admin approve and revoke with stated scope; unapproved cannot execute.
 - 2026-12-25: C9 execute(): input and output contracts, size limits, provenance, append-only record.
+- 2026-12-25: C10 Sandbox: separate process, bare VM context, time and memory limits; OS network namespace only where the host allows it.
