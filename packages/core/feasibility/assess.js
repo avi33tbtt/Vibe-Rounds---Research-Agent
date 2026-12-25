@@ -9,12 +9,13 @@ const shape = (properties) => ({ type: 'object', properties, required: Object.ke
 // A count under 5 can never pass, so a verdict does not tell small counts apart.
 const count = shape({ pass: { type: 'integer', minimum: 5 }, weak: { type: 'integer', minimum: 5 } });
 const share = shape({ pass: { type: 'number', minimum: 0, maximum: 1 }, weak: { type: 'number', minimum: 0, maximum: 1 } });
-const THRESHOLDS = shape({ patients: count, availability: share, uncodedShare: share });
+const THRESHOLDS = shape({ patients: count, availability: share, uncodedShare: share,
+  followUpShare: share, measurableShare: share, events: count, perGroup: count, missingShare: share });
 
 function thresholdProblems(t) {
   const errors = validate(THRESHOLDS, t, 'thresholds');
   if (errors.length) return errors;
-  const atMost = new Set(['uncodedShare']);
+  const atMost = new Set(['uncodedShare', 'missingShare']);
   return Object.entries(t).filter(([k, v]) => (atMost.has(k) ? v.pass > v.weak : v.pass < v.weak))
     .map(([k]) => `thresholds.${k}: weak must be the looser limit`);
 }
@@ -70,6 +71,45 @@ function terminologyDimension({ elements }, all, t) {
   return { status: worst(concepts.map((c) => c.status)), threshold: t.uncodedShare, numbers: { concepts } };
 }
 
+// Is there enough follow-up among the eligible.
+function temporalDimension({ eligible, followed }, definition, t) {
+  const status = atLeast(eligible.length ? followed.length / eligible.length : 0, t.followUpShare);
+  const days = eligible.map((r) => r.followDays).sort((a, b) => a - b);
+  return { status, threshold: t.followUpShare, numbers: { minDays: definition.followUp.minDays,
+    followedUp: part(followed.length, eligible.length),
+    medianFollowDays: days.length >= 5 ? days[(days.length - 1) >> 1] : null } };
+}
+
+// Can the outcome be measured in those at risk of it.
+function outcomeDimension({ followed }, t) {
+  const atRisk = followed.filter((r) => r.outcome.atRisk).length;
+  const measurable = followed.filter((r) => r.outcome.measurable).length;
+  return { status: atLeast(atRisk ? measurable / atRisk : 0, t.measurableShare), threshold: t.measurableShare,
+    numbers: { atRisk: mask(atRisk, followed.length), measurable: part(measurable, atRisk) } };
+}
+
+// Group sizes and the total number of events. Events are never counted per group.
+function statisticalDimension({ followed }, t) {
+  const usable = followed.filter((r) => r.outcome.measurable);
+  const groups = [true, false].map((v) => usable.filter((r) => r.exposed === v).length);
+  const events = usable.filter((r) => r.outcome.event).length;
+  return { status: worst([atLeast(Math.min(...groups), t.perGroup), atLeast(events, t.events)]),
+    threshold: { perGroup: t.perGroup, events: t.events },
+    numbers: { exposed: mask(groups[0], usable.length), unexposed: mask(groups[1], usable.length),
+      events: mask(events, usable.length) } };
+}
+
+// What could invalidate the study: who drops out of it for want of data.
+function biasDimension({ eligible, followed }, t) {
+  const lost = [
+    ['not followed long enough', eligible.length - followed.length, eligible.length],
+    ['exposure unknown', followed.filter((r) => r.exposed === null).length, followed.length],
+    ['outcome not measurable', followed.filter((r) => r.outcome.atRisk && !r.outcome.measurable).length, followed.length],
+  ].map(([reason, n, of]) => ({ reason, status: atMost(of ? n / of : 0, t.missingShare), ...part(n, of) }));
+  return { status: worst(lost.map((l) => l.status)), threshold: t.missingShare, numbers: { lost },
+    note: 'Observational data: confounding and missingness that depends on health cannot be ruled out here.' };
+}
+
 async function dimensions(db, datasetId, definition, thresholds) {
   const built = await cohortRows(db, datasetId, definition);
   const all = await resources(db, datasetId);
@@ -81,6 +121,10 @@ async function dimensions(db, datasetId, definition, thresholds) {
     patient: patientDimension(built, thresholds),
     variable: variableDimension(built, definition, records, thresholds),
     terminology: terminologyDimension(built, all, thresholds),
+    temporal: temporalDimension(built, definition, thresholds),
+    outcome: outcomeDimension(built, thresholds),
+    statistical: statisticalDimension(built, thresholds),
+    bias: biasDimension(built, thresholds),
   };
 }
 

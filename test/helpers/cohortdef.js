@@ -14,6 +14,8 @@ const definition = () => ({
 
 const thresholds = () => ({
   patients: { pass: 50, weak: 20 }, availability: { pass: 0.9, weak: 0.7 }, uncodedShare: { pass: 0.05, weak: 0.2 },
+  followUpShare: { pass: 0.8, weak: 0.5 }, measurableShare: { pass: 0.9, weak: 0.7 }, events: { pass: 20, weak: 10 },
+  perGroup: { pass: 20, weak: 10 }, missingShare: { pass: 0.1, weak: 0.3 },
 });
 
 async function syntheticData(pool, patients = 200) {
