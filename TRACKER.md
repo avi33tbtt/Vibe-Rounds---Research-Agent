@@ -88,12 +88,22 @@ Status: `TODO` `DONE` `BLOCKED`
 ## P6 Workspace
 | ID | Task and check | Size | Needs | Ref | Status |
 |---|---|---|---|---|---|
-| U1 | App shell, projects and study list | S | T1, S4 | §9 | TODO |
+| U0 | Theme tokens, light/dark, phone layout, shared empty/loading/error states | S | S2 | §9.2 | TODO |
+| U1 | App shell, navigation, projects and study list | S | U0, T1, S4 | §9 | TODO |
 | U2 | Study plan view, edit, feasibility | S | U1, F3 | §9 | TODO |
 | U3 | Approve and compare versions | S | U2, T3 | §9 | TODO |
 | U4 | Execution view: resources, tasks, analytics, logs, deviations | S | U1, F6 | §9 | TODO |
 | U5 | Results view with provenance and claim labels | S | U1, F7 | §9 | TODO |
 | U6 | Capability registry admin view | S | U1, C8 | §5.3 | TODO |
+| U7 | Data screen: upload FHIR files, batch list and delete | S | U1, X2 | §9.2 | TODO |
+| U8 | Synthetic generator screen: patients, years, seed, batch name | S | U7, X1 | §9.2 | TODO |
+| U9 | Fetch from a FHIR server, with private-address blocking and job progress | S | U7 | §9.2 | TODO |
+| U10 | Readiness screen: coverage and quality checks | S | U7, X3 | §9.2 | TODO |
+| U11 | Load terminology files; review codes for uncoded text | S | U10, X4 | §9.2 | TODO |
+| U12 | Settings screen: AI provider, key, model, test, on/off, budgets | S | U1, A1 | §9.2 | TODO |
+| U13 | Users, database status and initialise, audit log view | S | U1, S4 | §9.2 | TODO |
+| U14 | Download results; save and reopen a study file | S | U5 | §9.2 | TODO |
+| U15 | Getting-started guide, sample data, about and limits | S | U8 | §9.2 | TODO |
 
 ## P7 Agents: knowledge and design
 | ID | Task and check | Size | Needs | Ref | Status |
@@ -101,6 +111,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | A1 | Model provider layer, settings, budgets; off by default; stub model for tests | S | S4 | §13, D4 | TODO |
 | A2 | Aggregate-only payload guard. Check: identifiers and small cells never leave | S | A1 | R8 | TODO |
 | A3 | Orchestrator loop: roles, allow-listed tools, limits, decision log | S | A2, T5, X7 | §6 | TODO |
+| A3a | Mode switch in human-operated mode: ask an agent for a suggestion, accept or edit it | S | A3, U2 | §9.1 | TODO |
 | A4 | Literature search and reference store. Check: unresolvable id rejected | S | T4 | §14 | TODO |
 | A5 | Literature agent | S | A3, A4 | §6 | TODO |
 | A6 | Knowledge and research gap agents | S | A5 | §6 | TODO |
@@ -120,14 +131,16 @@ Status: `TODO` `DONE` `BLOCKED`
 | E4 | Discovery and hypothesis agent; new items marked exploratory, never added to the protocol silently | S | E2 | R5, R6 | TODO |
 | E5 | Dossier: study report, versions, provenance, further questions; export | S | E3, E4 | §7 | TODO |
 | E6 | Autonomous run from approval to dossier, with stop control | S | E5, U4 | §7 | TODO |
+| E7 | Auto mode in the UI: live steps, pause, stop, take over, wait at approvals. Check: cannot pass R4 or R5 | S | E6, A3a | §9.1 | TODO |
 
 ## P9 Proof
 | ID | Task and check | Size | Needs | Ref | Status |
 |---|---|---|---|---|---|
-| V1 | CKD study end to end. Check: planted association found, replay matches | S | E6, U5, K4 | §7 | TODO |
+| V1 | CKD study end to end. Check: planted association found, replay matches | S | E7, U5, K4 | §7 | TODO |
 | V2 | Infeasible study. Check: stated reason and alternative | S | A10 | §8 | TODO |
 | V3 | Safety tests: injected instructions in literature, unapproved capability, identifier leak | S | E6 | §2 | TODO |
 | V4 | README, known limits, how to add a capability | S | V1 | – | TODO |
 
 ## Log
 - 2026-12-25: Plan and tracker created.
+- 2026-12-25: Added the two modes (§9.1) and app interface (§9.2), with their rows.
