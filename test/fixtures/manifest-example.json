@@ -1,0 +1,17 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "longitudinal_egfr_analysis",
+  "name": "Longitudinal eGFR Analysis",
+  "category": "temporal_analytics",
+  "source": { "app": "viberounds_analytics", "repo": "", "commit": "" },
+  "version": "1.0.0",
+  "integration": "package",
+  "binding": { "connector": "", "operation": "" },
+  "inputs": { "patient_cohort": "FHIR Patient references", "observation_code": "LOINC or local code", "time_window": "date interval" },
+  "outputs": { "patient_trajectories": "structured results", "population_summary": "statistics", "quality_metrics": "validation results" },
+  "requires": { "data": [], "content": [], "runtime": "" },
+  "dependencies": [],
+  "integrity": { "sha256": "" },
+  "permissions": { "data": "read", "network": [], "patient_level_output": false },
+  "execution_mode": "deterministic"
+}

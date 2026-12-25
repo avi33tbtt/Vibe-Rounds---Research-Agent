@@ -36,7 +36,7 @@ Status: `TODO` `DONE` `BLOCKED`
 | C1 | Inventory of Cohort app analytics: id, inputs, outputs, patient-level or not | S | – | §5.7 | DONE |
 | C2 | Same for Case app | S | – | §5.7 | DONE |
 | C3 | Same for Patterns, plus list of pure modules to vendor | S | – | §5.7 | DONE |
-| C4 | Manifest JSON Schema and validator. Check: the §5.2 example validates; broken ones fail | S | S2 | §5.2 | TODO |
+| C4 | Manifest JSON Schema and validator. Check: the §5.2 example validates; broken ones fail | S | S2 | §5.2 | DONE |
 | C5 | Registry tables, index, describe, version, status | S | C4, S3 | §5.3 | TODO |
 | C6 | Integrity and compatibility gates. Check: one changed byte is refused | S | C5 | §5.3 | TODO |
 | C7 | Validation gate with golden fixtures. Check: nondeterministic fixture fails | S | C6 | §5.3 | TODO |
@@ -156,3 +156,4 @@ Status: `TODO` `DONE` `BLOCKED`
 - 2026-12-25: C1 Cohort inventory: 68 analytics run on synthetic data; capabilities/inventory/.
 - 2026-12-25: C2 Case inventory: 24 analytics run on synthetic data, all patient-level.
 - 2026-12-25: C3 Patterns inventory (from source) and five modules to vendor.
+- 2026-12-25: C4 Manifest schema and validator. The §5.2 example validates with its 'service | package' placeholder set to package.

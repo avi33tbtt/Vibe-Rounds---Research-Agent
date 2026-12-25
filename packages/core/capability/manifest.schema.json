@@ -1,0 +1,191 @@
+{
+  "title": "vrr-capability/1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "vrr-capability/1"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "app",
+        "repo",
+        "commit"
+      ],
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "integration": {
+      "enum": [
+        "service",
+        "package"
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "connector": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "entry": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "connector",
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "object",
+          "string"
+        ]
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "object",
+          "string"
+        ]
+      }
+    },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "runtime": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "content",
+        "runtime"
+      ],
+      "additionalProperties": false
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "enum": [
+            "none",
+            "read"
+          ]
+        },
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "patient_level_output": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data",
+        "network",
+        "patient_level_output"
+      ],
+      "additionalProperties": false
+    },
+    "execution_mode": {
+      "const": "deterministic"
+    }
+  },
+  "required": [
+    "format",
+    "capability_id",
+    "name",
+    "category",
+    "source",
+    "version",
+    "integration",
+    "binding",
+    "inputs",
+    "outputs",
+    "requires",
+    "dependencies",
+    "integrity",
+    "permissions",
+    "execution_mode"
+  ],
+  "additionalProperties": false
+}
