@@ -10,6 +10,8 @@ import Capabilities from './screens/Capabilities.jsx';
 import Data from './screens/Data.jsx';
 import Readiness from './screens/Readiness.jsx';
 import Terminology from './screens/Terminology.jsx';
+import Users from './screens/Users.jsx';
+import Audit from './screens/Audit.jsx';
 import Patient from './screens/Patient.jsx';
 
 // page -> screen, its menu label (none: reached from another screen), and who sees it.
@@ -22,6 +24,8 @@ export const PAGES = {
   readiness: { label: 'Readiness', Screen: Readiness },
   terminology: { label: 'Terminology', Screen: Terminology },
   capabilities: { label: 'Capabilities', Screen: Capabilities },
+  users: { label: 'Users and database', Screen: Users, roles: ['admin'] },
+  audit: { label: 'Audit log', Screen: Audit, roles: ['admin'] },
 };
 
 export function Shell({ user, route, onSignOut }) {
@@ -41,7 +45,7 @@ export function Shell({ user, route, onSignOut }) {
       </header>
       <main>
         <p className="notice">Prototype. Synthetic data only. Not for clinical use.</p>
-        {page ? <page.Screen user={user} args={route.args} /> : <Empty>No such page.</Empty>}
+        {page && (!page.roles || page.roles.includes(user.role)) ? <page.Screen user={user} args={route.args} /> : <Empty>No such page.</Empty>}
       </main>
     </>
   );

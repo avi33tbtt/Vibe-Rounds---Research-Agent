@@ -46,7 +46,7 @@ function createApp({ pool, allowPrivateFhir = false }) {
   app.get('/api/me', auth.requireRole(), (req, res) => res.json(req.user));
 
   app.get('/api/audit', auth.requireRole('admin'), async (req, res) => {
-    const r = await pool.query('SELECT * FROM audit_log ORDER BY id DESC LIMIT 200');
+    const r = await pool.query('SELECT a.*, u.username FROM audit_log a LEFT JOIN app_user u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 200');
     res.json(r.rows);
   });
 
@@ -55,6 +55,7 @@ function createApp({ pool, allowPrivateFhir = false }) {
   app.use('/api', require('./routes/plan')({ pool }));
   app.use('/api', require('./routes/runs')({ pool }));
   app.use('/api', require('./routes/capabilities')({ pool }));
+  app.use('/api', require('./routes/admin')({ pool }));
   app.use('/api', require('./routes/terminology')({ pool }));
   app.use('/api', require('./routes/data')({ pool, allowPrivateFhir }));
 
