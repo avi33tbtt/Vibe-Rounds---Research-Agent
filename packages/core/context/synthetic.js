@@ -38,7 +38,8 @@ const coding = (key) => {
   return { coding: [{ system: SYSTEMS[system], code, display }], text: display };
 };
 
-function generate({ patients = 600, seed = 20261225 } = {}) {
+// years: follow-up per patient in half-yearly visits; without it, 2 to 3.5 years at random.
+function generate({ patients = 600, seed = 20261225, years } = {}) {
   const rand = mulberry32(seed);
   const normal = (mean, sd) => mean + sd * Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
   const entry = [];
@@ -66,7 +67,7 @@ function generate({ patients = 600, seed = 20261225 } = {}) {
     const egfrBase = ckd ? normal(52, 6) : normal(82, 8);
     const slope = sbpBase >= PLANTED.sbpThreshold ? PLANTED.slopeExposed : PLANTED.slopeUnexposed;
     const hasHba1c = rand() >= PLANTED.missing.neverHba1c;
-    const visits = 5 + Math.floor(rand() * 4); // half-yearly, 2 to 3.5 years
+    const visits = years ? years * 2 + 1 : 5 + Math.floor(rand() * 4); // half-yearly
     for (let v = 0; v < visits; v += 1) {
       const when = start + v * 182 * DAY;
       const observe = (key, value) => add({ resourceType: 'Observation', id: `${id}-o${v}-${key}`, status: 'final', subject,
