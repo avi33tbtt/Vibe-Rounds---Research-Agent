@@ -28,3 +28,4 @@ Status: `TODO` `DONE` `BLOCKED`
 | P7 Agents: knowledge and design | A | 13/13 | [tracker/P7.md](tracker/P7.md) | [log/P7.md](log/P7.md) |
 | P8 Agents: execution, evidence, dossier | E | 7/7 | [tracker/P8.md](tracker/P8.md) | [log/P8.md](log/P8.md) |
 | P9 Proof | V | 4/4 | [tracker/P9.md](tracker/P9.md) | [log/P9.md](log/P9.md) |
+| P10 Code meaning | G | 0/4 | [tracker/P10.md](tracker/P10.md) | [log/P10.md](log/P10.md) |
